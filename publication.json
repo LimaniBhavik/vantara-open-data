@@ -1,0 +1,20 @@
+{
+  "version": "0.1.0",
+  "prepared_on": "2026-12-19",
+  "reviewed_on": "2026-12-19",
+  "github_profile": "https://github.com/LimaniBhavik",
+  "github_repository": "https://github.com/LimaniBhavik/vantara-open-data",
+  "kaggle_url": "https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/1",
+  "kaggle_dataset_id": 14575311,
+  "kaggle_published": true,
+  "cloudflare_url": "https://vantara-open-data.pages.dev/",
+  "files": {
+    "CHANGELOG.md": "6dae67422e52d96b90b6d3fc9b6490840c0e95ec838863918110f3c7e785fce4",
+    "DATA_DICTIONARY.md": "ed5b2f79d7f179cd6d034e705e0341383fe2044c0aa7dd2613cad5f05767b5af",
+    "LICENSE.md": "5f37f5ce733db76a1c9d3d80d073de7c9a1e83c3fea571b5772514a098a0f574",
+    "README.md": "228f0205e724e589a875586474c06895b1916ac340862053f381df403f614a3c",
+    "dataset-metadata.json": "107dc411622a1673f3b2549abc9157cef70881e07a4bb48dcbbfcff01a35242e",
+    "observations.csv": "32264ece8445b86571b11cc4e479f980bd5faff4a0194a084e8482e86ee647d9",
+    "sources.csv": "0fde275bc4a0af4c992d260dfaf412b977b55e211766008f69434c79f3e27538"
+  }
+}
