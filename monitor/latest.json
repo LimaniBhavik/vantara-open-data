@@ -1,0 +1,234 @@
+{
+  "checked_at": "2026-12-20T04:10:41Z",
+  "schema": 1,
+  "sources": {
+    "gzrrc": {
+      "digest": "2ca03fa2fcff9668466d7ab6c5069846e7016ca2871a16688eb10c6bf2cde37b",
+      "items": [],
+      "last_change": null,
+      "last_success": "2026-12-20T04:10:41Z",
+      "state": "ok"
+    },
+    "literature": {
+      "digest": "ddcfec2c18e92ffcff9382304a5ef1b07279de9c7635e7c8c75dcb2e0d007927",
+      "items": [
+        {
+          "first_seen": "2026-12-20",
+          "id": "10.3389/fvets.2026.1947331",
+          "published": "2026-11-18"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "10.1093/conphys/coag087",
+          "published": "2026-11-10"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "10.3389/fvets.2026.1976942",
+          "published": "2026-11-09"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "10.3389/fvets.2026.1914647",
+          "published": "2026-10-09"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "10.1155/crve/8575861",
+          "published": "2026-10-04"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "10.3390/ani16192972",
+          "published": "2026-09-22"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "10.3389/fvets.2026.1885581",
+          "published": "2026-08-21"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "10.3389/fvets.2026.1857325",
+          "published": "2026-07-02"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "10.1002/bmc.70491",
+          "published": "2026-07-01"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "10.1038/s41598-026-57747-0",
+          "published": "2026-06-15"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "10.1038/s41598-026-49063-4",
+          "published": "2026-05-26"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "10.3390/ani16101494",
+          "published": "2026-05-13"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "10.3389/fvets.2026.1747860",
+          "published": "2026-02-26"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "10.1590/1519-6984.296852",
+          "published": "2025-11-03"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "10.1080/10888705.2025.2521500",
+          "published": "2025-06-18"
+        }
+      ],
+      "last_change": null,
+      "last_success": "2026-12-20T04:10:41Z",
+      "state": "ok"
+    },
+    "resources": {
+      "digest": "fb2ea5336edce1dc95fda4cb51deefbe32099ead1fa3e349d556e0c03e2d8a87",
+      "items": [
+        {
+          "first_seen": "2026-12-20",
+          "id": "https://cms.vantara.in/uploads/fvets_13_1914647_1_c07caa802c.pdf",
+          "published": null
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "https://cms.vantara.in/uploads/animals_16_02972_2_f0b7c08291.pdf",
+          "published": null
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "https://cms.vantara.in/uploads/Website_Final_PR_Champions_of_Care_Vantara_3f7f199ce9.pdf",
+          "published": null
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "https://cms.vantara.in/uploads/PR_Vantara_Brings_the_World_s_Wildlife_Community_to_Jamnagar_c858c9d93d.pdf",
+          "published": null
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "https://cms.vantara.in/uploads/International_Journal_of_Zoology_2026_Allwin_Immobilisation_and_Socialisation_Strategies_in_African_Wild_Dogs_Lycaon_2fd088628d.pdf",
+          "published": null
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "https://cms.vantara.in/uploads/IJVRA_2610112_df614a7651.pdf",
+          "published": null
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "https://cms.vantara.in/uploads/FINAL_MADAGASCAR_SIGNS_MOU_WITH_VANTARA_c0326f6180.pdf",
+          "published": null
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "https://cms.vantara.in/uploads/Coffee_Table_Book_Oct_26_ed7e045946.pdf",
+          "published": null
+        }
+      ],
+      "last_change": null,
+      "last_success": "2026-12-20T04:10:41Z",
+      "state": "ok"
+    },
+    "vantara": {
+      "digest": "dd445882c11ea33430a73eb9bf37fc9654d280077d68aa08b0e0da223dcb4800",
+      "items": [],
+      "last_change": null,
+      "last_success": "2026-12-20T04:10:41Z",
+      "state": "ok"
+    },
+    "youtube": {
+      "digest": "2f4c68a4cd05daf4cc5918cf57484b7df32ed5dd39e611f75a1c9d4cb4fda501",
+      "items": [
+        {
+          "first_seen": "2026-12-20",
+          "id": "jj6GD1jhbzQ",
+          "published": "2026-12-04"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "FUsogqSOlRw",
+          "published": "2026-11-30"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "YLllN66P0Gg",
+          "published": "2026-11-16"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "w8PWsRGPeXQ",
+          "published": "2026-11-05"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "Sx3-PYpYi9g",
+          "published": "2026-10-02"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "Cxsp26EjFf0",
+          "published": "2026-07-31"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "dLZcWY_pEJY",
+          "published": "2026-07-29"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "c4QNEkQxm14",
+          "published": "2026-07-29"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "aoeORD6UH8M",
+          "published": "2026-07-29"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "anfLHyWDoqE",
+          "published": "2026-07-29"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "6-YUipfNb5c",
+          "published": "2026-07-29"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "usysKLiGvTk",
+          "published": "2026-07-28"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "sSbpGbn228c",
+          "published": "2026-07-28"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "kKF5QeHZzng",
+          "published": "2026-07-28"
+        },
+        {
+          "first_seen": "2026-12-20",
+          "id": "E5i0o5Yj_po",
+          "published": "2026-07-28"
+        }
+      ],
+      "last_change": null,
+      "last_success": "2026-12-20T04:10:41Z",
+      "state": "ok"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+name: Daily public source check
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily.yml'
+      - 'scripts/collect.py'
+      - 'tests/test_collect.py'
+permissions:
+  contents: write
+concurrency:
+  group: source-check
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'LimaniBhavik/vantara-open-data' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test parsing and recovery
+        run: python3 -m unittest discover -s tests -p test_collect.py
+      - name: Check public sources without credentials
+        run: python3 scripts/collect.py
+      - name: Publish only the public discovery snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          file=monitor/latest.json
+          if git diff --quiet -- "$file"; then exit 0; fi
+          test "$(wc -c < "$file")" -lt 65537
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$file" \
+            -f branch=main -f message="Refresh public source metadata" \
+            -f sha="$(git rev-parse "HEAD:$file")" \
+            -f content="$(base64 -w0 "$file")" --silent
