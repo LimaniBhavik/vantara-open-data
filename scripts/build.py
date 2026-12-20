@@ -5,7 +5,7 @@ import hashlib
 import io
 import json
 import re
-from datetime import date, datetime
+from datetime import date
 from html import escape
 from pathlib import Path
 from string import Template
@@ -18,92 +18,150 @@ FILES = {"observations.csv", "sources.csv", "LICENSE.md", "DATA_DICTIONARY.md",
          "README.md", "CHANGELOG.md"}
 UPLOAD_ONLY = "dataset-metadata.json"
 STATIC = ("assets/app.js", "assets/style.css", "assets/tiger.svg", "_headers")
-# The narrative and validation below are specific to the reviewed cohort.
-FIELDS = {
-    "study_sample_size": ("OBS011", "Study sample", "All adult tigers included in this study."),
-    "male_sample_size": ("OBS012", "Male tigers", "Part of the study sample."),
-    "female_sample_size": ("OBS013", "Female tigers", "Part of the study sample."),
-    "scientific_name_as_reported": ("OBS014", "Species", "Scientific name as reported by the authors."),
-    "clinical_context": ("OBS015", "Clinical context", "Purpose of the assessment. No treatment guidance is provided."),
+STUDIES = {
+    "SRC009": ("Tiger", "Annual health checks", range(11, 16)),
+    "SRC101": ("Tiger", "Second tiger study", range(101, 109)),
+    "SRC102": ("Lemur", "Ring-tailed lemur", range(109, 117)),
+    "SRC103": ("Baboon", "Hamadryas baboon", range(117, 126)),
+    "SRC104": ("Lion", "African lion cub", range(126, 130)),
 }
+TITLES = {
+    "study_sample_size": "Study sample", "male_sample_size": "Male tigers",
+    "female_sample_size": "Female tigers", "scientific_name_as_reported": "Scientific name",
+    "social_return_after_follow_up": "Follow-up before rejoining group",
+    "study_age_min": "Youngest age", "study_age_max": "Oldest age",
+    "sample_count": "Biological samples", "sex_as_reported": "Sex",
+}
+ARTICLE_ROOT = "https://www.frontiersin.org/journals/veterinary-science/articles/"
 
 
-def read_release(config):
-    version = config["version"]
-    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
-        raise ValueError("Invalid release version")
+def read_release(version, hashes):
+    if version not in ("0.1.0", "0.2.0") or set(hashes) != FILES | {UPLOAD_ONLY}:
+        raise ValueError("Unexpected release or file list")
     folder = ROOT / "data" / ("v" + version)
-    hashes = config["files"]
-    if set(hashes) != FILES | {UPLOAD_ONLY}:
-        raise ValueError("Unexpected release manifest")
-    checked = {}
-    for name, digest in hashes.items():
+    payload = {}
+    for name, expected in hashes.items():
         path = folder / name
-        if path.is_symlink() or path.resolve().parent != folder:
-            raise ValueError("Release inputs must be local files")
+        if path.resolve() != path:
+            raise ValueError("Release files must be local")
         raw = path.read_bytes()
-        if hashlib.sha256(raw).hexdigest() != digest:
-            raise ValueError(f"Reviewed checksum mismatch for {name}")
-        checked[name] = raw
-    metadata = json.loads(checked.pop(UPLOAD_ONLY))
-    dataset = "https://www.kaggle.com/datasets/" + metadata["id"] + "/versions/"
-    if not config["kaggle_published"] or not config["kaggle_url"].startswith(dataset):
-        raise ValueError("Check the published Kaggle version")
-    return checked
+        if hashlib.sha256(raw).hexdigest() != expected:
+            raise ValueError("Review checksum mismatch for " + name)
+        payload[name] = raw
+    return payload
 
 
-def parse_csv(data):
-    reader = csv.DictReader(io.StringIO(data.decode("utf-8-sig"), newline=""))
+def records(raw):
+    reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline=""))
     if not reader.fieldnames or len(set(reader.fieldnames)) != len(reader.fieldnames):
-        raise ValueError("Empty or duplicate column name")
-    return list(reader)
+        raise ValueError("Missing or duplicate header")
+    rows = list(reader)
+    if any(None in r or None in r.values() for r in rows):
+        raise ValueError("Inconsistent number of columns")
+    return rows
 
 
-def validate(payload):
-    source, = parse_csv(payload["sources.csv"])
-    if (source["reuse_status"] != "open_license_identified"
-            or source["license_url"] != "https://creativecommons.org/licenses/by/4.0/"
-            or source["license_label"] != "CC BY 4.0" or not source["attribution_text"]
-            or not source["url"].startswith("https://www.frontiersin.org/")):
-        raise ValueError("Check source, license and attribution")
-    rows = parse_csv(payload["observations.csv"])
-    metrics = {row["metric"]: row for row in rows}
-    if len(rows) != len(FIELDS) or metrics.keys() != FIELDS.keys():
-        raise ValueError("Missing, duplicate or unapproved metric")
-    for metric, row in metrics.items():
-        if (row["observation_id"] != FIELDS[metric][0] or row["source_id"] != source["source_id"]
-                or row["source_url"] != source["url"] or not row["source_locator"]
-                or row["review_status"] != "release_reviewed"
-                or row["subject_id"] != "study:allwin-tigers-2026"
-                or row["evidence_status"] != "source_reported"
-                or row["value_type"] != ("number" if metric.endswith("_size") else "text")):
-            raise ValueError(f"Review provenance and scope for {metric}")
-    period, = {row["period_label"] for row in rows}
-    start, end = (datetime.strptime(s, "%Y-%m") for s in period.split(" to "))
-    total, male, female = (int(metrics[k + "_sample_size"]["value"]) for k in ("study", "male", "female"))
-    if total <= 0 or min(male, female) < 0 or total != male + female or start > end:
-        raise ValueError("Inconsistent cohort or period")
-    return source, metrics, {
-        "TOTAL": total, "MALE": male, "FEMALE": female,
-        "PERIOD_LABEL": f"{start:%B %Y} – {end:%B %Y}",
-        "SPECIES": metrics["scientific_name_as_reported"]["value"],
-    }
+def index(rows, *fields):
+    unique = {tuple(row[k] for k in fields) for row in rows}
+    if len(unique) != len(rows):
+        raise ValueError("Duplicate fields " + repr(fields))
+    return {r[fields[0]]: r for r in rows}
 
 
-def render_row(row):
-    key = row["metric"]
-    ident, title, context = FIELDS[key]
+def validate(payload, previous):
+    sources = records(payload["sources.csv"])
+    obs = records(payload["observations.csv"])
+    by_source = index(sources, "source_id")
+    for field in ("doi", "pmcid", "url"):
+        index(sources, field)
+    if set(by_source) != STUDIES.keys():
+        raise ValueError("Unreviewed source set")
+    ids = index(obs, "observation_id")
+    index(obs, "subject_id", "metric", "period_label")
+    mapping = {f"OBS{i:03d}": src for src, (_, _, group) in STUDIES.items() for i in group}
+    if set(ids) != mapping.keys():
+        raise ValueError("Unapproved or missing observation")
+    for r in sources:
+        if (r["url"] != ARTICLE_ROOT + r["doi"] + "/full"
+                or not re.fullmatch(r"10\.3389/fvets\.2026\.\d+", r["doi"])
+                or not re.fullmatch(r"PMC\d+", r["pmcid"])
+                or r["license_url"] != "https://creativecommons.org/licenses/by/4.0/"
+                or r["license_label"] != "CC BY 4.0" or not r["attribution_text"]
+                or r["reuse_status"] != "open_license_identified" or r["crossmark_state"] != "current"):
+            raise ValueError("Source or rights check failed for " + r["source_id"])
+    for key, r in ids.items():
+        s = by_source[mapping[key]]
+        if (s["source_id"] != r["source_id"] or r["source_url"] != s["url"]
+                or r["review_status"] != "release_reviewed" or not r["source_locator"]
+                or r["evidence_status"] != "source_reported" or not r["value"]
+                or r["verification_status"] != "verified_against_source"
+                or r["reviewed_on"] != s["checked_on"] or r["collected_on"] > r["reviewed_on"]
+                or r["value_type"] not in ("text", "number")
+                or (r["value_type"] == "number" and (not r["unit"] or not r["value"].isdigit()))):
+            raise ValueError("Missing evidence or invalid value for " + key)
+    for row in records(previous["observations.csv"]):
+        current = ids[row["observation_id"]]
+        if any(current[k] != row[k] for k in row if k != "source_locator"):
+            raise ValueError("Unexpected change to published study")
+    for sid in ("SRC009", "SRC101"):
+        group = [r for r in obs if r["source_id"] == sid]
+        subject, = {r["subject_id"] for r in group}
+        metrics = {r["metric"]: int(r["value"]) for r in group if r["value_type"] == "number"}
+        if not subject or metrics["study_sample_size"] != metrics["male_sample_size"] + metrics["female_sample_size"]:
+            raise ValueError("Study groups do not reconcile")
+    if ids["OBS011"]["subject_id"] == ids["OBS101"]["subject_id"] or ids["OBS107"]["unit"] != "samples":
+        raise ValueError("Do not merge tiger studies or treat samples as animals")
+    return by_source, obs
+
+
+def render_row(row, source):
+    metric = row["metric"]
+    category, study, _ = STUDIES[row["source_id"]]
+    label = TITLES.get(metric, metric.replace("_", " ").capitalize())
     value = escape(row["value"])
-    if key == "scientific_name_as_reported":
-        value = f"<i>{value}</i>"
-    unit = f' <span class="row-unit">{escape(row["unit"])}</span>' if row["unit"] else ""
-    return f"""<tr id="{ident}" data-value-type="{escape(row['value_type'])}">
-        <td><span class="row-label">{title}</span> <span class="row-id">{ident}</span></td>
+    if metric == "scientific_name_as_reported":
+        value = "<i>" + value + "</i>"
+    unit = ' <span class="row-unit">' + escape(row["unit"]) + "</span>" if row["unit"] else ""
+    scope = " · group" if row["subject_type"] == "animal_group" else ""
+    return f"""<tr id="{row['observation_id']}" data-value-type="{escape(row['value_type'])}" data-animal="{category}">
+        <td><span class="row-label">{escape(label)}</span> <span class="row-id">{row['observation_id']} · {study}{scope}</span></td>
         <td><span class="row-value">{value}</span>{unit}</td>
-        <td>{escape(context)}</td>
-        <td><a class="evidence-link" href="{escape(row['source_url'])}">Allwin et al. (2026) ↗</a>
+        <td>{escape(row['notes'])}</td>
+        <td><a class="evidence-link" href="{escape(source['url'])}">{row['source_id']} ↗</a>
         <span class="row-locator">{escape(row['source_locator'])}</span></td>
       </tr>"""
+
+
+def citation(source):
+    sid = source["source_id"]
+    return f"""<details class="paper" id="{sid}">
+      <summary>{STUDIES[sid][1]} <small>{sid}</small></summary>
+      <p>{escape(source["attribution_text"])}</p>
+      <div class="source-links"><a href="{escape(source["url"])}">Publisher ↗</a>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/{source['pmcid']}/">PMC ↗</a>
+      <a href="https://doi.org/{escape(source["doi"])}">DOI ↗</a></div></details>"""
+
+
+def render(config, sources, obs):
+    feed = json.loads((ROOT / "monitor/latest.json").read_text(encoding="utf8"))
+    latest = feed["sources"]["youtube"]["items"]
+    video = ""
+    if latest and re.fullmatch(r"[A-Za-z0-9_-]{11}", latest[0]["id"]):
+        day = date.fromisoformat(latest[0]["published"])
+        video = f'<a href="https://www.youtube.com/watch?v={latest[0]["id"]}">YouTube upload · {day:%d %b %Y} ↗</a>'
+    values = dict(VERSION=config["version"], REVIEW_DATE=config["reviewed_on"],
+                  REVIEW_LABEL=date.fromisoformat(config["reviewed_on"]).strftime("%d %B %Y"),
+                  LICENSE_URL=sources["SRC009"]["license_url"], GITHUB=config["github_repository"],
+                  KAGGLE=config["kaggle_url"], PROFILE=config["github_profile"], N=len(obs),
+                  CHECKED=feed["checked_at"], PAPERS=len(sources), SNAPSHOT=json.dumps(feed, separators=(",", ":")))
+    safe = {k: escape(str(v)) for k, v in values.items()}
+    safe["VIDEO"] = video
+    safe["ROWS"] = "\n".join(render_row(r, sources[r["source_id"]]) for r in obs)
+    safe["CITATIONS"] = "\n".join(citation(s) for s in sources.values())
+    safe["CREDITS"] = " · ".join(
+        f'<a href="{escape(s["url"])}">{escape(s["attribution_text"].split()[0])} et al. ({sid})</a>'
+        for sid, s in sources.items())
+    return Template((SITE/"index.template.html").read_text(encoding="utf8")).substitute(safe).encode()
 
 
 def archive(payload, prepared):
@@ -120,29 +178,26 @@ def archive(payload, prepared):
 
 def outputs():
     config = json.loads((ROOT / "publication.json").read_text(encoding="utf-8"))
-    payload = read_release(config)
-    source, metrics, values = validate(payload)
     version = config["version"]
-    values.update(
-        VERSION=version, REVIEW_DATE=config["reviewed_on"],
-        REVIEW_LABEL=date.fromisoformat(config["reviewed_on"]).strftime("%d %B %Y"),
-        PUBLICATION_LABEL=date.fromisoformat(source["published_on"]).strftime("%d %B %Y"),
-        SOURCE_URL=source["url"], LICENSE_URL=source["license_url"],
-        ATTRIBUTION=source["attribution_text"], GITHUB=config["github_repository"],
-        KAGGLE=config["kaggle_url"], PROFILE=config["github_profile"],
-    )
-    page = Template((SITE / "index.template.html").read_text(encoding="utf-8"))
-    safe = {key: escape(str(value)) for key, value in values.items()}
-    safe["ROWS"] = "\n".join(render_row(metrics[key]) for key in FIELDS)
-    result = {"index.html": page.substitute(safe).encode("utf-8")}
+    current = read_release(version, config["files"])
+    previous = read_release("0.1.0", config["previous_files"])
+    meta = json.loads(current.pop(UPLOAD_ONLY))
+    previous.pop(UPLOAD_ONLY)
+    if not config["kaggle_published"] or config["kaggle_url"] != "https://www.kaggle.com/datasets/" + meta["id"] + "/versions/2":
+        raise ValueError("Verify Kaggle release before building")
+    sources, obs = validate(current, previous)
+    result = {"index.html": render(config, sources, obs)}
     for name in STATIC:
         path = SITE / name
         if path.resolve() != path:
-            raise ValueError(f"Unexpected symlink at {name}")
+            raise ValueError("Unexpected symlink")
         result[name] = path.read_bytes()
-    result.update({f"data/v{version}/{name}": raw for name, raw in payload.items()})
-    result[f"downloads/vantara-gzrrc-tiger-study-v{version}.zip"] = archive(
-        payload, date.fromisoformat(config["prepared_on"]))
+    for release, files, name, prepared in (
+        ("0.1.0", previous, "tiger-study", "2026-12-19"),
+        (version, current, "wildlife-studies", config["prepared_on"]),
+    ):
+        result.update({f"data/v{release}/{key}": value for key, value in files.items()})
+        result[f"downloads/vantara-gzrrc-{name}-v{release}.zip"] = archive(files, date.fromisoformat(prepared))
     return result
 
 

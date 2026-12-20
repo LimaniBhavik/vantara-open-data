@@ -3,9 +3,12 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com/LimaniBhavik/vantara-open-data/main/monitor/latest.json; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
 
 /data/v0.1.0/*
+  Cache-Control: public, max-age=86400
+
+/data/v0.2.0/*
   Cache-Control: public, max-age=86400
 
 /downloads/*

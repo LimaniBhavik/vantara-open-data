@@ -1,14 +1,23 @@
 {
-  "version": "0.1.0",
-  "prepared_on": "2026-12-19",
-  "reviewed_on": "2026-12-19",
+  "version": "0.2.0",
+  "prepared_on": "2026-12-20",
+  "reviewed_on": "2026-12-20",
   "github_profile": "https://github.com/LimaniBhavik",
   "github_repository": "https://github.com/LimaniBhavik/vantara-open-data",
-  "kaggle_url": "https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/1",
+  "kaggle_url": "https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/2",
   "kaggle_dataset_id": 14575311,
   "kaggle_published": true,
   "cloudflare_url": "https://vantara-open-data.pages.dev/",
   "files": {
+    "CHANGELOG.md": "c122b1ee6889ca4cf634740f09415f631c56c2e62ac5b568d1861f5656013fa3",
+    "DATA_DICTIONARY.md": "01fbaa5ca123de63997f01d85f46eaa06ab25dad2978fbd872eae1231976b521",
+    "LICENSE.md": "447141a6aaa6e66a0bb1b4b69bf73bef7f1a38fe96bc5f850c7a7d1080a3d775",
+    "README.md": "b096f527b9542b0ea8ba9308272ce970240cb819917e241be4c6a155d527025a",
+    "dataset-metadata.json": "9ec81c72e17eac6cf300fd8ca35f515bfe3a382962cd0e6dc25f45d9a8791619",
+    "observations.csv": "71d0360ee03e1edd32d27fa3af649d439afe46986b72a5f595be1f8c6b582a1b",
+    "sources.csv": "c60153ece9e9ee2b2f4b455137ae7e17b4492514b3b2071aeaad70930742085a"
+  },
+  "previous_files": {
     "CHANGELOG.md": "6dae67422e52d96b90b6d3fc9b6490840c0e95ec838863918110f3c7e785fce4",
     "DATA_DICTIONARY.md": "ed5b2f79d7f179cd6d034e705e0341383fe2044c0aa7dd2613cad5f05767b5af",
     "LICENSE.md": "5f37f5ce733db76a1c9d3d80d073de7c9a1e83c3fea571b5772514a098a0f574",

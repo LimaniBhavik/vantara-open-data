@@ -1,4 +1,6 @@
-# Independent evidence review
+# Initial evidence review for v0.1.0
+
+**Follow-up on 20 December 2026.** The [v0.2 reference review](REFERENCE_REVIEW.md) includes the second tiger study and the PMC alias check. Crossmark listed all five articles as current at this later check. The [source register](../data/v0.2.0/sources.csv) links to each status record. The original review below is preserved as history.
 
 On **19 December 2026** we reviewed the five observations in [v0.1.0](../data/v0.1.0/observations.csv), their [source record](../data/v0.1.0/sources.csv), and one candidate for v0.2. No dataset values or existing verification dates were changed by this review.
 

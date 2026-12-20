@@ -1,6 +1,6 @@
 # Version 0.2 plan: new evidence and verified history
 
-Prepared 19 December 2026. The daily collection and review workflow below is proposed for v0.2. It has not been scheduled.
+Historical plan prepared 19 December 2026. Version 0.2.0 shipped on 20 December 2026. The [current workflow](../README.md#daily-source-checks) now collects discovery metadata, while new research observations require review.
 
 ## Starting point
 

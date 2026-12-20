@@ -1,30 +1,46 @@
 # Vantara Open Data
 
-[Explore the website](https://vantara-open-data.pages.dev/) · [Kaggle version 1](https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/1) · [Download the six-file ZIP](https://vantara-open-data.pages.dev/downloads/vantara-gzrrc-tiger-study-v0.1.0.zip)
+[Explore the website](https://vantara-open-data.pages.dev/) · [Kaggle version 2](https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/2) · [Download v0.2.0](https://vantara-open-data.pages.dev/downloads/vantara-gzrrc-wildlife-studies-v0.2.0.zip) · [Daily source checks](https://vantara-open-data.pages.dev/#updates)
 
-This independent project makes published wildlife research easier to inspect and reuse. Release **v0.1.0** describes a study at the Greens Zoological Rescue and Rehabilitation Centre (GZRRC) in Jamnagar, Gujarat, India. The authors studied 40 adult tigers during annual health assessments from April 2022 to April 2024.
+This independent project collects source-linked observations about wildlife research at the Greens Zoological Rescue and Rehabilitation Centre (GZRRC) in Jamnagar, India. **Version 0.2.0 covers 34 observations from five open papers.** The observations describe study groups, individual cases and group care settings. This release cannot establish the total number of resident animals.
 
-| Observation | Reported value |
+| Subject | Observations | What the paper documents |
+| --- | --- | --- |
+| [Tigers during health assessments](https://doi.org/10.3389/fvets.2026.1914647) | OBS011–015 | One group of 40 tigers, including 22 males and 18 females |
+| [Second tiger study](https://doi.org/10.3389/fvets.2026.1747860) | OBS101–108 | 40 tigers, 80 specimens, age range and housing |
+| [Ring-tailed lemur](https://doi.org/10.3389/fvets.2026.1947331) | OBS109–116 | Follow-up, return to a managed group, shared enclosure and food |
+| [Hamadryas baboon](https://doi.org/10.3389/fvets.2026.1885581) | OBS117–125 | Infant care and the group's housing and feeding before the birth |
+| [African lion](https://doi.org/10.3389/fvets.2026.1976942) | OBS126–129 | Species, sex, age at presentation and rearing context for one cub |
+
+Some tigers may appear in both studies. Never add the study totals, count specimens as animals or convert group dimensions into a per-animal requirement. A return to a managed group cannot establish a release into the wild. The studies do not provide general feeding or clinical recommendations.
+
+## Evidence and changes
+
+- [Observations](data/v0.2.0/observations.csv) carry a stable ID, original URL, passage locator, dates and scope notes. Join the [source register](data/v0.2.0/sources.csv) on `source_id` for DOI, PMC alias, update status, license and author credit.
+- The [reference review](docs/REFERENCE_REVIEW.md) explains the checks on the reports, institutional websites and social channels. It records why the latest annual total and unresolved release counts remain outside the research dataset.
+- The [data dictionary](data/v0.2.0/DATA_DICTIONARY.md) explains the columns. The [change history](data/v0.2.0/CHANGELOG.md) records the five rechecked values, a clarified source locator and 29 additions. The original [v0.1.0 release](data/v0.1.0/) remains available.
+- [Report a correction](https://github.com/LimaniBhavik/vantara-open-data/issues/new) with an observation ID, source URL, date and section. Please keep private details and sensitive animal locations out of issues.
+
+## Daily source checks
+
+The [GitHub Actions workflow](.github/workflows/daily.yml) runs at **02:17 UTC (07:47 India time)** on a standard Linux runner. GitHub may delay scheduled jobs. See the [run history](https://github.com/LimaniBhavik/vantara-open-data/actions/workflows/daily.yml) and the [current snapshot](monitor/latest.json). The first [hosted run](https://github.com/LimaniBhavik/vantara-open-data/actions/runs/50642205105) completed on 20 December 2026.
+
+| Source | Collected each day |
 | --- | --- |
-| OBS011 · Study sample | 40 tigers |
-| OBS012 · Male tigers | 22 |
-| OBS013 · Female tigers | 18 |
-| OBS014 · Species | *Panthera tigris* |
-| OBS015 · Clinical context | Routine health assessment |
+| [Vantara](https://vantara.in/en) and [GZRRC](https://www.gzrrc.in/) | Fingerprints of visible text. A change signals a page edit. |
+| [Vantara resources](https://vantara.in/en/resources) | Distinct public CMS PDF links visible in the response, excluding the privacy document. Dynamic or older listings can be missed. |
+| [Vantara YouTube feed](https://www.youtube.com/feeds/videos.xml?channel_id=UCXOi5ukeGRUnXeQSV9H03Ww) | Channel-checked video identifiers and publication dates. The feed is a rolling window. |
+| [Europe PMC](https://europepmc.org/search?query=AFF%3A%22Greens%20Zoological%22) | Unique DOIs and indexed dates from up to 25 matching records. Author affiliation alone does not establish study location. |
 
-All five observations describe **one group**. The 22 males and 18 females make up the 40 tigers. The study cannot establish the full resident population or individual rescue histories. We reviewed 31 candidate observations and held 26 for further evidence and reuse review.
+Facebook, Instagram and LinkedIn remain manual sources. Unavailable or login-only content is never treated as evidence of no activity.
 
-## Check the evidence
+The workflow writes only `monitor/latest.json`. Each successful change is preserved in Git history. The website reads that file from the public repository when opened and then hourly while visible. The browser validates destinations and dates, keeps a local fallback and starts with an embedded snapshot. A partial failure preserves prior links and their last successful timestamp. A total failure leaves the last snapshot intact. The site flags snapshots older than 48 hours. A first-seen date applies to the current window and can reset if an item drops out and later reappears.
 
-- [Observations](data/v0.1.0/observations.csv) link every row to its original source and passage. The [source register](data/v0.1.0/sources.csv) preserves the citation, review date and reuse terms.
-- The [data dictionary](data/v0.1.0/DATA_DICTIONARY.md) explains the columns, units and missing dates. The [release notes](data/v0.1.0/README.md) describe the selection process.
-- The [evidence review](docs/EVIDENCE_REVIEW.md) records what we rechecked and one further study requiring an overlap check. The [v0.2 plan](docs/NEXT_VERSION.md) covers new sources, validation, corrections and proposed daily monitoring.
+The feed lists discoveries. Only reviewed, attributable changes go into a versioned Kaggle release. Check the original passage, units, dates, license, DOI aliases, group overlap and publisher updates. Preserve historical releases and document every correction.
 
-To [report a correction](https://github.com/LimaniBhavik/vantara-open-data/issues/new), include the observation ID, source URL, date and relevant section. Please avoid sharing personal data or sensitive animal locations.
+## Build and test
 
-## Reproduce the website
-
-Run these commands from this repository with Python 3.9 or newer. The build and tests need only the standard library and work offline.
+Run with Python 3.10 or newer. The build and tests use the standard library and require no network access.
 
 ```sh
 python3 scripts/build.py
@@ -33,24 +49,18 @@ python3 -m unittest discover -s tests -v
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Open [the local site](http://127.0.0.1:8000/). The table and source links work without JavaScript. Search and filtering run in the browser.
+Open [the preview](http://127.0.0.1:8000/). To check the external sources separately, run `python3 scripts/collect.py --output /tmp/vantara-source-check.json`. The collector uses public endpoints with bounded response sizes, one transient retry and a six-minute workflow limit. It never writes to the reviewed data folders.
 
-The builder compares each release file with the SHA-256 values in [publication.json](publication.json), checks the cohort totals, source links and license, and renders the static site into `dist/`. The six files in the website ZIP match the six on Kaggle. The separate `dataset-metadata.json` describes the Kaggle upload and stays out of the website ZIP. The build refuses unrecognized files in the output directory.
+[Publication metadata](publication.json) pins both releases by SHA-256. The builder checks evidence and scope, renders the table and creates both ZIPs in `dist/`. Each ZIP contains the six files hosted on Kaggle. The Kaggle metadata file is used only for publishing.
 
-## Publish a reviewed change
+## Hosting
 
-Keep versioned releases intact. Add approved files in a new version directory, check the evidence and reuse terms, and update the manifest, field mapping, site text and tests together. Preserve source credit in every page footer. Recheck the uploaded Kaggle files against the manifest before deploying.
+Cloudflare Pages serves static files through Direct Upload. After versioned data or site code changes, the maintainer checks the release and deploys `dist/` with an authenticated `wrangler pages deploy dist --project-name vantara-open-data --branch main`. Daily source updates appear automatically without a redeployment. The workflow has no Cloudflare or Kaggle credentials.
 
-Cloudflare Pages serves a direct upload from `dist/`. GitHub pushes and new source material do not trigger publication. The site needs no database, runtime API keys or third-party scripts. After the checks above, the project maintainer can deploy with an authenticated Wrangler CLI.
+The project uses [standard GitHub-hosted runners on a public repository](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [Cloudflare Pages static assets](https://developers.cloudflare.com/pages/functions/pricing/). No paid database or API is required. Keep the repository public and review the [schedule rules](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) and [Pages limits](https://developers.cloudflare.com/pages/platform/limits/) if usage changes. GitHub can disable scheduled workflows after 60 days without repository activity.
 
-```sh
-wrangler pages deploy dist --project-name vantara-open-data --branch main
-```
+## Attribution
 
-Verify the live version, source links, and download checksums. Record the GitHub commit, Kaggle version and Cloudflare deployment together.
+Data and adapted release documents use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain the [complete author credit, links and change notice](data/v0.2.0/LICENSE.md). We selected published descriptors, normalized dates and terms, and added provenance and review fields. Linked third-party materials remain with their original publishers. Original website code and scripts use the [MIT license](LICENSE).
 
-## Source and reuse
-
-Adapted from [Allwin et al. (2026), *Frontiers in Veterinary Science* 13:1914647](https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2026.1914647/full). We structured five study descriptors, standardized dates and terms, and added provenance fields. Data and adapted release documents use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain the [full author credit and change notice](data/v0.1.0/LICENSE.md). The original website code and scripts use the [MIT license](LICENSE).
-
-This is an independent project by [Bhavik Limani](https://github.com/LimaniBhavik), unaffiliated with Vantara, the authors or the publisher.
+This is an independent project by [Bhavik Limani](https://github.com/LimaniBhavik), unaffiliated with Vantara, the authors and the publisher.
