@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore $N observations from $PAPERS GZRRC wildlife studies in Jamnagar, India. Download the data, review its source and see how to cite it.">
+  <meta name="description" content="Search GZRRC animal inventories by species and year, trace rescue locations and explore evidence on food, enclosures and recovery in Jamnagar, India.">
   <meta name="theme-color" content="#123e31">
-  <title>GZRRC wildlife studies · Vantara Open Data</title>
+  <title>GZRRC species and care · Vantara Open Data</title>
   <link rel="icon" href="assets/tiger.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/charts.css">
   <script defer src="assets/app.js"></script>
+  <script defer src="assets/charts.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -16,7 +18,7 @@
     <div class="header-inner wrap">
       <a class="brand" href="#top"><img src="assets/tiger.svg" alt="" width="44" height="40"><span>Vantara <strong>Open Data</strong></span></a>
       <nav aria-label="Main navigation">
-        <a href="#observations">Data</a><a href="#updates">Updates</a><a href="#sources">Sources</a>
+        <a href="#inventory">Charts</a><a href="#updates">Updates</a><a href="#sources">Sources</a>
         <a class="nav-download" href="#download">Download <span aria-hidden="true">↓</span></a>
       </nav>
     </div>
@@ -25,11 +27,11 @@
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <div class="eyebrow">Independent research · Gujarat, India</div>
-        <h1 id="hero-title">Wildlife studies<br><em>from Jamnagar</em></h1>
-        <p class="lead">Explore $PAPERS papers about tigers, lemurs, baboons and lions at the Greens Zoological Rescue and Rehabilitation Centre (GZRRC).</p>
-        <p class="hero-context">Find observations about care, food, housing and recovery. Each row points to the passage in the original study.</p>
+        <h1 id="hero-title">Wildlife records<br><em>year by year</em></h1>
+        <p class="lead">Explore five years of animal inventories at the Greens Zoological Rescue and Rehabilitation Centre (GZRRC) in Jamnagar, India.</p>
+        <p class="hero-context">Trace a species over time, find where a rescue began and see what researchers reported about food, housing and recovery.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#observations">Explore the data <span aria-hidden="true">↓</span></a>
+          <a class="button primary" href="#inventory">Explore the charts <span aria-hidden="true">↓</span></a>
           <a class="text-link" href="$KAGGLE">View on Kaggle ↗</a>
         </div>
         <div class="release-line">
@@ -38,29 +40,31 @@
         </div>
       </div>
       <aside class="cohort-card" aria-labelledby="cohort-title">
-        <div class="card-kicker">Research collection <span>v$VERSION</span></div>
+        <div class="card-kicker">Inventory explorer <span>v$VERSION</span></div>
         <div class="portrait">
           <div>
-            <h2 id="cohort-title"><strong>$N</strong> observations</h2>
-            <i class="species">$PAPERS papers · 4 species</i>
+            <h2 id="cohort-title"><strong>$ANNUAL</strong> species-year records</h2>
+            <i class="species">2020–21 to <span>2024–25</span></i>
           </div>
           <img src="assets/tiger.svg" width="260" height="236" alt="">
         </div>
         <div class="topic-list">
-          <a href="#OBS011"><span>Tigers</span><span>Study groups ↗</span></a>
-          <a href="#OBS112"><span>Ring-tailed lemur</span><span>Recovery ↗</span></a>
-          <a href="#OBS120"><span>Hamadryas baboon</span><span>Housing ↗</span></a>
-          <a href="#OBS128"><span>African lion</span><span>Cub care ↗</span></a>
+          <a href="#inventory"><span>Species by year</span><span>5 years ↓</span></a>
+          <a href="#countries"><span>Rescue locations</span><span>4 cases ↓</span></a>
+          <a href="#care"><span>Food, housing &amp; recovery</span><span>Care notes ↓</span></a>
+          <a href="#observations"><span>Research data</span><span>$N observations ↓</span></a>
         </div>
       </aside>
     </section>
 
+    $EXPLORER
+
     <section class="section wrap" id="observations" aria-labelledby="data-title">
       <div class="section-heading">
-        <div><div class="eyebrow">Reviewed dataset · v$VERSION</div><h2 id="data-title">Explore observations</h2></div>
+        <div><div class="eyebrow">Reviewed dataset · v$VERSION</div><h2 id="data-title">Research observations</h2></div>
         <a class="text-link" href="data/v$VERSION/observations.csv" download>Download CSV ↓</a>
       </div>
-      <p class="section-intro">A row records one attribute. Several rows can describe the same group or individual. For each finding, the evidence column links to the paper and names the relevant section.</p>
+      <p class="section-intro">These $N observations come from $PAPERS research papers. Each row records one attribute. Several rows can describe the same group or individual. For each finding, the evidence column links to the paper and names the relevant section.</p>
       <div class="table-controls" id="table-controls" hidden>
         <div class="search-field"><label for="search">Search observations</label><input id="search" type="search" placeholder="Try “food”, “enclosure” or “OBS112”" autocomplete="off"></div>
         <div class="type-field"><label for="animal">Animal</label>
@@ -122,31 +126,34 @@
       <div class="method-grid">
         <article><h3>Recovery and return</h3><p>One ring-tailed lemur rejoined its managed group after seven days of follow-up. The paper gives no total length of stay or release date in the wild.</p><a class="text-link" href="#OBS112">See the case →</a></article>
         <article><h3>Group housing and food</h3><p>Researchers described shared enclosures and foods for lemurs and baboons. These observations cannot establish minimum space per animal or a recommended diet.</p><a class="text-link" href="#OBS116">Explore care details →</a></article>
-        <article><h3>Annual inventory</h3><p>The closing figures in GZRRC’s 2024–25 report disagree with its subtotals. We withheld the total and documented the discrepancy alongside earlier reports.</p><a class="text-link" href="$GITHUB/blob/main/docs/REFERENCE_REVIEW.md">Review the reports ↗</a></article>
+        <article><h3>Annual inventory</h3><p>The 2024–25 filings disagree. The chart uses the Central Zoo Authority inventory for that year. Some bird entries are missing and we withheld one possible duplicate.</p><a class="text-link" href="$GITHUB/blob/main/data/v$VERSION/README.md">Review the reports ↗</a></article>
       </div>
       <div class="limits">
         <h3>Checks before publication</h3>
-        <p>We verified all five earlier observations and added 29 from four more papers. A journal article and its PubMed Central copy count once. We keep overlapping release events and unresolved counts out of the research dataset. <a href="$GITHUB/blob/main/docs/REFERENCE_REVIEW.md">Read the source and duplicate checks</a>.</p>
+        <p>We checked each closing count against its male, female and unsexed components. We counted repeated pages once, kept group transfers together and checked names and aliases across rescue accounts. <a href="$GITHUB/blob/main/data/v$VERSION/README.md">Read the source and duplicate checks</a>.</p>
       </div>
     </div></section>
 
     <section class="section wrap source-section" id="sources" aria-labelledby="source-title">
       <div>
-        <div class="eyebrow">Acknowledgements</div><h2 id="source-title">Cite the research</h2>
-        <p class="section-intro">Each study below links to its publisher and archived copy. Credit the original authors, cite the <a href="$KAGGLE">dataset version</a>, retain the <a href="$LICENSE_URL">CC BY 4.0 license</a> and describe any changes.</p>
+        <div class="eyebrow">Acknowledgements</div><h2 id="source-title">Sources and credits</h2>
+        <p class="section-intro">Each study links to its publisher and archive. The <a href="data/v$VERSION/annual_reports.csv">report register</a> lists every annual source. The <a href="data/v$VERSION/rescues.csv">rescue cases</a>, <a href="data/v$VERSION/transfers.csv">acquisitions</a> and <a href="data/v$VERSION/care.csv">care records</a> include individual evidence links. Credit the original authors, cite the <a href="$KAGGLE">dataset version</a>, retain the <a href="$LICENSE_URL">CC BY 4.0 license</a> and describe any changes.</p>
       </div>
-      <div class="source-card">$CITATIONS</div>
+      <div class="source-card">$CITATIONS
+        <details class="paper"><summary>African wild dogs <small>CARE001–007</small></summary>
+          <p>Allwin et al. (2026). Immobilisation and Socialisation Strategies in African Wild Dogs. International Journal of Zoology, 8311481. <a href="https://doi.org/10.1155/ijz/8311481">Original article ↗</a></p></details>
+      </div>
     </section>
 
     <section class="download-section wrap" id="download" aria-labelledby="download-title">
       <div>
         <div class="eyebrow">Version $VERSION</div><h2 id="download-title">Download the dataset</h2>
-        <p>Get both CSV files together with the <a href="data/v$VERSION/README.md">study notes</a>, <a href="data/v$VERSION/DATA_DICTIONARY.md">data dictionary</a>, <a href="data/v$VERSION/CHANGELOG.md">change history</a> and <a href="data/v$VERSION/LICENSE.md">license</a>.</p>
+        <p>Get seven CSV files, including <a href="data/v$VERSION/species_year.csv" download>species by year</a>, together with the <a href="data/v$VERSION/README.md">review notes</a>, <a href="data/v$VERSION/DATA_DICTIONARY.md">data dictionary</a>, <a href="data/v$VERSION/CHANGELOG.md">change history</a> and <a href="data/v$VERSION/LICENSE.md">license</a>.</p>
       </div>
       <div class="download-actions">
-        <a class="button primary" href="downloads/vantara-gzrrc-wildlife-studies-v$VERSION.zip" download>Download ZIP <span aria-hidden="true">↓</span></a>
+        <a class="button primary" href="downloads/vantara-gzrrc-open-data-v$VERSION.zip" download>Download ZIP <span aria-hidden="true">↓</span></a>
         <a class="button secondary" href="$KAGGLE">View on Kaggle ↗</a>
-        <p class="download-caption">Six files · CSV and Markdown · <a href="downloads/vantara-gzrrc-tiger-study-v0.1.0.zip" download>Previous release</a></p>
+        <p class="download-caption">11 files · Earlier versions · <a href="downloads/vantara-gzrrc-wildlife-studies-v0.2.0.zip" download>v0.2</a> · <a href="downloads/vantara-gzrrc-tiger-study-v0.1.0.zip" download>v0.1</a></p>
       </div>
     </section>
   </main>
@@ -157,9 +164,10 @@
         <p>An independent project by <a href="$PROFILE">Bhavik Limani</a>.<br>This project is unaffiliated with Vantara, the study authors and the publisher.</p>
       </div>
       <div class="footer-bottom">
-        <p>Data v$VERSION · Adapted under <a href="$LICENSE_URL">CC BY 4.0</a> from <i>Frontiers in Veterinary Science</i> (2026)<br>$CREDITS</p>
+        <p>Study observations v$VERSION · Adapted under <a href="$LICENSE_URL">CC BY 4.0</a> from <i>Frontiers in Veterinary Science</i> (2026)<br>$CREDITS</p>
         <div><a href="#sources">Acknowledgements</a><a href="$KAGGLE">Kaggle</a><a href="$GITHUB">GitHub</a><a href="$GITHUB/issues/new">Report an error</a></div>
       </div>
+      <p class="footer-license">Annual records credit <a href="data/v$VERSION/annual_reports.csv">GZRRC and the Central Zoo Authority</a>. We thank <a href="https://doi.org/10.1155/ijz/8311481">Allwin et al.</a>, Vantara, Reliance Foundation, the Centre for Orangutan Protection, Indonesia’s Ministry of Forestry, The Indian Express and The Times of India for the <a href="data/v$VERSION/rescues.csv">rescue</a> and <a href="data/v$VERSION/care.csv">care evidence</a>.</p>
       <p class="footer-license">Daily links and availability checks reference <a href="https://vantara.in/en/resources">Vantara</a>, <a href="https://www.gzrrc.in/">GZRRC</a>, <a href="https://www.youtube.com/@reliancevantara">YouTube</a> and <a href="https://europepmc.org/">Europe PMC</a>. Their original material remains with the source publishers.</p>
       <p class="footer-license">We structured the published observations, standardized terminology and dates, and added provenance fields. <a href="data/v$VERSION/LICENSE.md">Full credit and license</a> · <a href="$GITHUB/blob/main/LICENSE">Website code under MIT</a></p>
     </div>

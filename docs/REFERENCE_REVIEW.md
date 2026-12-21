@@ -1,5 +1,7 @@
 # Reference review for v0.2
 
+**Historical review.** The [v0.3 review](../data/v0.3.0/README.md) adds the 2022–23 filing and the 2024–25 CZA comparison, with [links to every annual source](../data/v0.3.0/annual_reports.csv).
+
 **20 December 2026** · The dataset draws on five research papers licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We checked each paper’s license and publication status. The other links below provide context and leads for further review. We found no equivalent open license for the annual reports or workshop handout.
 
 ## Research and duplicate checks

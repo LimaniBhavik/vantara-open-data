@@ -13,3 +13,6 @@
 
 /downloads/*
   Cache-Control: public, max-age=86400
+
+/data/v0.3.0/*
+  Cache-Control: public, max-age=86400

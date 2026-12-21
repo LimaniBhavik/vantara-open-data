@@ -15,17 +15,26 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = Path("data/v0.2.0")
-ARCHIVE = Path("downloads/vantara-gzrrc-wildlife-studies-v0.2.0.zip")
+DATA = Path("data/v0.3.0")
+ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.3.0.zip")
+V02_DATA = Path("data/v0.2.0")
+V02_ARCHIVE = Path("downloads/vantara-gzrrc-wildlife-studies-v0.2.0.zip")
 PREVIOUS_DATA = Path("data/v0.1.0")
 PREVIOUS_ARCHIVE = Path("downloads/vantara-gzrrc-tiger-study-v0.1.0.zip")
-RELEASES = ((DATA, ARCHIVE, "files"), (PREVIOUS_DATA, PREVIOUS_ARCHIVE, "previous_files"))
 OBSERVATIONS = {f"OBS{n:03d}" for n in (*range(11, 16), *range(101, 130))}
-FILES = {"observations.csv", "sources.csv", "CHANGELOG.md", "DATA_DICTIONARY.md",
-         "LICENSE.md", "README.md"}
-OUTPUTS = {folder / name for folder, _, _ in RELEASES for name in FILES} | {
-    ARCHIVE, PREVIOUS_ARCHIVE, Path("index.html"), Path("_headers"), Path("assets/app.js"),
-    Path("assets/style.css"), Path("assets/tiger.svg"),
+STUDY_FILES = {"observations.csv", "sources.csv", "CHANGELOG.md", "DATA_DICTIONARY.md",
+               "LICENSE.md", "README.md"}
+NEW_TABLES = {"species_year.csv", "annual_reports.csv", "care.csv", "rescues.csv", "transfers.csv"}
+RELEASES = (
+    (DATA, ARCHIVE, "files", STUDY_FILES | NEW_TABLES),
+    (V02_DATA, V02_ARCHIVE, "v02_files", STUDY_FILES),
+    (PREVIOUS_DATA, PREVIOUS_ARCHIVE, "previous_files", STUDY_FILES),
+)
+STATIC = {"_headers", "assets/style.css", "assets/app.js", "assets/tiger.svg",
+          "assets/charts.js", "assets/charts.css"}
+EXPLORER = Path("assets/explorer.json")
+OUTPUTS = {folder / name for folder, _, _, files in RELEASES for name in files} | {
+    ARCHIVE, V02_ARCHIVE, PREVIOUS_ARCHIVE, Path("index.html"), EXPLORER, *map(Path, STATIC),
 }
 
 
@@ -106,29 +115,128 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(result.returncode == 0, succeeds, result.stdout + result.stderr)
 
     def read_csv(self, name):
-        with (self.root / DATA / name).open(encoding="utf-8", newline="") as stream:
+        with (self.root / DATA / name).open(encoding="utf-8-sig", newline="") as stream:
             return list(csv.DictReader(stream))
+
+    def replace_table(self, name, rows):
+        """Refresh the test manifest so a rejected edit exercises semantic validation."""
+        path = self.root / DATA / name
+        with path.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+        self.publication["files"][name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        (self.root / "publication.json").write_text(json.dumps(self.publication))
 
     def test_public_download_matches_reviewed_files(self):
         self.build()
         self.build("--check")
         self.assertEqual({p.relative_to(self.dist) for p in self.dist.rglob("*") if p.is_file()}, OUTPUTS)
-        self.assertEqual(self.publication["version"], "0.2.0")
-        for folder, download, key in RELEASES:
+        self.assertEqual(self.publication["version"], "0.3.0")
+        for folder, download, key, files in RELEASES:
             with self.subTest(release=folder):
                 hashes = self.publication[key]
-                self.assertEqual(set(hashes), FILES | {"dataset-metadata.json"})
+                self.assertEqual(set(hashes), files | {"dataset-metadata.json"})
                 for name, digest in hashes.items():
                     raw = (self.root / folder / name).read_bytes()
                     self.assertEqual(hashlib.sha256(raw).hexdigest(), digest, name)
                 with ZipFile(self.dist / download) as archive:
-                    self.assertCountEqual(archive.namelist(), FILES)
-                    for name in FILES:
+                    self.assertCountEqual(archive.namelist(), files)
+                    for name in files:
                         expected = (self.root / folder / name).read_bytes()
                         self.assertEqual((self.dist / folder / name).read_bytes(), expected)
                         self.assertEqual(archive.read(name), expected)
-        for name in ("_headers", "assets/style.css", "assets/app.js", "assets/tiger.svg"):
+        for name in STATIC:
             self.assertEqual((self.dist / name).read_bytes(), (self.root / "site" / name).read_bytes())
+
+    def test_explorer_matches_each_reviewed_table(self):
+        self.build()
+        explorer = json.loads((self.dist / EXPLORER).read_text(encoding="utf-8"))
+        expected = {Path(name).stem: self.read_csv(name)
+                    for name in NEW_TABLES | {"observations.csv"}}
+        self.assertEqual(set(explorer), set(expected))
+        for key, rows in expected.items():
+            with self.subTest(table=key):
+                self.assertTrue(rows)
+                self.assertEqual(len(explorer[key]), len(rows))
+                for index, row in enumerate(rows):
+                    self.assertEqual(explorer[key][index], row, f"{key} row {index + 1}")
+        page = Page((self.dist / "index.html").read_text(encoding="utf-8"))
+        for section in ("inventory", "countries", "care"):
+            self.assertIn(section, page.ids)
+        for asset in ("assets/charts.js", "assets/charts.css"):
+            self.assertIn(asset, [urlsplit(link).path.lstrip("/") for link in page.links])
+
+    def test_inventory_series_and_reconciled_years(self):
+        inventory = self.read_csv("species_year.csv")
+        reports = {r["source_id"]: r for r in self.read_csv("annual_reports.csv")}
+        self.assertEqual(set(reports) - {"AR2025"}, {r["source_id"] for r in inventory})
+        self.assertIn("cross-check only", reports["AR2025"]["report_scope"])
+        current = [r for r in inventory if r["year"] == "2024-25"]
+        self.assertEqual(len(current), 856)
+        self.assertEqual({r["source_id"] for r in current}, {"CZA2025"})
+        self.assertFalse(any(r["locator"].endswith("row 468") for r in current))
+        self.assertEqual(sum("Same closing count in AR2025" in r["review_note"] for r in current), 389)
+        for row in inventory:
+            report = reports[row["source_id"]]
+            self.assertEqual((row["year"], row["coverage"]), (report["year"], report["coverage"]))
+        self.assertEqual(len(inventory), len({r["record_id"] for r in inventory}))
+        self.assertEqual(len(inventory), len({(r["year"], r["series_id"]) for r in inventory}))
+        self.assertEqual({r["coverage"] for r in inventory if r["year"] == "2020-21"}, {"date_conflict"})
+        self.assertEqual({r["coverage"] for r in inventory if r["year"] == "2024-25"}, {"partial"})
+        for year, expected in (("2021-22", 1873), ("2022-23", 3889), ("2023-24", 10360)):
+            with self.subTest(year=year):
+                group = [row for row in inventory if row["year"] == year]
+                self.assertEqual({row["coverage"] for row in group}, {"reconciled"})
+                self.assertTrue(all(row["closing"].isdigit() for row in group))
+                self.assertEqual(sum(int(row["closing"]) for row in group), expected)
+
+    def test_country_evidence_scopes_and_duplicate_checks(self):
+        transfers = self.read_csv("transfers.csv")
+        rescues = self.read_csv("rescues.csv")
+        pairs = {(r["report_period"], r["scientific_name"], r["country_of_origin"])
+                 for r in transfers}
+        self.assertEqual(len(pairs), len(transfers))
+        self.assertEqual(len({r["subject"] for r in rescues}), len(rescues))
+        self.assertTrue(all(int(r["animals"]) > 0 for r in transfers))
+        self.assertNotIn("rescue_country", transfers[0])
+        heera, = [r for r in rescues if "Heera" in r["subject"]]
+        self.assertEqual((heera["rescue_country"], heera["return_country"]), ("India", "Indonesia"))
+        self.assertEqual(heera["duration_days"], "")
+        for name in ("transfers.csv", "rescues.csv", "care.csv"):
+            with self.subTest(table=name):
+                rows = self.read_csv(name)
+                self.assertEqual(len({r["record_id"] for r in rows}), len(rows))
+                for row in rows:
+                    self.assertTrue(row["source_url"].startswith("https://"), row["record_id"])
+                    self.assertTrue(row["locator"].strip(), row["record_id"])
+
+    def test_invalid_inventory_fails_even_with_updated_hash(self):
+        self.build()
+        rows = self.read_csv("species_year.csv")
+        first, other = [row for row in rows if row["year"] == "2021-22"][:2]
+        unrelated = next(row["source_id"] for row in rows if row["year"] != first["year"])
+        for column, value in (("series_id", other["series_id"]),
+                              ("record_id", other["record_id"]),
+                              ("source_id", unrelated),
+                              ("closing", str(int(first["closing"]) + 1))):
+            with self.subTest(column=column):
+                edited = [dict(row, **{column: value}) if row is first else row for row in rows]
+                self.replace_table("species_year.csv", edited)
+                self.build(succeeds=False)
+
+    def test_unexplained_duration_and_invalid_evidence_are_rejected(self):
+        for table, change in (
+            ("rescues.csv", {"duration_days": "12", "duration_context": ""}),
+            ("care.csv", {"source_url": "javascript:void(0)"}),
+            ("transfers.csv", {"locator": ""}),
+        ):
+            with self.subTest(table=table):
+                rows = self.read_csv(table)
+                self.replace_table(table, [dict(rows[0], **change), *rows[1:]])
+                self.build(succeeds=False)
+                self.replace_table(table, rows)
+                self.build()
 
     def test_evidence_and_credits_are_visible_without_javascript(self):
         self.build()
@@ -184,7 +292,7 @@ class SiteTests(unittest.TestCase):
                     self.assertIn(unquote(parts.fragment), page.ids)
 
     def test_unexpected_inputs_never_reach_public_files(self):
-        for path in (DATA / "private.csv", PREVIOUS_DATA / "private.csv",
+        for path in (DATA / "private.csv", V02_DATA / "private.csv", PREVIOUS_DATA / "private.csv",
                      Path("site/assets/notes.txt"), Path("site/.env")):
             (self.root / path).write_text("unpublished-notes")
         result = subprocess.run([sys.executable, "-B", "scripts/build.py"], cwd=self.root,
@@ -194,15 +302,15 @@ class SiteTests(unittest.TestCase):
         self.assertLessEqual(actual, OUTPUTS)
         if result.returncode == 0:
             self.assertEqual(actual, OUTPUTS)
-        for _, download, _ in RELEASES:
+        for _, download, _, files in RELEASES:
             if (self.dist / download).exists():
                 with ZipFile(self.dist / download) as archive:
-                    self.assertCountEqual(archive.namelist(), FILES)
+                    self.assertCountEqual(archive.namelist(), files)
 
     def test_tampered_release_is_rejected(self):
         self.build()
-        for folder, _, _ in RELEASES:
-            for name in ("observations.csv", "dataset-metadata.json"):
+        for folder, _, _, files in RELEASES:
+            for name in sorted((files & NEW_TABLES) | {"observations.csv", "dataset-metadata.json"}):
                 with self.subTest(release=folder, name=name):
                     path = self.root / folder / name
                     original = path.read_bytes()
@@ -213,24 +321,19 @@ class SiteTests(unittest.TestCase):
     def test_duplicate_or_misattributed_observation_fails_even_with_updated_hash(self):
         self.build()
         observations = self.read_csv("observations.csv")
-        path = self.root / DATA / "observations.csv"
         first = observations[0]
         other = next(row for row in observations if row["source_id"] != first["source_id"])
         for field in ("observation_id", "source_id"):
             with self.subTest(field=field):
                 changed = dict(first, **{field: other[field]})
-                with path.open("w", encoding="utf-8", newline="") as stream:
-                    writer = csv.DictWriter(stream, fieldnames=list(first), lineterminator="\n")
-                    writer.writeheader()
-                    writer.writerows([changed, *observations[1:]])
-                self.publication["files"][path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
-                (self.root / "publication.json").write_text(json.dumps(self.publication))
+                self.replace_table("observations.csv", [changed, *observations[1:]])
                 self.build(succeeds=False)
 
     def test_check_rejects_changed_or_extra_output_without_repairing_it(self):
         self.build()
         self.build("--check")
-        for path in (self.dist / "index.html", self.dist / ARCHIVE,
+        for path in (self.dist / "index.html", self.dist / EXPLORER,
+                     self.dist / ARCHIVE, self.dist / V02_ARCHIVE,
                      self.dist / PREVIOUS_ARCHIVE, self.dist / "unexpected.txt"):
             with self.subTest(path=path):
                 original = path.read_bytes() if path.exists() else None

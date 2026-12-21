@@ -300,3 +300,7 @@ tr:target{background:#fff5dc}
 @media print{tr[hidden]{display:table-row!important}#paging,#feed-tools,#show-links{display:none!important}}
 
 .skip-link:not(:focus){clip-path:inset(50%)}
+
+.portrait h2 strong{font-size:clamp(3.3rem,6vw,5.45rem)}
+@media(max-width:420px){.portrait h2 strong{font-size:clamp(2.45rem,12vw,3.25rem)}}
+.portrait .species span{white-space:nowrap}

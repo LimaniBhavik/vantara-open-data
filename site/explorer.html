@@ -1,0 +1,92 @@
+<div class="wild-data">
+  <div class="wrap">
+    <p id="explorer-status" role="status">Loading the explorer…</p>
+    <noscript>Enable JavaScript for the charts or <a href="#download">download the source files</a>.</noscript>
+  </div>
+  <section id="inventory" class="wrap wd-section" aria-labelledby="wd-inventory-title">
+    <div class="eyebrow">GZRRC and Central Zoo Authority inventories</div>
+    <h2 id="wd-inventory-title">Species by year</h2>
+    <p class="wd-intro">Compare the number of animals listed at the end of each reporting year. One animal can appear in several years. Select a year in the chart to see the original entry.</p>
+    <div class="wd-interactive" hidden>
+      <div class="wd-controls">
+        <label>Search common or scientific names<input id="species-search" type="search" placeholder="Try leopard or Panthera" autocomplete="off"></label>
+        <label>Species label<select id="species-select"></select></label>
+        <button type="button" id="species-reset" class="wd-reset">Reset</button>
+      </div>
+      <p id="species-count" class="wd-small" role="status"></p>
+      <div class="wd-split">
+        <div class="wd-panel" id="species-panel">
+          <h3 id="species-name"></h3>
+          <i class="wd-small" id="scientific-name"></i>
+          <div id="year-chart" class="wd-years" role="group" aria-label="Closing animal count by reporting year"></div>
+          <div id="year-evidence" class="wd-evidence" aria-live="polite"></div>
+        </div>
+        <div class="wd-panel wd-wash">
+          <h3>Largest reported counts</h3>
+          <label class="wd-inline">Reporting year<select id="inventory-year"></select></label>
+          <div id="inventory-rank" class="wd-bars"></div>
+          <p class="wd-small" id="rank-caption"></p>
+        </div>
+      </div>
+      <p class="wd-note"><b>Reading the gaps.</b> “No row” means no matching record in the available data. A reported zero appears as 0. The 2020–21 filing has conflicting dates. The 2024–25 extract from the Central Zoo Authority is partial, so it cannot support a centre-wide total.</p>
+    </div>
+  </section>
+
+  <section id="countries" class="wd-section wd-shade" aria-labelledby="wd-countries-title">
+    <div class="wrap">
+      <div class="eyebrow">Geography</div>
+      <h2 id="wd-countries-title">Rescues and transfers</h2>
+      <p class="wd-intro">A rescue country records where people intervened. The acquisition register gives a country of origin for each transfer. Neither field establishes an animal’s birthplace or native range.</p>
+      <div class="wd-interactive" hidden>
+        <div class="wd-controls">
+          <label>Filter by country<select id="country-select"><option value="">All countries</option></select></label>
+          <button type="button" class="wd-reset" id="country-reset">Clear country</button>
+        </div>
+        <p role="status" class="wd-small" id="country-summary"></p>
+        <div class="wd-split wd-countries">
+          <div class="wd-panel">
+            <h3>Rescue accounts</h3>
+            <p class="wd-small">Bars count cases by rescue country. One case can involve several animals.</p>
+            <div class="wd-bars" id="rescue-chart"></div>
+            <div id="rescue-list"></div>
+          </div>
+          <div class="wd-panel">
+            <h3>Selected acquisitions · 2023–24</h3>
+            <p class="wd-small">Bars count selected rows by reported origin. Choose a country to see the animal counts and source pages for individual entries.</p>
+            <div id="transfer-chart" class="wd-bars"></div>
+            <div id="transfer-list"></div>
+            <button type="button" class="wd-more" id="transfer-more">Show more transfers</button>
+          </div>
+        </div>
+        <p class="wd-note">Filtering includes return and transfer countries listed in a rescue account. The two charts show the full selection for comparison. A transfer can also appear in an inventory. Keep these figures separate.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="care" class="wrap wd-section" aria-labelledby="wd-care-title">
+    <div class="eyebrow">Animal care and recovery</div>
+    <h2 id="wd-care-title">What happened during care?</h2>
+    <p class="wd-intro">Explore reported housing, feeding and recovery milestones. Follow-up visits mark observations along the way. They cannot establish how long an animal stayed at the centre.</p>
+    <div class="wd-interactive" hidden>
+      <div class="wd-controls">
+        <label>Topic<select id="care-type"><option value="">All topics</option></select></label>
+        <label>Species or group<select id="care-species"><option value="">All species and groups</option></select></label>
+        <button type="button" id="care-reset" class="wd-reset">Reset</button>
+      </div>
+      <div class="wd-split wd-care">
+        <div class="wd-panel wd-wash">
+          <h3>Records by topic</h3>
+          <p class="wd-small">Counts reflect the selected species or group. Choose a bar to filter the records.</p>
+          <div class="wd-bars" id="care-chart"></div>
+          <div id="care-timing" class="wd-evidence"></div>
+        </div>
+        <div>
+          <p role="status" id="care-summary" class="wd-small"></p>
+          <div id="care-list"></div>
+          <button type="button" class="wd-more" id="care-more">Show more records</button>
+        </div>
+      </div>
+      <p class="wd-note">Food descriptions apply to the groups studied. Shared enclosure measurements give no per-animal space requirement. Read each source for the specific setting and time period.</p>
+    </div>
+  </section>
+</div>

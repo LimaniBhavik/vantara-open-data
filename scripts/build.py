@@ -1,5 +1,6 @@
 """Render only the reviewed public release. Run from a checkout with Python 3.9+."""
 import argparse
+from explorer import ADDITIONS, explorer
 import csv
 import hashlib
 import io
@@ -17,7 +18,7 @@ DIST = ROOT / "dist"
 FILES = {"observations.csv", "sources.csv", "LICENSE.md", "DATA_DICTIONARY.md",
          "README.md", "CHANGELOG.md"}
 UPLOAD_ONLY = "dataset-metadata.json"
-STATIC = ("assets/app.js", "assets/style.css", "assets/tiger.svg", "_headers")
+STATIC = ("assets/charts.css", "assets/charts.js", "assets/app.js", "assets/style.css", "assets/tiger.svg", "_headers")
 STUDIES = {
     "SRC009": ("Tiger", "Annual health checks", range(11, 16)),
     "SRC101": ("Tiger", "Second tiger study", range(101, 109)),
@@ -36,7 +37,10 @@ ARTICLE_ROOT = "https://www.frontiersin.org/journals/veterinary-science/articles
 
 
 def read_release(version, hashes):
-    if version not in ("0.1.0", "0.2.0") or set(hashes) != FILES | {UPLOAD_ONLY}:
+    expected_files = FILES | {UPLOAD_ONLY}
+    if version == "0.3.0":
+        expected_files |= ADDITIONS
+    if version not in ("0.1.0", "0.2.0", "0.3.0") or set(hashes) != expected_files:
         raise ValueError("Unexpected release or file list")
     folder = ROOT / "data" / ("v" + version)
     payload = {}
@@ -142,7 +146,7 @@ def citation(source):
       <a href="https://doi.org/{escape(source["doi"])}">DOI ↗</a></div></details>"""
 
 
-def render(config, sources, obs):
+def render(config, sources, obs, charts):
     feed = json.loads((ROOT / "monitor/latest.json").read_text(encoding="utf8"))
     latest = feed["sources"]["youtube"]["items"]
     video = ""
@@ -156,6 +160,8 @@ def render(config, sources, obs):
                   CHECKED=feed["checked_at"], PAPERS=len(sources), SNAPSHOT=json.dumps(feed, separators=(",", ":")))
     safe = {k: escape(str(v)) for k, v in values.items()}
     safe["VIDEO"] = video
+    safe["ANNUAL"] = f'{len(json.loads(charts)["species_year"]):,}'
+    safe["EXPLORER"] = (SITE / "explorer.html").read_text(encoding="utf8")
     safe["ROWS"] = "\n".join(render_row(r, sources[r["source_id"]]) for r in obs)
     safe["CITATIONS"] = "\n".join(citation(s) for s in sources.values())
     safe["CREDITS"] = " · ".join(
@@ -176,17 +182,20 @@ def archive(payload, prepared):
     return buf.getvalue()
 
 
-def outputs():
+def outputs(preview=False):
     config = json.loads((ROOT / "publication.json").read_text(encoding="utf-8"))
     version = config["version"]
     current = read_release(version, config["files"])
     previous = read_release("0.1.0", config["previous_files"])
     meta = json.loads(current.pop(UPLOAD_ONLY))
     previous.pop(UPLOAD_ONLY)
-    if not config["kaggle_published"] or config["kaggle_url"] != "https://www.kaggle.com/datasets/" + meta["id"] + "/versions/2":
+    v02 = read_release("0.2.0", config["v02_files"])
+    v02.pop(UPLOAD_ONLY)
+    if (not preview and not config["kaggle_published"]) or config["kaggle_url"] != "https://www.kaggle.com/datasets/" + meta["id"] + "/versions/3":
         raise ValueError("Verify Kaggle release before building")
     sources, obs = validate(current, previous)
-    result = {"index.html": render(config, sources, obs)}
+    charts = explorer(current, v02, records, index)
+    result = {"index.html": render(config, sources, obs, charts), "assets/explorer.json": charts}
     for name in STATIC:
         path = SITE / name
         if path.resolve() != path:
@@ -194,7 +203,8 @@ def outputs():
         result[name] = path.read_bytes()
     for release, files, name, prepared in (
         ("0.1.0", previous, "tiger-study", "2026-12-19"),
-        (version, current, "wildlife-studies", config["prepared_on"]),
+        ("0.2.0", v02, "wildlife-studies", "2026-12-20"),
+        (version, current, "open-data", config["prepared_on"]),
     ):
         result.update({f"data/v{release}/{key}": value for key, value in files.items()})
         result[f"downloads/vantara-gzrrc-{name}-v{release}.zip"] = archive(files, date.fromisoformat(prepared))
@@ -204,8 +214,9 @@ def outputs():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Compare dist to the approved build without writing")
+    parser.add_argument("--preview", action="store_true", help="Allow local review before publishing to Kaggle")
     args = parser.parse_args()
-    expected = outputs()
+    expected = outputs(args.preview)
     if DIST.is_symlink() or any(p.is_symlink() for p in DIST.rglob("*")):
         raise SystemExit("Refusing symlinks in dist")
     existing = {p.relative_to(DIST).as_posix() for p in DIST.rglob("*") if p.is_file()}

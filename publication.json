@@ -1,21 +1,26 @@
 {
-  "version": "0.2.0",
-  "prepared_on": "2026-12-20",
-  "reviewed_on": "2026-12-20",
+  "version": "0.3.0",
+  "prepared_on": "2026-12-21",
+  "reviewed_on": "2026-12-21",
   "github_profile": "https://github.com/LimaniBhavik",
   "github_repository": "https://github.com/LimaniBhavik/vantara-open-data",
-  "kaggle_url": "https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/2",
+  "kaggle_url": "https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/3",
   "kaggle_dataset_id": 14575311,
   "kaggle_published": true,
   "cloudflare_url": "https://vantara-open-data.pages.dev/",
   "files": {
-    "CHANGELOG.md": "c122b1ee6889ca4cf634740f09415f631c56c2e62ac5b568d1861f5656013fa3",
-    "DATA_DICTIONARY.md": "01fbaa5ca123de63997f01d85f46eaa06ab25dad2978fbd872eae1231976b521",
-    "LICENSE.md": "447141a6aaa6e66a0bb1b4b69bf73bef7f1a38fe96bc5f850c7a7d1080a3d775",
-    "README.md": "b096f527b9542b0ea8ba9308272ce970240cb819917e241be4c6a155d527025a",
-    "dataset-metadata.json": "9ec81c72e17eac6cf300fd8ca35f515bfe3a382962cd0e6dc25f45d9a8791619",
+    "CHANGELOG.md": "3b9b585ac7665c9841037661f8b1a4f59c767fb0b2c1d8c67fa41f1b56ac40fc",
+    "DATA_DICTIONARY.md": "a66f613f3478b85fe12558377fec139dbaf86ed20c23b660b9012303becd5109",
+    "LICENSE.md": "0483471c6473004b4374d2cb154995345e076d1ff2e0c95b66efd0f27b70a73d",
+    "README.md": "81e9b3b2ffd1855566c4b59b22236ab50ffc3ab54e3caa6ec192baf634cc8bd6",
+    "annual_reports.csv": "60f565b31d5275ec9deec84eba80de62596cbc8ff4533ec409774b4c8ee855a3",
+    "care.csv": "b5a3d1c83985085bed2dd7f036f25c07a67386c179bf51d895d53bd5cc11ab0f",
+    "dataset-metadata.json": "0d492716be2ab938866a48bb29fd7ab1154eb877da8c92df2719d89d5747972d",
     "observations.csv": "71d0360ee03e1edd32d27fa3af649d439afe46986b72a5f595be1f8c6b582a1b",
-    "sources.csv": "c60153ece9e9ee2b2f4b455137ae7e17b4492514b3b2071aeaad70930742085a"
+    "rescues.csv": "3eb316624b04eeda61335dcfc75b6ea96fe2f324346e8c0a5154373edac51d1f",
+    "sources.csv": "c60153ece9e9ee2b2f4b455137ae7e17b4492514b3b2071aeaad70930742085a",
+    "species_year.csv": "5ce8dfa55c73a2943b86c1406440b4e2111001d963a87025aa4aeb35783178d2",
+    "transfers.csv": "d13017798dfabfc571aa351ce6c5a32fd9d913cc107f466d9161b0f4ba54d6e9"
   },
   "previous_files": {
     "CHANGELOG.md": "6dae67422e52d96b90b6d3fc9b6490840c0e95ec838863918110f3c7e785fce4",
@@ -25,5 +30,14 @@
     "dataset-metadata.json": "107dc411622a1673f3b2549abc9157cef70881e07a4bb48dcbbfcff01a35242e",
     "observations.csv": "32264ece8445b86571b11cc4e479f980bd5faff4a0194a084e8482e86ee647d9",
     "sources.csv": "0fde275bc4a0af4c992d260dfaf412b977b55e211766008f69434c79f3e27538"
+  },
+  "v02_files": {
+    "CHANGELOG.md": "c122b1ee6889ca4cf634740f09415f631c56c2e62ac5b568d1861f5656013fa3",
+    "DATA_DICTIONARY.md": "01fbaa5ca123de63997f01d85f46eaa06ab25dad2978fbd872eae1231976b521",
+    "LICENSE.md": "447141a6aaa6e66a0bb1b4b69bf73bef7f1a38fe96bc5f850c7a7d1080a3d775",
+    "README.md": "b096f527b9542b0ea8ba9308272ce970240cb819917e241be4c6a155d527025a",
+    "dataset-metadata.json": "9ec81c72e17eac6cf300fd8ca35f515bfe3a382962cd0e6dc25f45d9a8791619",
+    "observations.csv": "71d0360ee03e1edd32d27fa3af649d439afe46986b72a5f595be1f8c6b582a1b",
+    "sources.csv": "c60153ece9e9ee2b2f4b455137ae7e17b4492514b3b2071aeaad70930742085a"
   }
 }
