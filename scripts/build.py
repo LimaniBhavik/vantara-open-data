@@ -18,7 +18,7 @@ DIST = ROOT / "dist"
 FILES = {"observations.csv", "sources.csv", "LICENSE.md", "DATA_DICTIONARY.md",
          "README.md", "CHANGELOG.md"}
 UPLOAD_ONLY = "dataset-metadata.json"
-STATIC = ("assets/charts.css", "assets/charts.js", "assets/app.js", "assets/style.css", "assets/tiger.svg", "_headers")
+STATIC = ("assets/land.svg", "assets/charts.css", "assets/charts.js", "assets/app.js", "assets/style.css", "assets/tiger.svg", "_headers")
 STUDIES = {
     "SRC009": ("Tiger", "Annual health checks", range(11, 16)),
     "SRC101": ("Tiger", "Second tiger study", range(101, 109)),
@@ -38,9 +38,11 @@ ARTICLE_ROOT = "https://www.frontiersin.org/journals/veterinary-science/articles
 
 def read_release(version, hashes):
     expected_files = FILES | {UPLOAD_ONLY}
-    if version == "0.3.0":
+    if version in ("0.3.0", "0.4.0"):
         expected_files |= ADDITIONS
-    if version not in ("0.1.0", "0.2.0", "0.3.0") or set(hashes) != expected_files:
+    if version == "0.4.0":
+        expected_files |= {"country_labels.csv", "care_intervals.csv"}
+    if version not in ("0.1.0", "0.2.0", "0.3.0", "0.4.0") or set(hashes) != expected_files:
         raise ValueError("Unexpected release or file list")
     folder = ROOT / "data" / ("v" + version)
     payload = {}
@@ -191,10 +193,12 @@ def outputs(preview=False):
     previous.pop(UPLOAD_ONLY)
     v02 = read_release("0.2.0", config["v02_files"])
     v02.pop(UPLOAD_ONLY)
-    if (not preview and not config["kaggle_published"]) or config["kaggle_url"] != "https://www.kaggle.com/datasets/" + meta["id"] + "/versions/3":
+    v03 = read_release("0.3.0", config["v03_files"])
+    v03.pop(UPLOAD_ONLY)
+    if (not preview and not config["kaggle_published"]) or config["kaggle_url"] != "https://www.kaggle.com/datasets/" + meta["id"] + "/versions/4":
         raise ValueError("Verify Kaggle release before building")
     sources, obs = validate(current, previous)
-    charts = explorer(current, v02, records, index)
+    charts = explorer(current, v03, records, index)
     result = {"index.html": render(config, sources, obs, charts), "assets/explorer.json": charts}
     for name in STATIC:
         path = SITE / name
@@ -204,6 +208,7 @@ def outputs(preview=False):
     for release, files, name, prepared in (
         ("0.1.0", previous, "tiger-study", "2026-12-19"),
         ("0.2.0", v02, "wildlife-studies", "2026-12-20"),
+        ("0.3.0", v03, "open-data", "2026-12-21"),
         (version, current, "open-data", config["prepared_on"]),
     ):
         result.update({f"data/v{release}/{key}": value for key, value in files.items()})

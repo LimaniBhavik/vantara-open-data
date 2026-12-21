@@ -18,7 +18,7 @@
     <div class="header-inner wrap">
       <a class="brand" href="#top"><img src="assets/tiger.svg" alt="" width="44" height="40"><span>Vantara <strong>Open Data</strong></span></a>
       <nav aria-label="Main navigation">
-        <a href="#inventory">Charts</a><a href="#updates">Updates</a><a href="#sources">Sources</a>
+        <a href="#inventory">Charts</a><a href="#countries">Map</a><a href="#updates">Updates</a><a href="#sources">Sources</a>
         <a class="nav-download" href="#download">Download <span aria-hidden="true">↓</span></a>
       </nav>
     </div>
@@ -50,8 +50,9 @@
         </div>
         <div class="topic-list">
           <a href="#inventory"><span>Species by year</span><span>5 years ↓</span></a>
-          <a href="#countries"><span>Rescue locations</span><span>4 cases ↓</span></a>
-          <a href="#care"><span>Food, housing &amp; recovery</span><span>Care notes ↓</span></a>
+          <a href="#countries"><span>Rescue map</span><span>9 cases ↓</span></a>
+          <a href="#timing"><span>Time in care</span><span>16 intervals ↓</span></a>
+          <a href="#care"><span>Food &amp; housing</span><span>Species profiles ↓</span></a>
           <a href="#observations"><span>Research data</span><span>$N observations ↓</span></a>
         </div>
       </aside>
@@ -126,7 +127,7 @@
       <div class="method-grid">
         <article><h3>Recovery and return</h3><p>One ring-tailed lemur rejoined its managed group after seven days of follow-up. The paper gives no total length of stay or release date in the wild.</p><a class="text-link" href="#OBS112">See the case →</a></article>
         <article><h3>Group housing and food</h3><p>Researchers described shared enclosures and foods for lemurs and baboons. These observations cannot establish minimum space per animal or a recommended diet.</p><a class="text-link" href="#OBS116">Explore care details →</a></article>
-        <article><h3>Annual inventory</h3><p>The 2024–25 filings disagree. The chart uses the Central Zoo Authority inventory for that year. Some bird entries are missing and we withheld one possible duplicate.</p><a class="text-link" href="$GITHUB/blob/main/data/v$VERSION/README.md">Review the reports ↗</a></article>
+        <article><h3>Annual inventory</h3><p>The archived national report restored all 25 missing bird entries. We withheld a possible duplicate for white rhinoceroses. The latest annual report we could verify covers 2024–25.</p><a class="text-link" href="$GITHUB/blob/main/data/v$VERSION/README.md">Review the reports ↗</a></article>
       </div>
       <div class="limits">
         <h3>Checks before publication</h3>
@@ -148,12 +149,12 @@
     <section class="download-section wrap" id="download" aria-labelledby="download-title">
       <div>
         <div class="eyebrow">Version $VERSION</div><h2 id="download-title">Download the dataset</h2>
-        <p>Get seven CSV files, including <a href="data/v$VERSION/species_year.csv" download>species by year</a>, together with the <a href="data/v$VERSION/README.md">review notes</a>, <a href="data/v$VERSION/DATA_DICTIONARY.md">data dictionary</a>, <a href="data/v$VERSION/CHANGELOG.md">change history</a> and <a href="data/v$VERSION/LICENSE.md">license</a>.</p>
+        <p>Get nine CSV files, including <a href="data/v$VERSION/species_year.csv" download>species by year</a>, together with the <a href="data/v$VERSION/README.md">review notes</a>, <a href="data/v$VERSION/DATA_DICTIONARY.md">data dictionary</a>, <a href="data/v$VERSION/CHANGELOG.md">change history</a> and <a href="data/v$VERSION/LICENSE.md">license</a>.</p>
       </div>
       <div class="download-actions">
         <a class="button primary" href="downloads/vantara-gzrrc-open-data-v$VERSION.zip" download>Download ZIP <span aria-hidden="true">↓</span></a>
         <a class="button secondary" href="$KAGGLE">View on Kaggle ↗</a>
-        <p class="download-caption">11 files · Earlier versions · <a href="downloads/vantara-gzrrc-wildlife-studies-v0.2.0.zip" download>v0.2</a> · <a href="downloads/vantara-gzrrc-tiger-study-v0.1.0.zip" download>v0.1</a></p>
+        <p class="download-caption">13 files · Earlier versions · <a href="downloads/vantara-gzrrc-open-data-v0.3.0.zip" download>v0.3</a> · <a href="downloads/vantara-gzrrc-wildlife-studies-v0.2.0.zip" download>v0.2</a> · <a href="downloads/vantara-gzrrc-tiger-study-v0.1.0.zip" download>v0.1</a></p>
       </div>
     </section>
   </main>
@@ -168,6 +169,7 @@
         <div><a href="#sources">Acknowledgements</a><a href="$KAGGLE">Kaggle</a><a href="$GITHUB">GitHub</a><a href="$GITHUB/issues/new">Report an error</a></div>
       </div>
       <p class="footer-license">Annual records credit <a href="data/v$VERSION/annual_reports.csv">GZRRC and the Central Zoo Authority</a>. We thank <a href="https://doi.org/10.1155/ijz/8311481">Allwin et al.</a>, Vantara, Reliance Foundation, the Centre for Orangutan Protection, Indonesia’s Ministry of Forestry, The Indian Express and The Times of India for the <a href="data/v$VERSION/rescues.csv">rescue</a> and <a href="data/v$VERSION/care.csv">care evidence</a>.</p>
+      <p class="footer-license">The map uses <a href="https://www.naturalearthdata.com/">Natural Earth</a> coastlines and <a href="data/v$VERSION/country_labels.csv">country labels</a>. Additional <a href="data/v$VERSION/rescues.csv">case reporting</a> comes from PTI, TASR, Expansión and <a href="https://apnews.com/article/10e16dc6d7854a882b9716805ca1ee70">Associated Press</a>. The <a href="data/v$VERSION/annual_reports.csv">annual source register</a> links to the copy preserved by the Internet Archive.</p>
       <p class="footer-license">Daily links and availability checks reference <a href="https://vantara.in/en/resources">Vantara</a>, <a href="https://www.gzrrc.in/">GZRRC</a>, <a href="https://www.youtube.com/@reliancevantara">YouTube</a> and <a href="https://europepmc.org/">Europe PMC</a>. Their original material remains with the source publishers.</p>
       <p class="footer-license">We structured the published observations, standardized terminology and dates, and added provenance fields. <a href="data/v$VERSION/LICENSE.md">Full credit and license</a> · <a href="$GITHUB/blob/main/LICENSE">Website code under MIT</a></p>
     </div>

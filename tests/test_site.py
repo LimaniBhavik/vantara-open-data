@@ -3,11 +3,13 @@
 import csv
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -15,8 +17,10 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = Path("data/v0.3.0")
-ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.3.0.zip")
+DATA = Path("data/v0.4.0")
+ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.4.0.zip")
+V03_DATA = Path("data/v0.3.0")
+V03_ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.3.0.zip")
 V02_DATA = Path("data/v0.2.0")
 V02_ARCHIVE = Path("downloads/vantara-gzrrc-wildlife-studies-v0.2.0.zip")
 PREVIOUS_DATA = Path("data/v0.1.0")
@@ -24,17 +28,19 @@ PREVIOUS_ARCHIVE = Path("downloads/vantara-gzrrc-tiger-study-v0.1.0.zip")
 OBSERVATIONS = {f"OBS{n:03d}" for n in (*range(11, 16), *range(101, 130))}
 STUDY_FILES = {"observations.csv", "sources.csv", "CHANGELOG.md", "DATA_DICTIONARY.md",
                "LICENSE.md", "README.md"}
-NEW_TABLES = {"species_year.csv", "annual_reports.csv", "care.csv", "rescues.csv", "transfers.csv"}
+V03_TABLES = {"species_year.csv", "annual_reports.csv", "care.csv", "rescues.csv", "transfers.csv"}
+NEW_TABLES = V03_TABLES | {"country_labels.csv", "care_intervals.csv"}
 RELEASES = (
     (DATA, ARCHIVE, "files", STUDY_FILES | NEW_TABLES),
+    (V03_DATA, V03_ARCHIVE, "v03_files", STUDY_FILES | V03_TABLES),
     (V02_DATA, V02_ARCHIVE, "v02_files", STUDY_FILES),
     (PREVIOUS_DATA, PREVIOUS_ARCHIVE, "previous_files", STUDY_FILES),
 )
-STATIC = {"_headers", "assets/style.css", "assets/app.js", "assets/tiger.svg",
+STATIC = {"_headers", "assets/land.svg", "assets/style.css", "assets/app.js", "assets/tiger.svg",
           "assets/charts.js", "assets/charts.css"}
 EXPLORER = Path("assets/explorer.json")
 OUTPUTS = {folder / name for folder, _, _, files in RELEASES for name in files} | {
-    ARCHIVE, V02_ARCHIVE, PREVIOUS_ARCHIVE, Path("index.html"), EXPLORER, *map(Path, STATIC),
+    ARCHIVE, V03_ARCHIVE, V02_ARCHIVE, PREVIOUS_ARCHIVE, Path("index.html"), EXPLORER, *map(Path, STATIC),
 }
 
 
@@ -132,7 +138,7 @@ class SiteTests(unittest.TestCase):
         self.build()
         self.build("--check")
         self.assertEqual({p.relative_to(self.dist) for p in self.dist.rglob("*") if p.is_file()}, OUTPUTS)
-        self.assertEqual(self.publication["version"], "0.3.0")
+        self.assertEqual(self.publication["version"], "0.4.0")
         for folder, download, key, files in RELEASES:
             with self.subTest(release=folder):
                 hashes = self.publication[key]
@@ -162,7 +168,7 @@ class SiteTests(unittest.TestCase):
                 for index, row in enumerate(rows):
                     self.assertEqual(explorer[key][index], row, f"{key} row {index + 1}")
         page = Page((self.dist / "index.html").read_text(encoding="utf-8"))
-        for section in ("inventory", "countries", "care"):
+        for section in ("inventory", "countries", "map", "care", "timing"):
             self.assertIn(section, page.ids)
         for asset in ("assets/charts.js", "assets/charts.css"):
             self.assertIn(asset, [urlsplit(link).path.lstrip("/") for link in page.links])
@@ -173,23 +179,93 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(set(reports) - {"AR2025"}, {r["source_id"] for r in inventory})
         self.assertIn("cross-check only", reports["AR2025"]["report_scope"])
         current = [r for r in inventory if r["year"] == "2024-25"]
-        self.assertEqual(len(current), 856)
+        self.assertEqual(len(current), 881)
+        self.assertEqual(len(inventory), 1381)
+        self.assertEqual(sum(int(r["closing"]) for r in current), 34355)
+        self.assertIn("web.archive.org/", reports["CZA2025"]["archive_url"])
         self.assertEqual({r["source_id"] for r in current}, {"CZA2025"})
-        self.assertFalse(any(r["locator"].endswith("row 468") for r in current))
-        self.assertEqual(sum("Same closing count in AR2025" in r["review_note"] for r in current), 389)
+        serials = Counter(int(re.search(r"row (\d+)", r["locator"])[1]) for r in current)
+        self.assertNotIn(468, serials)
+        self.assertEqual(serials[451], 1)
+        self.assertEqual({n: v for n, v in serials.items() if v > 1}, {540: 3, 788: 2})
+        self.assertEqual(sum("Same closing count in AR2025" in r["review_note"] for r in current), 416)
         for row in inventory:
             report = reports[row["source_id"]]
             self.assertEqual((row["year"], row["coverage"]), (report["year"], report["coverage"]))
         self.assertEqual(len(inventory), len({r["record_id"] for r in inventory}))
         self.assertEqual(len(inventory), len({(r["year"], r["series_id"]) for r in inventory}))
         self.assertEqual({r["coverage"] for r in inventory if r["year"] == "2020-21"}, {"date_conflict"})
-        self.assertEqual({r["coverage"] for r in inventory if r["year"] == "2024-25"}, {"partial"})
+        self.assertEqual({r["coverage"] for r in inventory if r["year"] == "2024-25"}, {"reviewed_with_exclusion"})
         for year, expected in (("2021-22", 1873), ("2022-23", 3889), ("2023-24", 10360)):
             with self.subTest(year=year):
                 group = [row for row in inventory if row["year"] == year]
                 self.assertEqual({row["coverage"] for row in group}, {"reconciled"})
                 self.assertTrue(all(row["closing"].isdigit() for row in group))
                 self.assertEqual(sum(int(row["closing"]) for row in group), expected)
+
+    def test_recovered_pages_fill_the_inventory_gaps(self):
+        rows = [r for r in self.read_csv("species_year.csv") if r["source_id"] == "CZA2025"]
+        birds = [r for r in rows if ", Aves," in r["locator"]]
+        self.assertEqual(len(birds), 213)
+        self.assertEqual(sum(int(r["closing"]) for r in birds), 12916)
+        for page, expected, total in (("343", range(116, 128), 828), ("347", range(166, 179), 453)):
+            with self.subTest(printed_page=page):
+                recovered = [r for r in birds if r["page"] == page]
+                self.assertCountEqual([int(r["locator"].split()[-1]) for r in recovered], expected)
+                self.assertTrue(all(r["page_type"] == "printed" for r in recovered))
+                self.assertEqual(sum(int(r["closing"]) for r in recovered), total)
+        with (self.root / V03_DATA / "species_year.csv").open(newline="", encoding="utf8") as f:
+            previous = {r["record_id"]: r["closing"] for r in csv.DictReader(f)}
+        latest = {r["record_id"]: r["closing"] for r in self.read_csv("species_year.csv")}
+        self.assertEqual(len(latest.keys() - previous.keys()), 25)
+        self.assertEqual({k: latest[k] for k in previous}, previous)
+
+    def test_map_country_labels_cover_each_role(self):
+        points = self.read_csv("country_labels.csv")
+        self.assertEqual(len(points), 17)
+        self.assertEqual(len({p["iso3"] for p in points}), len(points))
+        for p in points:
+            self.assertRegex(p["iso3"], "^[A-Z]{3}$")
+            self.assertTrue(-90 <= float(p["latitude"]) <= 90)
+            self.assertTrue(-180 <= float(p["longitude"]) <= 180)
+            self.assertTrue(p["source_url"].startswith("https://") and p["locator"])
+        cases = self.read_csv("rescues.csv")
+        self.assertEqual(len(cases), 9)
+        self.assertEqual(Counter(r["rescue_country"] for r in cases),
+                         {"India": 6, "Tunisia": 1, "Slovakia": 1, "Mexico": 1})
+        self.assertEqual({r["return_country"] for r in cases if r["return_country"]},
+                         {"India", "Indonesia"})
+        roles = {r[field] for r in cases for field in ("rescue_country", "transfer_from", "return_country")
+                 if r[field]}
+        origins = {r["country_of_origin"] for r in self.read_csv("transfers.csv")}
+        self.assertEqual(len(origins), 15)
+        self.assertCountEqual([p["country"] for p in points], roles | origins)
+
+    def test_intervals_keep_stays_distinct_from_rehabilitation_and_follow_up(self):
+        cases = {r["record_id"]: r for r in self.read_csv("rescues.csv")}
+        self.assertFalse(any(r["duration_days"] or r["duration_context"] for r in cases.values()))
+        intervals = self.read_csv("care_intervals.csv")
+        self.assertEqual(len(intervals), 16)
+        self.assertEqual(len({r["record_id"] for r in intervals}), len(intervals))
+        sources = {r["record_id"]: r for r in self.read_csv("care.csv")}
+        sources.update({r["observation_id"]: r for r in self.read_csv("observations.csv")})
+        for r in intervals:
+            evidence = sources[r["record_id"]]
+            self.assertEqual(r["source_url"], evidence["source_url"])
+            self.assertTrue(r["locator"].strip())
+            self.assertEqual(r["precision"] == "unspecified", not r["amount"])
+            if r["rescue_id"]:
+                self.assertIn(r["rescue_id"], cases)
+            self.assertNotIn("rehab", r["time_type"])
+        stays = [r for r in intervals if r["time_type"] == "reported_stay"]
+        self.assertEqual(len(stays), 2)
+        self.assertEqual({(r["rescue_id"], r["precision"], r["amount"], r["unit"]) for r in stays},
+                         {("RES009", "approximate", "13", "months"),
+                          ("RES001", "approximate", "19", "months")})
+        self.assertEqual(sum(r["precision"] == "approximate" for r in intervals), 2)
+        follow_up, = [r for r in intervals if r["record_id"] == "OBS112"]
+        self.assertEqual((follow_up["time_type"], follow_up["amount"], follow_up["unit"]),
+                         ("follow_up", "7", "days"))
 
     def test_country_evidence_scopes_and_duplicate_checks(self):
         transfers = self.read_csv("transfers.csv")
@@ -292,7 +368,8 @@ class SiteTests(unittest.TestCase):
                     self.assertIn(unquote(parts.fragment), page.ids)
 
     def test_unexpected_inputs_never_reach_public_files(self):
-        for path in (DATA / "private.csv", V02_DATA / "private.csv", PREVIOUS_DATA / "private.csv",
+        for path in (DATA / "private.csv", V03_DATA / "private.csv", V02_DATA / "private.csv",
+                     PREVIOUS_DATA / "private.csv",
                      Path("site/assets/notes.txt"), Path("site/.env")):
             (self.root / path).write_text("unpublished-notes")
         result = subprocess.run([sys.executable, "-B", "scripts/build.py"], cwd=self.root,
@@ -333,7 +410,7 @@ class SiteTests(unittest.TestCase):
         self.build()
         self.build("--check")
         for path in (self.dist / "index.html", self.dist / EXPLORER,
-                     self.dist / ARCHIVE, self.dist / V02_ARCHIVE,
+                     self.dist / ARCHIVE, self.dist / V03_ARCHIVE, self.dist / V02_ARCHIVE,
                      self.dist / PREVIOUS_ARCHIVE, self.dist / "unexpected.txt"):
             with self.subTest(path=path):
                 original = path.read_bytes() if path.exists() else None

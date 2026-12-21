@@ -1,0 +1,18 @@
+country,iso3,latitude,longitude,source_url,locator,checked_on
+Armenia,ARM,40.5,44.8,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson,"Natural Earth v5.1.2, ARM, LABEL_Y and LABEL_X",2026-12-21
+Austria,AUT,47.5,14.1,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson,"Natural Earth v5.1.2, AUT, LABEL_Y and LABEL_X",2026-12-21
+Belgium,BEL,50.8,4.8,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson,"Natural Earth v5.1.2, BEL, LABEL_Y and LABEL_X",2026-12-21
+France,FRA,46.7,2.6,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson,"Natural Earth v5.1.2, FRA, LABEL_Y and LABEL_X",2026-12-21
+Germany,DEU,51.0,9.7,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson,"Natural Earth v5.1.2, DEU, LABEL_Y and LABEL_X",2026-12-21
+Guyana,GUY,5.1,-58.9,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson,"Natural Earth v5.1.2, GUY, LABEL_Y and LABEL_X",2026-12-21
+India,IND,22.7,79.4,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson,"Natural Earth v5.1.2, IND, LABEL_Y and LABEL_X",2026-12-21
+Indonesia,IDN,-1.0,101.9,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson,"Natural Earth v5.1.2, IDN, LABEL_Y and LABEL_X",2026-12-21
+Japan,JPN,36.1,138.4,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson,"Natural Earth v5.1.2, JPN, LABEL_Y and LABEL_X",2026-12-21
+Mexico,MEX,23.9,-102.3,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson,"Natural Earth v5.1.2, MEX, LABEL_Y and LABEL_X",2026-12-21
+Slovakia,SVK,48.7,19.0,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson,"Natural Earth v5.1.2, SVK, LABEL_Y and LABEL_X",2026-12-21
+South Africa,ZAF,-29.7,23.7,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson,"Natural Earth v5.1.2, ZAF, LABEL_Y and LABEL_X",2026-12-21
+Sri Lanka,LKA,7.6,80.7,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson,"Natural Earth v5.1.2, LKA, LABEL_Y and LABEL_X",2026-12-21
+Thailand,THA,15.5,101.1,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson,"Natural Earth v5.1.2, THA, LABEL_Y and LABEL_X",2026-12-21
+Togo,TGO,8.8,1.1,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson,"Natural Earth v5.1.2, TGO, LABEL_Y and LABEL_X",2026-12-21
+Tunisia,TUN,33.7,9.0,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson,"Natural Earth v5.1.2, TUN, LABEL_Y and LABEL_X",2026-12-21
+United Arab Emirates,ARE,23.5,54.5,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson,"Natural Earth v5.1.2, ARE, LABEL_Y and LABEL_X",2026-12-21

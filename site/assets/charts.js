@@ -5,7 +5,7 @@
   if (!el('explorer-status')) return;
   const num = n => Number(n).toLocaleString('en-IN');
   const yearText = y => y.replace(/-(\d{2})$/, '–$1');
-  const countText = (n, noun) => num(n) + ' ' + noun + (n === 1 ? '' : 's');
+  const countText = (n, noun) => num(n) + ' ' + (n === 1 ? noun : noun.endsWith('entry') ? noun.slice(0, -1) + 'ies' : noun + 's');
   const sorted = items => Array.from(new Set(items.filter(Boolean))).sort((a, b) => a.localeCompare(b, 'en'));
   const words = text => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function element(tag, text, className) {
@@ -113,6 +113,7 @@
         target.append(element('p', 'The available extract has no closing count for this label.'),
           source(report.source_url, 'View ' + yearText(y) + ' report'));
       }
+      if (report.archive_url) target.append(source(report.archive_url, 'Archived inventory', row ? String(Number(row.page) + 1) : null));
       if (report.notes && (report.coverage !== 'reconciled' || !row)) {
         target.append(element('p', report.notes, 'wd-small'));
       }
@@ -129,7 +130,7 @@
       el('year-chart').replaceChildren(...points.map((row, i) => {
         const y = years[i];
         const status = (row || byYear.get(y)).coverage;
-        const note = status === 'partial' ? 'Partial' : status === 'date_conflict' ? 'Date issue' : '';
+        const note = status === 'reviewed_with_exclusion' ? 'See note' : status === 'date_conflict' ? 'Date issue' : '';
         const value = row ? num(row.closing) : 'No row';
         const btn = action([yearText(y), value, note, 'View evidence'].filter(Boolean).join(', '),
           () => evidence(y, row), 'wd-year');
@@ -181,17 +182,114 @@
     options();
   }
 
-  function countries({rescues, transfers}) {
+  // Natural Earth uses country label points. No animal locations or routes are stored.
+  function countryMap(labels, layers, selector, choose) {
+    const svg = el('geo-plot');
+    const points = new Map(labels.map(p => [p.country, p]));
+    const tabs = [...el('geo-layers').querySelectorAll('button')];
+    let layer = layers[0];
+    const ns = 'http://www.w3.org/2000/svg';
+    function shape(name, attrs, text) {
+      const node = document.createElementNS(ns, name);
+      Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+    function render() {
+      const country = selector.value;
+      const selected = layer.entries.find(r => r.key === country);
+      const zoom = el('geo-zoom').checked;
+      const items = layer.entries.map(r => {
+        const p = points.get(r.key);
+        return {...r, x: 180 + Number(p.longitude), y: 87 - Number(p.latitude)};
+      });
+      const active = items.find(r => r.key === country);
+      const size = zoom && active ? 66 : 360;
+      const height = size * 150 / 360;
+      const dx = size < 360 ? Math.max(0, Math.min(360 - size, active.x - size / 2)) : 0;
+      const dy = size < 360 ? Math.max(0, Math.min(150 - height, active.y - height / 2)) : 0;
+      svg.setAttribute('viewBox', [dx, dy, size, height].join(' '));
+      svg.setAttribute('aria-label', layer.name + ' by country');
+      const marks = el('geo-points');
+      marks.replaceChildren();
+      tabs.forEach((b,i) => b.setAttribute('aria-pressed', String(layer === layers[i])));
+      el('geo-zoom').disabled = !active;
+      const total = items.reduce((n, r) => n + r.amount, 0);
+      el('geo-heading').textContent = selected ? country : layer.name;
+      el('geo-stat').textContent = selected ? countText(selected.amount, layer.unit) :
+        countText(total, layer.unit) + ' · ' + num(items.length) + (items.length === 1 ? ' country' : ' countries');
+      el('geo-note').textContent = country && !selected ?
+        'No ' + layer.unit + ' for ' + country + ' in this selection. ' + layer.note : layer.note;
+      const list = el('geo-list');
+      list.replaceChildren();
+      const add = item => {
+        const {x,y,key,amount}=item;
+        const label = key + ' · ' + countText(amount, layer.unit);
+        const button = action(label, () => {
+          choose(key);
+          const target = [...list.children].find(b => b.dataset.country === key);
+          if (target) target.focus({preventScroll:true});
+        }, 'geo-country');
+        button.dataset.country = key;
+        button.setAttribute('aria-pressed', String(country === key));
+        button.append(element('span', key),element('b',num(amount)));
+        list.append(button);
+        if (x < dx || x > dx + size || y < dy || y > dy + height) return;
+        const g = shape('g', {transform:'translate(' + x + ' ' + y + ') scale(' + size / 360 + ')',
+          role:'button', tabindex:0, 'aria-label':label, 'aria-pressed':String(country===key)});
+        g.append(shape('title', {}, label));
+        const r = layer === layers[2] && size === 360 ? 2.25 : 4.5;
+        g.append(shape('circle',{r:r+2.4,class:'geo-halo'}),shape('circle',{r,class:'geo-dot'}));
+        if (r > 3) {
+          g.append(shape('text',{x:0,y:1.45,'text-anchor':'middle',class:'geo-number'},String(amount)));
+          const anchor = x > dx + size * .7 ? 'end' : 'start';
+          g.append(shape('text',{x:anchor === 'end' ? -7 : 7,y:1.6,'text-anchor':anchor,class:'geo-name'},key));
+        }
+        g.addEventListener('click',()=>choose(key));
+        g.addEventListener('keydown',e=>{
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            choose(key);
+            [...marks.children].find(n => n.getAttribute('aria-label') === label)?.focus({preventScroll:true});
+          }
+        });
+        marks.append(g);
+      };
+      items.forEach(add);
+      if (active) {
+        const currentMark = [...marks.children].find(g => g.getAttribute('aria-pressed') === 'true');
+        if (currentMark) marks.append(currentMark);
+      }
+    }
+    tabs.forEach((tab,i)=>tab.addEventListener('click',()=>{
+      layer = layers[i];
+      el('geo-zoom').checked = false;
+      choose('');
+    }));
+    el('geo-zoom').addEventListener('change',render);
+    return render;
+  }
+
+  function countries({rescues, transfers, country_labels, care_intervals}) {
     const selector = el('country-select');
     const associated = r => [r.rescue_country, r.transfer_from, r.return_country];
     sorted([...rescues.flatMap(associated), ...transfers.map(r => r.country_of_origin)])
       .forEach(value => selector.add(new Option(value, value)));
     const rescueCounts = grouped(rescues, 'rescue_country');
     const transferCounts = grouped(transfers, 'country_of_origin');
+    const drawMap = countryMap(country_labels, [
+      {name:'Rescue locations', entries:rescueCounts, unit:'case',
+        note:'One intervention can involve a group. Select a country to read the accounts.'},
+      {name:'Documented returns', entries:grouped(rescues.filter(r => r.return_country),'return_country'), unit:'return',
+        note:'An animal may return to managed care or continue rehabilitation elsewhere.'},
+      {name:'Acquisition origins', entries:transferCounts, unit:'acquisition entry',
+        note:'Selected 2023–24 entries by reported country of origin. These records do not identify a rescue location.'}
+    ], selector, choose);
     const more = el('transfer-more');
     let limit = 4;
     function render() {
       const c = selector.value;
+      drawMap();
       const cases = rescues.filter(r => !c || associated(r).includes(c));
       const acquisitions = transfers.filter(r => !c || r.country_of_origin === c);
       pressed(el('rescue-chart'), c, rescueCounts.map(r => r.key));
@@ -209,6 +307,12 @@
         if (row.return_country) points.push('Return to ' + row.return_country);
         article.append(element('h4', row.subject), element('small', [row.species, row.event_date].filter(Boolean).join(' · ')),
           element('p', points.join(' · '), 'wd-strong'), element('p', row.context));
+        const stay = care_intervals.find(t => t.rescue_id === row.record_id);
+        if (stay) {
+          const link = element('a', 'About ' + stay.amount + ' months in care · See timing ↓', 'wd-source');
+          link.href = '#timing';
+          article.append(link);
+        } else article.append(element('small', 'Length of stay unavailable'));
         if (row.duration_days) article.append(element('p', row.duration_days + ' days · ' + row.duration_context));
         article.append(cite(row));
         rescueList.append(article);
@@ -240,6 +344,46 @@
       limit = more.textContent.startsWith('Show fewer') ? 4 : limit + 8;
       render();
     });
+    render();
+  }
+
+  function intervals({care_intervals: rows, care, observations}) {
+    const evidence = new Map(care.concat(observations).map(r => [r.record_id || r.observation_id, r]));
+    const type = el('time-type'), species = el('time-species');
+    const label = {
+      reported_stay:'Reported stay', follow_up:'Follow-up', observation_session:'Observation session',
+      behaviour_study:'Behaviour study', supported_housing:'Supported housing', housing_milestone:'Housing milestone',
+      pre_release_observation:'Pre-release observation', quarantine:'Quarantine', treatment:'Treatment'
+    };
+    for (const key of sorted(rows.map(r => r.time_type))) type.add(new Option(label[key],key));
+    for (const name of sorted(rows.map(r => r.species))) species.add(new Option(name,name));
+    function describe(r) {
+      if (!r.amount) return 'Months, length unspecified';
+      if (r.precision === 'checkpoint') return 'By ' + r.unit.split(' ')[0] + ' ' + r.amount;
+      return (r.precision === 'approximate' ? 'About ' : '') + r.amount + ' ' + r.unit;
+    }
+    function render() {
+      const filtered = rows.filter(r => (!type.value || type.value === r.time_type) && (!species.value || species.value === r.species));
+      el('time-count').textContent = filtered.length ? countText(filtered.length,'record') : 'No matching records. Try another selection.';
+      el('time-list').replaceChildren(...filtered.map(r => {
+        const row = element('article',null,'period-row');
+        const info = element('div');
+        const ref = evidence.get(r.record_id);
+        info.append(element('h4',r.species + ' · ' + label[r.time_type]),element('small',r.subject + ' · ' + r.country),
+          element('p',ref.context || ref.notes),cite(r));
+        row.append(element('b',describe(r)),info);
+        return row;
+      }));
+    }
+    for (const r of rows.filter(t => t.time_type === 'reported_stay')) {
+      const card = element('article',null,'wd-panel');
+      card.append(element('small',r.species + ' · ' + r.subject),element('h3',describe(r)),
+        element('p',evidence.get(r.record_id).context),cite(r));
+      el('stay-cards').append(card);
+    }
+    type.addEventListener('change',render);
+    species.addEventListener('change',render);
+    el('time-reset').addEventListener('click',()=>{ type.value = species.value = ''; render(); });
     render();
   }
 
@@ -279,14 +423,7 @@
     const categories = sorted(care.map(topic));
     categories.forEach(name => type.add(new Option(name, name)));
     sorted(care.map(r => r.species)).forEach(name => species.add(new Option(name, name)));
-    const related = observations.find(r => r.observation_id === 'OBS112');
     const timing = el('care-timing');
-    if (related) {
-      timing.append(element('b', 'An example from a lemur case'),
-        element('p', 'The lemur returned to her managed group after ' + related.value + ' ' + related.unit +
-          ' of follow-up. A later examination appears separately in the care records.'),
-        source(related.source_url, 'OBS112 · ' + related.source_locator));
-    } else timing.hidden = true;
     let limit = 4;
     let filtered = [];
     function records() {
@@ -300,12 +437,16 @@
         const article = element('article', null, 'wd-record');
         const label = names[row.metric] || row.metric.replace(/_/g, ' ').replace(/^./, ch => ch.toUpperCase());
         article.append(element('small', row.species + ' · ' + row.subject));
-        if (row.record_id === 'CARE027') {
+        if (row.metric === 'reported_stay_approx') {
           article.append(element('strong', 'Secondary source · approximate stay', 'wd-badge'));
         }
         const value = [row.value, row.unit].filter(Boolean).join(' ');
         article.append(element('h4', label), element('p', value, 'wd-value'),
           element('p', row.context), cite(row));
+        if (row.unit === 'acres') {
+          const sqft = row.value.split('–').map(v => num(Math.round(Number(v) * 43560))).join('–');
+          article.append(element('small', 'Approx. ' + sqft + ' ft² · 43,560 ft² per acre'));
+        }
         list.append(article);
       }
       more.hidden = filtered.length <= 4;
@@ -316,6 +457,12 @@
       const matched = care.filter(row => !species.value || row.species === species.value);
       filtered = matched.filter(row => !type.value || topic(row) === type.value);
       if (rebuild) {
+        el('care-profile').textContent = species.value || 'All species and groups';
+        const uniqueSources = new Set(matched.map(r => r.source_url)).size;
+        const group = matched.find(r => r.metric === 'reported_foods') || matched.find(r => /enclosure|housing/.test(r.metric)) || matched[0];
+        timing.replaceChildren(element('b',countText(matched.length,'record')+' · '+countText(uniqueSources,'source')));
+        if (group && species.value) timing.append(element('p', group.subject),element('p',group.value + (group.unit ? ' ' + group.unit : '')),cite(group));
+        else timing.append(element('p','Select a species to see a care example and its source.'));
         const entries = categories.map(label => ({
           label, key: label, amount: matched.filter(row => topic(row) === label).length
         }));
@@ -331,7 +478,7 @@
       records();
     });
     type.addEventListener('change', () => apply());
-    species.addEventListener('change', () => apply(true));
+    species.addEventListener('change', () => { type.value = ''; apply(true); });
     el('care-reset').addEventListener('click', () => {
       type.value = species.value = '';
       apply(true);
@@ -348,6 +495,7 @@
       const data = await response.json();
       inventory(data);
       countries(data);
+      intervals(data);
       careRecords(data);
       document.querySelectorAll('.wild-data .wd-interactive').forEach(panel => { panel.hidden = false; });
       status.hidden = true;
