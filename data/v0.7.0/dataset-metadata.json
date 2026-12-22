@@ -1,0 +1,792 @@
+{
+  "title": "Vantara Open Data · Species, Rescues and Care",
+  "subtitle": "Five inventory years, field rescues, care intervals, feeding and housing",
+  "id": "bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot",
+  "description": "# Vantara Open Data · v0.7.0\n\nExplore inventory reports, rescue locations and care at the Greens Zoological Rescue and Rehabilitation Centre (GZRRC), Jamnagar, India. [Species charts](https://vantara-open-data.pages.dev/#inventory) · [Country map](https://vantara-open-data.pages.dev/#countries) · [Time in care](https://vantara-open-data.pages.dev/#timing) · [Project and corrections](https://github.com/LimaniBhavik/vantara-open-data)\n\n## Version 0.7.0 · 22 December 2026\n\n- The Vantara annual report filter still ends in 2024–25. We found no verified 2025–26 filing for GZRRC.\n- RES017 and RES018 cover Indian field interventions. A blank transfer origin means no verified movement. CARE108 and CARE109 record a field milestone and pre-transfer care. Neither measures complete rehabilitation.\n- FEED115–117 cover leopard rations, enrichment and training. FEED118–122 index five previously published food observations. Join on prior_record_id before combining tables to avoid duplicate counts.\n- SPACE038–051 add 14 selected category averages from the GZRRC master plan. We omitted zero-area entries and categories with multiple ambiguous rows within a facility. Keep facility and category together when comparing averages.\n\n## Version 0.6.0 · 22 December 2026\n\nThe [annual report listing](https://vantara.in/en/resources?section-resource-list-tag=Annual+Report) still ends at 2024–25. The inventory remains unchanged.\n\n- RES015 documents Joymoti in India. RES016 records a foundation statement about work in Venezuela. No transfer from Venezuela is established.\n- CARE107 measures 706 elapsed days from rescue to repatriation, excluding the starting day. This includes care before Vantara and ends before rehabilitation was complete. It overlaps CARE090.\n- FEED111–114 describe four parts of one elephant menu. The source gives no quantity for green fodder. Do not infer a total daily ration.\n- SPACE025–034 record selected average enclosure areas from the GZRRC master plan, including quarantine. These averages may cover spaces described elsewhere. SPACE035–037 are proposed components. No current occupancy or regulatory minimum can be inferred.\n\n## Species and years\n\nJoin **species_year.csv** to **annual_reports.csv** on source_id. The 1,384 observations cover 887 report labels across five financial years. Use series_id to look up a label across years. Use record_id to trace an observation across versions. Some labels represent subspecies, hybrids or alternate spellings. This is not a count of distinct biological species. A missing row means unknown. Individuals can appear in several years.\n\n| Financial year | Rows | What the evidence supports |\n| --- | ---: | --- |\n| 2020–21 | 1 | 68 leopards. The reported closing date precedes the opening date. |\n| 2021–22 | 30 | 1,873 animals. One repeated fox label had zero closing stock. |\n| 2022–23 | 135 | 3,889 animals. All totals and 405 sex components also match the [national return](https://cza.nic.in/uploads/documents/inventory/inventoryreport2223.pdf). |\n| 2023–24 | 334 | 10,360 animals. Two tiger groups share a scientific label and have separate series keys. |\n| 2024–25 | 881 | All 882 national entries reviewed. One potential duplicate withheld. See limitations below. |\n\n### What changed in 2024–25\n\nThe [archived CZA inventory](https://web.archive.org/web/20260510145452id_/https://cza.nic.in/uploads/documents/inventory/inventory2425.pdf) restored printed pages 343 and 347 (PDF pages 344 and 348). Rows 116–127 and 166–178 add 1,281 birds. The 213 bird entries sum to the printed 12,916. We checked opening and closing components and the balance of movements for every entry. Sex-specific movements differ for rows 627 and 650, although both overall counts balance. Printed pages use document numbering. PDF pages count from the cover.\n\nThe national return reports 34,370 animals. GZRRC’s introduction reports 34,357. The 881 included rows sum to 34,355 after withholding row 468, whose 20 numeric fields match southern white rhinoceros row 451. None of these figures establishes a definitive unique headcount. Keep pit viper rows 557 and 679 separate with possible overlap flagged. Serials 540 and 788 repeat across distinct labels. GZRRC PDF pages 133 and 134 repeat the same entries. We used the facility inventory only for comparison. The chimpanzee totals differ by one and lion and cobra groupings differ.\n\nAs of 22 December 2026, the newest report in [Vantara’s Annual Report filter](https://vantara.in/en/resources) covered 2024–25. The [CZA inventory index](https://cza.nic.in/page/hi/inventory-of-animals-in-zoos) lists 2025–26, but we could not verify a GZRRC filing for that year. No values were projected.\n\n## Countries, timing and care\n\n- **rescues.csv** covers 18 accounts in Venezuela, Bahrain, India, Mexico, Slovakia, South Africa and Tunisia. A case may cover a group or linked journeys. Heera and Rocky identify one orangutan. Madhuri and Mahadevi identify one elephant. A return can mean further managed care.\n- **transfers.csv** contains 50 selected acquisition entries across 15 countries in 2023–24. Treat them separately from rescue geography and closing stock. Slovak entries ACQ24-194 and ACQ24-286 may overlap RES007. No shipment identifiers resolve repeated pairs such as 106–107, 189 and 191, or 276–277. Those pairs stay excluded.\n- **country_labels.csv** supplies approximate country label positions for plotting. Locations of individual animals and travel paths cannot be inferred.\n- **care.csv** contains 84 observations on food, housing, enrichment, care and timing. Reports describe particular cases and shared spaces. They do not set recommended diets or minimum space per animal.\n- **care_intervals.csv** indexes 25 existing facts by record_id. CARE records link to care.csv and OBS112 to observations.csv. Do not count this view as additional observations. Press accounts describe stays of about 13 months for Madhuri and 19 months for Heera. No case establishes exact rehabilitation days. Follow-up and housing milestones describe different events. The turtle programme took place in Indonesia.\n- **observations.csv** and **sources.csv** preserve 34 observations from five studies. Join them by source_id. The two tiger studies may include some of the same animals.\n\nVersion 0.5 added five rescue accounts and six timing records. Bahrain was the rescue location and the UAE provided temporary shelter. The marmoset and elephant studies identify the Jamnagar Trust separately from GZRRC. CARE102 reports healing within 14 days. CARE105 measures elapsed time between tests. Study windows do not establish lengths of stay.\n\n- **feeding.csv** gives 122 historical feeding observations. Read portion with frequency and context. Missing quantities remain unknown. These records cannot establish a complete current diet plan.\n- **enclosures.csv** distinguishes 12 reported animal spaces, five facility footprints, 24 master plan averages and ten proposed components. Areas can overlap. Floor areas use the first two dimensions, rounded to square feet at 43,560 per acre or 10.76391 per square metre. Keep the precision of the original measurement.\n- Use prior_record_id to identify overlapping evidence before combining tables. Each row cites its source and locator. These are descriptions of reported practice only.\n\n## Citation\n\nBhavik Limani (2026), Vantara Open Data, v0.7.0. Retain the author credits, original evidence links and change notice in LICENSE.md. The CC BY 4.0 license covers the project contributions and attributed journal adaptations. Third-party publications retain their original terms. Independent project, unaffiliated with Vantara.\n",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0"
+    }
+  ],
+  "resources": [
+    {
+      "path": "annual_reports.csv",
+      "description": "Original inventory sources, archive link and reporting limitations.",
+      "schema": {
+        "fields": [
+          {
+            "name": "source_id",
+            "description": "Link to annual_reports.csv for inventory records.",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "description": "Financial year as YYYY-YY.",
+            "type": "string"
+          },
+          {
+            "name": "source_url",
+            "description": "Direct evidence link.",
+            "type": "string"
+          },
+          {
+            "name": "report_scope",
+            "description": "Publisher and role of this annual inventory.",
+            "type": "string"
+          },
+          {
+            "name": "coverage",
+            "description": "reconciled = closing checks passed, date_conflict = inconsistent dates, partial = incomplete or conflicting inventory.",
+            "type": "string"
+          },
+          {
+            "name": "notes",
+            "description": "Coverage and checks at the level of the report.",
+            "type": "string"
+          },
+          {
+            "name": "checked_on",
+            "description": "Date of evidence review in YYYY-MM-DD format.",
+            "type": "string"
+          },
+          {
+            "name": "archive_url",
+            "description": "Link to an archived copy used to check this report, where available.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "species_year.csv",
+      "description": "1,381 closing counts by inventory label and financial year. Retain the coverage and review fields.",
+      "schema": {
+        "fields": [
+          {
+            "name": "record_id",
+            "description": "Unique project row identifier.",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "description": "Financial year as YYYY-YY.",
+            "type": "string"
+          },
+          {
+            "name": "series_id",
+            "description": "Matching key for a normalized report label across years. Some taxonomic concepts change.",
+            "type": "string"
+          },
+          {
+            "name": "species",
+            "description": "Common label of the reported animal or group. May include a subspecies or a broad group.",
+            "type": "string"
+          },
+          {
+            "name": "scientific_name",
+            "description": "Scientific label in the source with spacing and formatting cleaned. Taxonomy has not been independently revised.",
+            "type": "string"
+          },
+          {
+            "name": "closing",
+            "description": "Animals in this label at year end, calculated from the three sex counts. Zero is an explicit zero.",
+            "type": "integer"
+          },
+          {
+            "name": "coverage",
+            "description": "reconciled, date_conflict, partial (comparison only) or reviewed_with_exclusion (one possible duplicate withheld).",
+            "type": "string"
+          },
+          {
+            "name": "source_id",
+            "description": "Link to annual_reports.csv for inventory records.",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "description": "Page number in the primary source. See page_type.",
+            "type": "integer"
+          },
+          {
+            "name": "page_type",
+            "description": "PDF counts from the first file page. Printed uses the page number on the document.",
+            "type": "string"
+          },
+          {
+            "name": "locator",
+            "description": "Section, row or passage supporting the data. Serial numbers can repeat within a report.",
+            "type": "string"
+          },
+          {
+            "name": "review_note",
+            "description": "Comparison to a second filing or an issue affecting this record.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "rescues.csv",
+      "description": "18 accounts of rescue work or welfare transfers, with separate origin and return roles.",
+      "schema": {
+        "fields": [
+          {
+            "name": "record_id",
+            "description": "Unique project row identifier.",
+            "type": "string"
+          },
+          {
+            "name": "species",
+            "description": "Common label of the reported animal or group. May include a subspecies or a broad group.",
+            "type": "string"
+          },
+          {
+            "name": "subject",
+            "description": "Individual, group or setting described by the source.",
+            "type": "string"
+          },
+          {
+            "name": "rescue_country",
+            "description": "Documented place of rescue or welfare intervention.",
+            "type": "string"
+          },
+          {
+            "name": "transfer_from",
+            "description": "Country of departure for the transfer when established.",
+            "type": "string"
+          },
+          {
+            "name": "return_country",
+            "description": "Documented return destination. This may be another facility.",
+            "type": "string"
+          },
+          {
+            "name": "event_date",
+            "description": "Date of the event described in context, at the precision available.",
+            "type": "string"
+          },
+          {
+            "name": "duration_days",
+            "description": "Exact full rehabilitation period in days. Blank for all 18 accounts.",
+            "type": "string"
+          },
+          {
+            "name": "duration_context",
+            "description": "Evidence defining a precise rehabilitation interval, if known.",
+            "type": "string"
+          },
+          {
+            "name": "context",
+            "description": "What the figure or event describes and any key limitations.",
+            "type": "string"
+          },
+          {
+            "name": "source_url",
+            "description": "Direct evidence link.",
+            "type": "string"
+          },
+          {
+            "name": "locator",
+            "description": "Section, row or passage supporting the data. Serial numbers can repeat within a report.",
+            "type": "string"
+          },
+          {
+            "name": "checked_on",
+            "description": "Date of evidence review in YYYY-MM-DD format.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "transfers.csv",
+      "description": "Selected acquisition entries from section 24 of the 2023–24 annual report.",
+      "schema": {
+        "fields": [
+          {
+            "name": "record_id",
+            "description": "Unique project row identifier.",
+            "type": "string"
+          },
+          {
+            "name": "species",
+            "description": "Common label of the reported animal or group. May include a subspecies or a broad group.",
+            "type": "string"
+          },
+          {
+            "name": "scientific_name",
+            "description": "Scientific label in the source with spacing and formatting cleaned. Taxonomy has not been independently revised.",
+            "type": "string"
+          },
+          {
+            "name": "country_of_origin",
+            "description": "Country listed by the acquisition table. This field cannot identify rescue location.",
+            "type": "string"
+          },
+          {
+            "name": "report_period",
+            "description": "Start and end months of the reported acquisition period.",
+            "type": "string"
+          },
+          {
+            "name": "animals",
+            "description": "Animal count in this single acquisition entry.",
+            "type": "integer"
+          },
+          {
+            "name": "source_url",
+            "description": "Direct evidence link.",
+            "type": "string"
+          },
+          {
+            "name": "locator",
+            "description": "Section, row or passage supporting the data. Serial numbers can repeat within a report.",
+            "type": "string"
+          },
+          {
+            "name": "checked_on",
+            "description": "Date of evidence review in YYYY-MM-DD format.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "care.csv",
+      "description": "84 observations including reported feeding, housing, enrichment and time in care.",
+      "schema": {
+        "fields": [
+          {
+            "name": "record_id",
+            "description": "Unique project row identifier.",
+            "type": "string"
+          },
+          {
+            "name": "species",
+            "description": "Common label of the reported animal or group. May include a subspecies or a broad group.",
+            "type": "string"
+          },
+          {
+            "name": "subject",
+            "description": "Individual, group or setting described by the source.",
+            "type": "string"
+          },
+          {
+            "name": "metric",
+            "description": "Attribute being described. Approximate values are marked in the metric.",
+            "type": "string"
+          },
+          {
+            "name": "value",
+            "description": "Reported measurement, date or description. Read with metric, unit and context.",
+            "type": "string"
+          },
+          {
+            "name": "unit",
+            "description": "Reported unit for numeric measurements. Empty for text and dates.",
+            "type": "string"
+          },
+          {
+            "name": "context",
+            "description": "What the figure or event describes and any key limitations.",
+            "type": "string"
+          },
+          {
+            "name": "source_url",
+            "description": "Direct evidence link.",
+            "type": "string"
+          },
+          {
+            "name": "locator",
+            "description": "Section, row or passage supporting the data. Serial numbers can repeat within a report.",
+            "type": "string"
+          },
+          {
+            "name": "checked_on",
+            "description": "Date of evidence review in YYYY-MM-DD format.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "observations.csv",
+      "description": "34 source-linked observations with scope and units.",
+      "schema": {
+        "fields": [
+          {
+            "name": "observation_id",
+            "description": "Stable assertion ID; one row is not one animal.",
+            "type": "string"
+          },
+          {
+            "name": "subject_id",
+            "type": "string",
+            "description": "Stable identifier for a study group, individual case or shared living group."
+          },
+          {
+            "name": "subject_label",
+            "type": "string",
+            "description": "Human-readable description of the subject."
+          },
+          {
+            "name": "subject_type",
+            "type": "string",
+            "description": "research_cohort, individual_animal or animal_group."
+          },
+          {
+            "name": "metric",
+            "description": "Field being reported; total and subgroup counts are not additive.",
+            "type": "string"
+          },
+          {
+            "name": "value",
+            "description": "Mixed-type value stored as text; interpret using value_type.",
+            "type": "string"
+          },
+          {
+            "name": "value_type",
+            "description": "number or text in this release.",
+            "type": "string"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "description": "Animals, samples, years, days or feedings per day. Text dimensions include feet in the value."
+          },
+          {
+            "name": "qualifier",
+            "description": "exact_as_reported or not_applicable; not a claim of independent accuracy.",
+            "type": "string"
+          },
+          {
+            "name": "reported_form",
+            "description": "Concise representation of the published assertion.",
+            "type": "string"
+          },
+          {
+            "name": "event_on",
+            "description": "Exact event date if supplied; blank means unknown or inapplicable.",
+            "type": "string"
+          },
+          {
+            "name": "valid_as_of",
+            "description": "Explicit effective date if supplied; not replaced by collection date.",
+            "type": "string"
+          },
+          {
+            "name": "source_id",
+            "description": "Foreign key to sources.csv.",
+            "type": "string"
+          },
+          {
+            "name": "source_url",
+            "description": "Original article URL.",
+            "type": "string"
+          },
+          {
+            "name": "source_locator",
+            "description": "Section within the article supporting the value.",
+            "type": "string"
+          },
+          {
+            "name": "collected_on",
+            "description": "Evidence collection date in YYYY-MM-DD format.",
+            "type": "string"
+          },
+          {
+            "name": "evidence_status",
+            "description": "source_reported; not independently corroborated.",
+            "type": "string"
+          },
+          {
+            "name": "review_status",
+            "description": "release_reviewed; extraction and inclusion reviewed for this package.",
+            "type": "string"
+          },
+          {
+            "name": "notes",
+            "description": "Scope and interpretation limits.",
+            "type": "string"
+          },
+          {
+            "name": "claim_status",
+            "description": "descriptive for all rows in this release.",
+            "type": "string"
+          },
+          {
+            "name": "period_label",
+            "type": "string",
+            "description": "Known study interval or case year at the reported precision. Blank if unavailable."
+          },
+          {
+            "name": "reviewed_on",
+            "type": "string",
+            "description": "Date of this row’s evidence review in YYYY-MM-DD format."
+          },
+          {
+            "name": "verification_status",
+            "type": "string",
+            "description": "verified_against_source means the published evidence supports the descriptor."
+          }
+        ]
+      }
+    },
+    {
+      "path": "sources.csv",
+      "description": "Five licensed articles with identifiers, verification and attribution.",
+      "schema": {
+        "fields": [
+          {
+            "name": "source_id",
+            "description": "Stable source identifier.",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "description": "Descriptive source title.",
+            "type": "string"
+          },
+          {
+            "name": "url",
+            "description": "Original public source URL.",
+            "type": "string"
+          },
+          {
+            "name": "publisher",
+            "description": "Publication responsible for the source.",
+            "type": "string"
+          },
+          {
+            "name": "source_type",
+            "description": "research_document in this release.",
+            "type": "string"
+          },
+          {
+            "name": "published_on",
+            "description": "Explicit source publication date, YYYY-MM-DD.",
+            "type": "string"
+          },
+          {
+            "name": "checked_on",
+            "description": "Date of the recorded source access review.",
+            "type": "string"
+          },
+          {
+            "name": "access_status",
+            "description": "Method/result of source inspection.",
+            "type": "string"
+          },
+          {
+            "name": "usable_for",
+            "description": "Scope supported by the source.",
+            "type": "string"
+          },
+          {
+            "name": "locator",
+            "description": "Useful evidence and license sections.",
+            "type": "string"
+          },
+          {
+            "name": "reuse_status",
+            "description": "open_license_identified for this release source.",
+            "type": "string"
+          },
+          {
+            "name": "notes",
+            "description": "Source limitations and inspection context.",
+            "type": "string"
+          },
+          {
+            "name": "license_label",
+            "description": "Explicit source license.",
+            "type": "string"
+          },
+          {
+            "name": "license_url",
+            "description": "License terms URL.",
+            "type": "string"
+          },
+          {
+            "name": "attribution_text",
+            "description": "Complete source credit and adaptation notice.",
+            "type": "string"
+          },
+          {
+            "name": "doi",
+            "type": "string",
+            "description": "Unique publisher DOI. Use it to identify mirrors of one paper."
+          },
+          {
+            "name": "pmcid",
+            "type": "string",
+            "description": "PubMed Central alias of this paper."
+          },
+          {
+            "name": "crossmark_url",
+            "type": "string",
+            "description": "Crossmark status page for this DOI."
+          },
+          {
+            "name": "crossmark_state",
+            "type": "string",
+            "description": "Publisher update status at checked_on. Recheck before subsequent use."
+          }
+        ]
+      }
+    },
+    {
+      "path": "care_intervals.csv",
+      "description": "A linked view of 25 time observations. Reported stays and care milestones have different meanings.",
+      "schema": {
+        "fields": [
+          {
+            "name": "record_id",
+            "description": "Foreign key to care.csv for CARE rows or observations.csv for OBS rows. Reuses the observation once.",
+            "type": "string"
+          },
+          {
+            "name": "rescue_id",
+            "description": "Optional link to the matching event in rescues.csv.",
+            "type": "string"
+          },
+          {
+            "name": "species",
+            "description": "Common label of the animal or group.",
+            "type": "string"
+          },
+          {
+            "name": "subject",
+            "description": "Named animal or study group in the linked evidence.",
+            "type": "string"
+          },
+          {
+            "name": "time_type",
+            "description": "What the source timed, such as a stay, observation session, follow-up or housing milestone.",
+            "type": "string"
+          },
+          {
+            "name": "precision",
+            "description": "approximate (rounded), reported (as stated), calculated (elapsed dates), upper_bound (within a limit), checkpoint (what was observed by then) or unspecified (no numeric amount).",
+            "type": "string"
+          },
+          {
+            "name": "amount",
+            "description": "Number in the source unit, left blank for an unspecified number of months. Never assume zero.",
+            "type": "string"
+          },
+          {
+            "name": "unit",
+            "description": "Original unit or checkpoint scale. Do not convert relative milestones into stays.",
+            "type": "string"
+          },
+          {
+            "name": "country",
+            "description": "Country label in the source or location of the interval, depending on the table.",
+            "type": "string"
+          },
+          {
+            "name": "source_url",
+            "description": "Evidence for the observation or source of the map position.",
+            "type": "string"
+          },
+          {
+            "name": "locator",
+            "description": "Section, page or identifier within the source.",
+            "type": "string"
+          },
+          {
+            "name": "checked_on",
+            "description": "Date of evidence review in YYYY-MM-DD format.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "country_labels.csv",
+      "description": "Map positions for countries in the case and acquisition tables. Each position is a general label for a country.",
+      "schema": {
+        "fields": [
+          {
+            "name": "country",
+            "description": "Country label in the source or location of the interval, depending on the table.",
+            "type": "string"
+          },
+          {
+            "name": "iso3",
+            "description": "Three-letter country code used for the map.",
+            "type": "string"
+          },
+          {
+            "name": "latitude",
+            "description": "Natural Earth label latitude in decimal degrees, rounded to one decimal.",
+            "type": "number"
+          },
+          {
+            "name": "longitude",
+            "description": "Natural Earth label longitude in decimal degrees, rounded to one decimal.",
+            "type": "number"
+          },
+          {
+            "name": "source_url",
+            "description": "Evidence for the observation or source of the map position.",
+            "type": "string"
+          },
+          {
+            "name": "locator",
+            "description": "Section, page or identifier within the source.",
+            "type": "string"
+          },
+          {
+            "name": "checked_on",
+            "description": "Date of evidence review in YYYY-MM-DD format.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "feeding.csv",
+      "description": "Reported foods, portions and schedules by species or group.",
+      "schema": {
+        "fields": [
+          {
+            "name": "record_id",
+            "type": "string",
+            "description": "Record id."
+          },
+          {
+            "name": "species",
+            "type": "string",
+            "description": "Species."
+          },
+          {
+            "name": "subject",
+            "type": "string",
+            "description": "Subject."
+          },
+          {
+            "name": "foods",
+            "type": "string",
+            "description": "Foods."
+          },
+          {
+            "name": "frequency",
+            "type": "string",
+            "description": "Frequency."
+          },
+          {
+            "name": "portion",
+            "type": "string",
+            "description": "Portion."
+          },
+          {
+            "name": "context",
+            "type": "string",
+            "description": "Context."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Source url."
+          },
+          {
+            "name": "locator",
+            "type": "string",
+            "description": "Locator."
+          },
+          {
+            "name": "checked_on",
+            "type": "string",
+            "description": "Checked on."
+          },
+          {
+            "name": "prior_record_id",
+            "type": "string",
+            "description": "Prior record id."
+          }
+        ]
+      }
+    },
+    {
+      "path": "enclosures.csv",
+      "description": "Housing dimensions and floor areas, including separately marked proposals.",
+      "schema": {
+        "fields": [
+          {
+            "name": "record_id",
+            "type": "string",
+            "description": "Record id."
+          },
+          {
+            "name": "species",
+            "type": "string",
+            "description": "Species."
+          },
+          {
+            "name": "subject",
+            "type": "string",
+            "description": "Subject."
+          },
+          {
+            "name": "space_type",
+            "type": "string",
+            "description": "Space type."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "Status."
+          },
+          {
+            "name": "reported_measurement",
+            "type": "string",
+            "description": "Reported measurement."
+          },
+          {
+            "name": "area_low_sqft",
+            "type": "integer",
+            "description": "Area low in square feet."
+          },
+          {
+            "name": "area_high_sqft",
+            "type": "integer",
+            "description": "Area high in square feet."
+          },
+          {
+            "name": "context",
+            "type": "string",
+            "description": "Context."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Source url."
+          },
+          {
+            "name": "locator",
+            "type": "string",
+            "description": "Locator."
+          },
+          {
+            "name": "checked_on",
+            "type": "string",
+            "description": "Checked on."
+          },
+          {
+            "name": "prior_record_id",
+            "type": "string",
+            "description": "Prior record id."
+          },
+          {
+            "name": "comparison_url",
+            "type": "string",
+            "description": "Comparison url."
+          }
+        ]
+      }
+    }
+  ],
+  "expectedUpdateFrequency": "not specified"
+}

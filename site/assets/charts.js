@@ -283,7 +283,9 @@
       {name:'Documented returns', entries:grouped(rescues.filter(r => r.return_country),'return_country'), unit:'return',
         note:'An animal may return to managed care or continue rehabilitation elsewhere.'},
       {name:'Acquisition origins', entries:transferCounts, unit:'acquisition entry',
-        note:'Selected 2023–24 entries by reported country of origin. These records do not identify a rescue location.'}
+        note:'Selected 2023–24 entries by reported country of origin. These records do not identify a rescue location.'},
+      {name:'Transfer origins', entries:grouped(rescues.filter(r => r.transfer_from),'transfer_from'), unit:'account',
+        note:'Departure country for documented moves, including domestic transfers. For example, animals rescued in Bahrain travelled from the UAE.'}
     ], selector, choose);
     const more = el('transfer-more');
     let limit = 4;
@@ -312,7 +314,16 @@
           const link = element('a', 'About ' + stay.amount + ' months in care · See timing ↓', 'wd-source');
           link.href = '#timing';
           article.append(link);
-        } else article.append(element('small', 'Length of stay unavailable'));
+        } else {
+          const milestone = care_intervals.find(t => t.rescue_id === row.record_id);
+          if (milestone) {
+            const caption = milestone.time_type === 'pre_transfer_care' ? ' of care before transfer' : ' to a field care milestone';
+            const link = element('a', milestone.amount+' '+milestone.unit+caption+' · See timing ↓','wd-source');
+            link.href = '#timing';
+            article.append(link);
+          }
+          article.append(element('small', 'Length of stay unavailable'));
+        }
         if (row.duration_days) article.append(element('p', row.duration_days + ' days · ' + row.duration_context));
         article.append(cite(row));
         rescueList.append(article);
@@ -351,7 +362,7 @@
     const evidence = new Map(care.concat(observations).map(r => [r.record_id || r.observation_id, r]));
     const type = el('time-type'), species = el('time-species');
     const label = {
-      rescue_to_repatriation:'Rescue to repatriation', reported_stay:'Reported stay', follow_up:'Follow-up', observation_session:'Observation session',
+      field_care_milestone:'Field care milestone', pre_transfer_care:'Care before transfer', rescue_to_repatriation:'Rescue to repatriation', reported_stay:'Reported stay', follow_up:'Follow-up', observation_session:'Observation session',
       behaviour_study:'Behaviour study', supported_housing:'Supported housing', housing_milestone:'Housing milestone',
       pre_release_observation:'Pre-release observation', quarantine:'Quarantine', treatment:'Treatment'
     };

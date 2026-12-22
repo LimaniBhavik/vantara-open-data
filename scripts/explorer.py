@@ -88,7 +88,7 @@ def explorer(payload, old, records, index):
             -63 <= float(r["latitude"]) <= 87 and r["source_url"].startswith("https://raw.githubusercontent.com/nvkelso/")
             for r in labels.values()), "Missing or invalid map point")
     cases = index(tables["rescues"], "record_id")
-    require(len(cases) == 16 and not any(r["duration_days"] for r in cases.values()),
+    require(len(cases) == 18 and not any(r["duration_days"] for r in cases.values()),
             "No verified exact rehabilitation days in this release")
     evidence = {**index(tables["care"], "record_id"), **index(tables["observations"], "observation_id")}
     index(tables["feeding"],"species","subject")
@@ -98,9 +98,13 @@ def explorer(payload, old, records, index):
     for table in ("feeding", "enclosures", "care_intervals", "country_labels"):
         prior = records(old[table+".csv"])
         require(tables[table][:len(prior)] == prior, "Prior evidence changed")
-    require(len(tables["feeding"]) == 114 and len(tables["enclosures"]) == 37, "Incomplete care tables")
+    require(len(tables["feeding"]) == 122 and len(tables["enclosures"]) == 51, "Incomplete care tables")
+    for r in tables["feeding"]:
+        if r["prior_record_id"]:
+            prior = evidence[r["prior_record_id"]]
+            require(prior["source_url"] == r["source_url"] and prior["metric"] == "reported_foods", "Broken feeding link")
     periods = index(tables["care_intervals"], "record_id")
-    require(len(periods) == 23 and len(tables["care"]) == 82, "Missing care evidence")
+    require(len(periods) == 25 and len(tables["care"]) == 84, "Missing care evidence")
     for key, row in periods.items():
         parent = evidence[key]
         require(row["source_url"] == parent["source_url"] and
