@@ -355,10 +355,12 @@
       behaviour_study:'Behaviour study', supported_housing:'Supported housing', housing_milestone:'Housing milestone',
       pre_release_observation:'Pre-release observation', quarantine:'Quarantine', treatment:'Treatment'
     };
+    for (const r of rows) label[r.time_type] ||= r.time_type.replaceAll("_"," ");
     for (const key of sorted(rows.map(r => r.time_type))) type.add(new Option(label[key],key));
     for (const name of sorted(rows.map(r => r.species))) species.add(new Option(name,name));
     function describe(r) {
       if (!r.amount) return 'Months, length unspecified';
+      if (r.precision === 'upper_bound') return 'Within ' + r.amount + ' days';
       if (r.precision === 'checkpoint') return 'By ' + r.unit.split(' ')[0] + ' ' + r.amount;
       return (r.precision === 'approximate' ? 'About ' : '') + r.amount + ' ' + r.unit;
     }
@@ -496,6 +498,32 @@
       inventory(data);
       countries(data);
       intervals(data);
+      for (const key of ['feeding','enclosures']) {
+        const diet = key === 'feeding', box = el(key).querySelector('.evidence');
+        const [species,category] = box.querySelectorAll('select'), list = box.querySelector('div');
+        const group = r => diet ? r.subject : r.status === 'planned' ? 'Proposed designs' : r.space_type === 'facility' ? 'Whole facilities' : 'Animal spaces';
+        if (diet) category.add(new Option('All reports',''));
+        for (const g of new Set(data[key].map(group))) category.add(new Option(g,g));
+        function refresh() {
+          const rows = data[key].filter(r => !category.value || group(r) === category.value);
+          const previous = species.value;
+          species.length = 1;
+          for (const s of sorted(rows.map(r => r.species))) species.add(new Option(s,s,false,s === previous));
+          list.replaceChildren();
+          for (const r of rows.filter(r => !species.value || r.species === species.value)) {
+            const card = element('article');
+            const area = [...new Set([r.area_low_sqft,r.area_high_sqft])].map(x=>Number(x).toLocaleString('en-US')).join('–');
+            card.append(element('h3',r.species),element('small',r.subject),
+              element('p',diet ? [r.foods,r.portion,r.frequency].filter(Boolean).join(' · ') : r.space_type.replaceAll('_',' ')+' · '+r.reported_measurement+' · ≈ '+area+' ft²'),
+              element('p',r.context),cite(r));
+            list.append(card);
+          }
+          box.querySelector('p').textContent = list.children.length+' records';
+          list.scrollTop = 0;
+        }
+        category.onchange = species.onchange = refresh;
+        refresh();
+      }
       careRecords(data);
       document.querySelectorAll('.wild-data .wd-interactive').forEach(panel => { panel.hidden = false; });
       status.hidden = true;

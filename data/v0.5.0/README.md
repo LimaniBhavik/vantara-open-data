@@ -1,0 +1,42 @@
+# Vantara Open Data · v0.5.0
+
+Explore inventory reports, rescue locations and care at the Greens Zoological Rescue and Rehabilitation Centre (GZRRC), Jamnagar, India. [Species charts](https://vantara-open-data.pages.dev/#inventory) · [Country map](https://vantara-open-data.pages.dev/#countries) · [Time in care](https://vantara-open-data.pages.dev/#timing) · [Project and corrections](https://github.com/LimaniBhavik/vantara-open-data)
+
+## Species and years
+
+Join **species_year.csv** to **annual_reports.csv** on source_id. The 1,381 observations cover 887 report labels across five financial years. Use series_id to look up a label across years. Use record_id to trace an observation across versions. Some labels represent subspecies, hybrids or alternate spellings. This is not a count of distinct biological species. A missing row means unknown. Individuals can appear in several years.
+
+| Financial year | Rows | What the evidence supports |
+| --- | ---: | --- |
+| 2020–21 | 1 | 68 leopards. The reported closing date precedes the opening date. |
+| 2021–22 | 30 | 1,873 animals. One repeated fox label had zero closing stock. |
+| 2022–23 | 135 | 3,889 animals. All totals and 405 sex components also match the [national return](https://cza.nic.in/uploads/documents/inventory/inventoryreport2223.pdf). |
+| 2023–24 | 334 | 10,360 animals. Two tiger groups share a scientific label and have separate series keys. |
+| 2024–25 | 881 | All 882 national entries reviewed. One potential duplicate withheld. See limitations below. |
+
+### What changed in 2024–25
+
+The [archived CZA inventory](https://web.archive.org/web/20260510145452id_/https://cza.nic.in/uploads/documents/inventory/inventory2425.pdf) restored printed pages 343 and 347 (PDF pages 344 and 348). Rows 116–127 and 166–178 add 1,281 birds. The 213 bird entries sum to the printed 12,916. We checked opening and closing components and the balance of movements for every entry. Sex-specific movements differ for rows 627 and 650, although both overall counts balance. Printed pages use document numbering. PDF pages count from the cover.
+
+The national return reports 34,370 animals. GZRRC’s introduction reports 34,357. The 881 included rows sum to 34,355 after withholding row 468, whose 20 numeric fields match southern white rhinoceros row 451. None of these figures establishes a definitive unique headcount. Keep pit viper rows 557 and 679 separate with possible overlap flagged. Serials 540 and 788 repeat across distinct labels. GZRRC PDF pages 133 and 134 repeat the same entries. We used the facility inventory only for comparison. The chimpanzee totals differ by one and lion and cobra groupings differ.
+
+As of 22 December 2026, the newest report in [Vantara’s Annual Report filter](https://vantara.in/en/resources) covered 2024–25. The [CZA inventory index](https://cza.nic.in/page/hi/inventory-of-animals-in-zoos) lists 2025–26, but we could not verify a GZRRC filing for that year. No values were projected.
+
+## Countries, timing and care
+
+- **rescues.csv** covers 14 selected interventions in Bahrain, India, Mexico, Slovakia, South Africa and Tunisia. A case may cover a group or linked journeys. Heera and Rocky identify one orangutan. Madhuri and Mahadevi identify one elephant. A return can mean further managed care.
+- **transfers.csv** contains 50 selected acquisition entries across 15 countries in 2023–24. Treat them separately from rescue geography and closing stock. Slovak entries ACQ24-194 and ACQ24-286 may overlap RES007. No shipment identifiers resolve repeated pairs such as 106–107, 189 and 191, or 276–277. Those pairs stay excluded.
+- **country_labels.csv** supplies approximate country label positions for plotting. Locations of individual animals and travel paths cannot be inferred.
+- **care.csv** contains 81 observations on food, housing, enrichment, care and timing. Reports describe particular cases and shared spaces. They do not set recommended diets or minimum space per animal.
+- **care_intervals.csv** indexes 22 existing facts by record_id. CARE records link to care.csv and OBS112 to observations.csv. Do not count this view as additional observations. Press accounts describe stays of about 13 months for Madhuri and 19 months for Heera. No case establishes exact rehabilitation days. Follow-up and housing milestones describe different events. The turtle programme took place in Indonesia.
+- **observations.csv** and **sources.csv** preserve 34 observations from five studies. Join them by source_id. The two tiger studies may include some of the same animals.
+
+Added five rescue accounts and six timing records. Bahrain was the rescue location and the UAE provided temporary shelter. The marmoset and elephant studies identify the Jamnagar Trust separately from GZRRC. CARE102 reports healing within 14 days. CARE105 measures elapsed time between tests. Study windows do not establish lengths of stay.
+
+- **feeding.csv** gives 110 historical feeding observations. Read portion with frequency and context. Missing quantities remain unknown. These records cannot establish a complete current diet plan.
+- **enclosures.csv** distinguishes 12 reported animal spaces, five facility footprints and seven proposed aviary designs. Areas can overlap. Floor areas use the first two dimensions, rounded to square feet at 43,560 per acre or 10.76391 per square metre. Keep the precision of the original measurement.
+- Use prior_record_id to identify overlapping evidence before combining tables. Each row cites its source and locator. These are descriptions of reported practice only.
+
+## Citation
+
+Bhavik Limani (2026), Vantara Open Data, v0.5.0. Retain the author credits, original evidence links and change notice in LICENSE.md. The CC BY 4.0 license covers the project contributions and attributed journal adaptations. Third-party publications retain their original terms. Independent project, unaffiliated with Vantara.

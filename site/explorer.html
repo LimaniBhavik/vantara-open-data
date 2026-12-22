@@ -28,7 +28,7 @@
           <p class="wd-small" id="rank-caption"></p>
         </div>
       </div>
-      <p class="wd-note"><b>Reading the gaps.</b> “No row” means no matching record in the available data. A reported zero appears as 0. The 2020–21 filing has conflicting dates. For 2024–25, we recovered 25 missing bird entries and withheld one possible duplicate rhinoceros entry. The two filings disagree on the total. <a href="data/v0.4.0/annual_reports.csv">Review the sources</a>.</p>
+      <p class="wd-note"><b>Reading the gaps.</b> “No row” means no matching record in the available data. A reported zero appears as 0. The 2020–21 filing has conflicting dates. For 2024–25, we recovered 25 missing bird entries and withheld one possible duplicate rhinoceros entry. The two filings disagree on the total. <a href="data/v0.5.0/annual_reports.csv">Review the sources</a>.</p>
     </div>
   </section>
 
@@ -94,14 +94,34 @@
     </div>
   </section>
 
+  <section id="feeding" class="wrap wd-section">
+    <div class="eyebrow">Species care</div><h2>What did animals eat?</h2>
+    <p class="wd-intro">Historical examples by species or group. Portions and schedules vary by year and individual. These records do not prescribe a diet.</p>
+    <div class="wd-interactive evidence" hidden>
+      <select aria-label="feeding species"><option value="">All species</option></select>
+      <select aria-label="feeding category"></select>
+      <p aria-live="polite"></p><div></div>
+    </div>
+    <a class="wd-source" href="data/v0.5.0/feeding.csv" download>Download feeding ↓</a>
+  </section>
+  <section id="enclosures" class="wrap wd-section">
+    <div class="eyebrow">Species care</div><h2>How much space was reported?</h2>
+    <p class="wd-intro">Shared spaces may overlap. Facility footprints and proposed aviaries are listed separately. Rounded floor areas cannot establish minimum space per animal.</p>
+    <div class="wd-interactive evidence" hidden>
+      <select aria-label="enclosures species"><option value="">All species</option></select>
+      <select aria-label="enclosures category"></select>
+      <p aria-live="polite"></p><div></div>
+    </div>
+    <a class="wd-source" href="data/v0.5.0/enclosures.csv" download>Download enclosures ↓</a>
+  </section>
   <section id="timing" class="wrap wd-section" aria-labelledby="timing-title">
     <div class="eyebrow">Rehabilitation and follow-up</div>
     <h2 id="timing-title">How long did care last?</h2>
-    <p class="wd-intro">Two accounts give an approximate stay at Vantara. None of the nine rescue accounts gives an exact start and end date for rehabilitation. The other intervals describe specific stages of care or research.</p>
+    <p class="wd-intro">Two accounts give an approximate stay at Vantara. None of the 14 rescue accounts gives an exact start and end date for rehabilitation. The other intervals describe specific stages of care or research.</p>
     <div class="wd-interactive" hidden>
       <div class="period-grid" id="stay-cards"></div>
       <details class="interval-view">
-        <summary>Explore all 16 reported intervals and milestones</summary>
+        <summary>Explore all 22 reported intervals and milestones</summary>
         <div class="wd-controls">
           <label>What was timed?<select id="time-type"><option value="">All intervals</option></select></label>
           <label>Species or group<select id="time-species"><option value="">All groups</option></select></label>
@@ -110,7 +130,7 @@
         <p role="status" id="time-count" class="wd-small"></p>
         <div id="time-list"></div>
       </details>
-      <p class="wd-small"><a href="data/v0.4.0/care_intervals.csv" download>Download the time index ↓</a> · Each row points back to the original care or study record.</p>
+      <p class="wd-small"><a href="data/v0.5.0/care_intervals.csv" download>Download the time index ↓</a> · Each row points back to the original care or study record.</p>
     </div>
   </section>
 
@@ -130,7 +150,7 @@
           <p class="wd-small">Counts reflect the selected species or group. Choose a bar to filter the records.</p>
           <div class="wd-bars" id="care-chart"></div>
           <div id="care-timing" class="wd-evidence"></div>
-          <a class="wd-source" href="data/v0.4.0/care.csv" download>Download care data ↓</a>
+          <a class="wd-source" href="data/v0.5.0/care.csv" download>Download care data ↓</a>
         </div>
         <div>
           <p role="status" id="care-summary" class="wd-small"></p>

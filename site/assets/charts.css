@@ -123,3 +123,7 @@
 #care{border-top:1px solid var(--line)}
 #care-timing p{margin-bottom:.45rem}
 @media(max-width:680px){.period-grid,.period-row{grid-template-columns:minmax(0,1fr);gap:.65rem}}
+.evidence select{max-width:100%;padding:.7rem;border:1px solid #89a79b;border-radius:.5rem;background:white;color:#174c41;font:inherit;margin:1rem 0}
+.evidence>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:1rem;max-height:34rem;overflow:auto;margin:1rem 0}
+.evidence article{background:#edf3eb;color:#193e35;padding:1.4rem;border-radius:1rem;overflow-wrap:anywhere}
+.evidence article p{margin:.8rem 0;line-height:1.5}

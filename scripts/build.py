@@ -38,11 +38,12 @@ ARTICLE_ROOT = "https://www.frontiersin.org/journals/veterinary-science/articles
 
 def read_release(version, hashes):
     expected_files = FILES | {UPLOAD_ONLY}
-    if version in ("0.3.0", "0.4.0"):
+    if version in ("0.3.0", "0.4.0", "0.5.0"):
         expected_files |= ADDITIONS
-    if version == "0.4.0":
+    if version == "0.5.0": expected_files |= {"feeding.csv","enclosures.csv"}
+    if version in ("0.4.0","0.5.0"):
         expected_files |= {"country_labels.csv", "care_intervals.csv"}
-    if version not in ("0.1.0", "0.2.0", "0.3.0", "0.4.0") or set(hashes) != expected_files:
+    if version not in ("0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0") or set(hashes) != expected_files:
         raise ValueError("Unexpected release or file list")
     folder = ROOT / "data" / ("v" + version)
     payload = {}
@@ -195,10 +196,12 @@ def outputs(preview=False):
     v02.pop(UPLOAD_ONLY)
     v03 = read_release("0.3.0", config["v03_files"])
     v03.pop(UPLOAD_ONLY)
-    if (not preview and not config["kaggle_published"]) or config["kaggle_url"] != "https://www.kaggle.com/datasets/" + meta["id"] + "/versions/4":
+    if (not preview and not config["kaggle_published"]) or config["kaggle_url"] != "https://www.kaggle.com/datasets/" + meta["id"] + "/versions/5":
         raise ValueError("Verify Kaggle release before building")
     sources, obs = validate(current, previous)
-    charts = explorer(current, v03, records, index)
+    v04 = read_release("0.4.0",config["v04_files"])
+    v04.pop(UPLOAD_ONLY)
+    charts = explorer(current, v04, records, index)
     result = {"index.html": render(config, sources, obs, charts), "assets/explorer.json": charts}
     for name in STATIC:
         path = SITE / name
@@ -209,6 +212,7 @@ def outputs(preview=False):
         ("0.1.0", previous, "tiger-study", "2026-12-19"),
         ("0.2.0", v02, "wildlife-studies", "2026-12-20"),
         ("0.3.0", v03, "open-data", "2026-12-21"),
+        ("0.4.0", v04, "open-data", "2026-12-21"),
         (version, current, "open-data", config["prepared_on"]),
     ):
         result.update({f"data/v{release}/{key}": value for key, value in files.items()})

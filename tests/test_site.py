@@ -17,8 +17,10 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = Path("data/v0.4.0")
-ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.4.0.zip")
+DATA = Path("data/v0.5.0")
+ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.5.0.zip")
+V04_DATA = Path("data/v0.4.0")
+V04_ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.4.0.zip")
 V03_DATA = Path("data/v0.3.0")
 V03_ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.3.0.zip")
 V02_DATA = Path("data/v0.2.0")
@@ -29,9 +31,11 @@ OBSERVATIONS = {f"OBS{n:03d}" for n in (*range(11, 16), *range(101, 130))}
 STUDY_FILES = {"observations.csv", "sources.csv", "CHANGELOG.md", "DATA_DICTIONARY.md",
                "LICENSE.md", "README.md"}
 V03_TABLES = {"species_year.csv", "annual_reports.csv", "care.csv", "rescues.csv", "transfers.csv"}
-NEW_TABLES = V03_TABLES | {"country_labels.csv", "care_intervals.csv"}
+V04_TABLES = V03_TABLES | {"country_labels.csv", "care_intervals.csv"}
+NEW_TABLES = V04_TABLES | {"feeding.csv", "enclosures.csv"}
 RELEASES = (
     (DATA, ARCHIVE, "files", STUDY_FILES | NEW_TABLES),
+    (V04_DATA, V04_ARCHIVE, "v04_files", STUDY_FILES | V04_TABLES),
     (V03_DATA, V03_ARCHIVE, "v03_files", STUDY_FILES | V03_TABLES),
     (V02_DATA, V02_ARCHIVE, "v02_files", STUDY_FILES),
     (PREVIOUS_DATA, PREVIOUS_ARCHIVE, "previous_files", STUDY_FILES),
@@ -40,7 +44,7 @@ STATIC = {"_headers", "assets/land.svg", "assets/style.css", "assets/app.js", "a
           "assets/charts.js", "assets/charts.css"}
 EXPLORER = Path("assets/explorer.json")
 OUTPUTS = {folder / name for folder, _, _, files in RELEASES for name in files} | {
-    ARCHIVE, V03_ARCHIVE, V02_ARCHIVE, PREVIOUS_ARCHIVE, Path("index.html"), EXPLORER, *map(Path, STATIC),
+    *(download for _, download, _, _ in RELEASES), Path("index.html"), EXPLORER, *map(Path, STATIC),
 }
 
 
@@ -120,8 +124,8 @@ class SiteTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode == 0, succeeds, result.stdout + result.stderr)
 
-    def read_csv(self, name):
-        with (self.root / DATA / name).open(encoding="utf-8-sig", newline="") as stream:
+    def read_csv(self, name, folder=DATA):
+        with (self.root / folder / name).open(encoding="utf-8-sig", newline="") as stream:
             return list(csv.DictReader(stream))
 
     def replace_table(self, name, rows):
@@ -138,7 +142,7 @@ class SiteTests(unittest.TestCase):
         self.build()
         self.build("--check")
         self.assertEqual({p.relative_to(self.dist) for p in self.dist.rglob("*") if p.is_file()}, OUTPUTS)
-        self.assertEqual(self.publication["version"], "0.4.0")
+        self.assertEqual(self.publication["version"], "0.5.0")
         for folder, download, key, files in RELEASES:
             with self.subTest(release=folder):
                 hashes = self.publication[key]
@@ -168,7 +172,7 @@ class SiteTests(unittest.TestCase):
                 for index, row in enumerate(rows):
                     self.assertEqual(explorer[key][index], row, f"{key} row {index + 1}")
         page = Page((self.dist / "index.html").read_text(encoding="utf-8"))
-        for section in ("inventory", "countries", "map", "care", "timing"):
+        for section in ("inventory", "countries", "map", "care", "timing", "feeding", "enclosures"):
             self.assertIn(section, page.ids)
         for asset in ("assets/charts.js", "assets/charts.css"):
             self.assertIn(asset, [urlsplit(link).path.lstrip("/") for link in page.links])
@@ -214,15 +218,22 @@ class SiteTests(unittest.TestCase):
                 self.assertCountEqual([int(r["locator"].split()[-1]) for r in recovered], expected)
                 self.assertTrue(all(r["page_type"] == "printed" for r in recovered))
                 self.assertEqual(sum(int(r["closing"]) for r in recovered), total)
-        with (self.root / V03_DATA / "species_year.csv").open(newline="", encoding="utf8") as f:
-            previous = {r["record_id"]: r["closing"] for r in csv.DictReader(f)}
+        previous = {r["record_id"]: r["closing"] for r in self.read_csv("species_year.csv", V03_DATA)}
         latest = {r["record_id"]: r["closing"] for r in self.read_csv("species_year.csv")}
         self.assertEqual(len(latest.keys() - previous.keys()), 25)
         self.assertEqual({k: latest[k] for k in previous}, previous)
 
+    def test_previous_case_and_interval_evidence_is_preserved(self):
+        for table in ("rescues.csv", "care.csv", "care_intervals.csv"):
+            with self.subTest(table=table):
+                old = self.read_csv(table, V04_DATA)
+                current = {r["record_id"]: r for r in self.read_csv(table)}
+                self.assertGreater(len(current), len(old))
+                for row in old:
+                    self.assertEqual(current[row["record_id"]], row, row["record_id"])
+
     def test_map_country_labels_cover_each_role(self):
         points = self.read_csv("country_labels.csv")
-        self.assertEqual(len(points), 17)
         self.assertEqual(len({p["iso3"] for p in points}), len(points))
         for p in points:
             self.assertRegex(p["iso3"], "^[A-Z]{3}$")
@@ -230,11 +241,12 @@ class SiteTests(unittest.TestCase):
             self.assertTrue(-180 <= float(p["longitude"]) <= 180)
             self.assertTrue(p["source_url"].startswith("https://") and p["locator"])
         cases = self.read_csv("rescues.csv")
-        self.assertEqual(len(cases), 9)
-        self.assertEqual(Counter(r["rescue_country"] for r in cases),
-                         {"India": 6, "Tunisia": 1, "Slovakia": 1, "Mexico": 1})
-        self.assertEqual({r["return_country"] for r in cases if r["return_country"]},
-                         {"India", "Indonesia"})
+        self.assertLessEqual({"India", "Tunisia", "Slovakia", "Mexico", "Bahrain", "South Africa"},
+                             {r["rescue_country"] for r in cases})
+        bahrain, = [r for r in cases if r["record_id"] == "RES010"]
+        self.assertEqual((bahrain["rescue_country"], bahrain["transfer_from"]),
+                         ("Bahrain", "United Arab Emirates"))
+        self.assertLessEqual({"India", "Indonesia"}, {r["return_country"] for r in cases})
         roles = {r[field] for r in cases for field in ("rescue_country", "transfer_from", "return_country")
                  if r[field]}
         origins = {r["country_of_origin"] for r in self.read_csv("transfers.csv")}
@@ -245,14 +257,14 @@ class SiteTests(unittest.TestCase):
         cases = {r["record_id"]: r for r in self.read_csv("rescues.csv")}
         self.assertFalse(any(r["duration_days"] or r["duration_context"] for r in cases.values()))
         intervals = self.read_csv("care_intervals.csv")
-        self.assertEqual(len(intervals), 16)
         self.assertEqual(len({r["record_id"] for r in intervals}), len(intervals))
         sources = {r["record_id"]: r for r in self.read_csv("care.csv")}
         sources.update({r["observation_id"]: r for r in self.read_csv("observations.csv")})
         for r in intervals:
             evidence = sources[r["record_id"]]
             self.assertEqual(r["source_url"], evidence["source_url"])
-            self.assertTrue(r["locator"].strip())
+            self.assertEqual(r["locator"], evidence.get("locator", evidence.get("source_locator")))
+            self.assertEqual(r["amount"], evidence["value"] if evidence["value"].isdigit() else "")
             self.assertEqual(r["precision"] == "unspecified", not r["amount"])
             if r["rescue_id"]:
                 self.assertIn(r["rescue_id"], cases)
@@ -262,7 +274,6 @@ class SiteTests(unittest.TestCase):
         self.assertEqual({(r["rescue_id"], r["precision"], r["amount"], r["unit"]) for r in stays},
                          {("RES009", "approximate", "13", "months"),
                           ("RES001", "approximate", "19", "months")})
-        self.assertEqual(sum(r["precision"] == "approximate" for r in intervals), 2)
         follow_up, = [r for r in intervals if r["record_id"] == "OBS112"]
         self.assertEqual((follow_up["time_type"], follow_up["amount"], follow_up["unit"]),
                          ("follow_up", "7", "days"))
@@ -279,13 +290,77 @@ class SiteTests(unittest.TestCase):
         heera, = [r for r in rescues if "Heera" in r["subject"]]
         self.assertEqual((heera["rescue_country"], heera["return_country"]), ("India", "Indonesia"))
         self.assertEqual(heera["duration_days"], "")
-        for name in ("transfers.csv", "rescues.csv", "care.csv"):
+        for name in ("transfers.csv", "rescues.csv", "care.csv", "feeding.csv", "enclosures.csv"):
             with self.subTest(table=name):
                 rows = self.read_csv(name)
                 self.assertEqual(len({r["record_id"] for r in rows}), len(rows))
                 for row in rows:
                     self.assertTrue(row["source_url"].startswith("https://"), row["record_id"])
                     self.assertTrue(row["locator"].strip(), row["record_id"])
+
+    def test_feeding_schedules_are_distinct_and_link_to_prior_food_evidence(self):
+        rows = self.read_csv("feeding.csv")
+        self.assertCountEqual([r["record_id"] for r in rows], [f"FEED{n:03d}" for n in range(1, 111)])
+        for keys in (("species", "subject"), ("species", "foods", "frequency", "portion")):
+            with self.subTest(keys=keys):
+                distinct = {tuple(r[k].strip().casefold() for k in keys) for r in rows}
+                self.assertEqual(len(distinct), len(rows))
+        previous = {r["record_id"]: r for r in self.read_csv("care.csv", V04_DATA)}
+        linked = [r for r in rows if r["prior_record_id"]]
+        self.assertEqual(len(linked), 16)
+        self.assertEqual(len({r["prior_record_id"] for r in linked}), len(linked))
+        for r in rows:
+            with self.subTest(schedule=r["record_id"]):
+                for field in ("species", "subject", "foods", "frequency", "context"):
+                    self.assertTrue(r[field].strip(), field)
+                if r["prior_record_id"]:
+                    prior = previous[r["prior_record_id"]]
+                    self.assertEqual(prior["metric"], "reported_foods")
+                    self.assertEqual(prior["species"], r["species"])
+                    self.assertEqual(prior["source_url"], r["source_url"])
+        feeds = {r["record_id"]: r for r in rows}
+        for key, year, frequency, portion in (
+            ("FEED040", "2023–24", "One fast per week", "7 kg in winter and 6 kg in summer"),
+            ("FEED077", "2024–25", "Alternate days", "8–10 kg"),
+        ):
+            self.assertIn(year, feeds[key]["subject"])
+            self.assertEqual(feeds[key]["species"], "Adult lions and tigers")
+            self.assertEqual((feeds[key]["frequency"], feeds[key]["portion"]), (frequency, portion))
+        self.assertEqual(feeds["FEED109"]["prior_record_id"], "CARE005")
+        self.assertIn("Trust", feeds["FEED110"]["subject"])
+        self.assertEqual(feeds["FEED110"]["frequency"], "Four meals per day")
+
+    def test_enclosure_areas_exclude_facilities_and_planned_spaces(self):
+        rows = self.read_csv("enclosures.csv")
+        keys = {(r["species"], r["subject"], r["space_type"]) for r in rows}
+        self.assertEqual(len(keys), len(rows))
+        previous = {r["record_id"]: r for r in self.read_csv("care.csv", V04_DATA)}
+        previous.update({r["observation_id"]: r for r in self.read_csv("observations.csv", V04_DATA)})
+        for r in rows:
+            with self.subTest(space=r["record_id"]):
+                self.assertIn(r["status"], {"reported", "planned"})
+                for field in ("species", "subject", "space_type", "reported_measurement", "context"):
+                    self.assertTrue(r[field].strip(), field)
+                low, high = int(r["area_low_sqft"]), int(r["area_high_sqft"])
+                self.assertGreater(low, 0)
+                self.assertLessEqual(low, high)
+                if r["prior_record_id"]:
+                    self.assertEqual(previous[r["prior_record_id"]]["source_url"], r["source_url"])
+        spaces = [r for r in rows if r["status"] == "reported" and r["space_type"] != "facility"]
+        self.assertGreaterEqual(len(spaces), 8)
+        self.assertTrue(any(r["species"] == "Leopard" and r["space_type"] == "paddock"
+                            and int(r["area_low_sqft"]) > 11000 for r in spaces))
+        rhino, = [r for r in spaces if r["species"] == "Greater one-horned rhinoceros"
+                  and r["space_type"] == "enclosure"]
+        self.assertEqual(rhino["reported_measurement"], "3.35 acres")
+        self.assertEqual(int(rhino["area_low_sqft"]), round(3.35 * 43560))
+        self.assertEqual(rhino["area_high_sqft"], rhino["area_low_sqft"])
+        # The third measurement is height, so the lemur and outdoor baboon areas use two sides.
+        floors = {r["prior_record_id"]: int(r["area_low_sqft"]) for r in spaces}
+        self.assertEqual(floors["OBS114"], 30 * 30)
+        self.assertEqual(floors["OBS121"], 40 * 25)
+        self.assertTrue(any(r["space_type"] == "facility" for r in rows))
+        self.assertTrue(any(r["status"] == "planned" and r["space_type"] == "aviary" for r in rows))
 
     def test_invalid_inventory_fails_even_with_updated_hash(self):
         self.build()
@@ -306,6 +381,8 @@ class SiteTests(unittest.TestCase):
             ("rescues.csv", {"duration_days": "12", "duration_context": ""}),
             ("care.csv", {"source_url": "javascript:void(0)"}),
             ("transfers.csv", {"locator": ""}),
+            ("feeding.csv", {"locator": ""}),
+            ("enclosures.csv", {"source_url": "javascript:void(0)"}),
         ):
             with self.subTest(table=table):
                 rows = self.read_csv(table)
@@ -368,8 +445,7 @@ class SiteTests(unittest.TestCase):
                     self.assertIn(unquote(parts.fragment), page.ids)
 
     def test_unexpected_inputs_never_reach_public_files(self):
-        for path in (DATA / "private.csv", V03_DATA / "private.csv", V02_DATA / "private.csv",
-                     PREVIOUS_DATA / "private.csv",
+        for path in (*(folder / "private.csv" for folder, _, _, _ in RELEASES),
                      Path("site/assets/notes.txt"), Path("site/.env")):
             (self.root / path).write_text("unpublished-notes")
         result = subprocess.run([sys.executable, "-B", "scripts/build.py"], cwd=self.root,
@@ -410,8 +486,8 @@ class SiteTests(unittest.TestCase):
         self.build()
         self.build("--check")
         for path in (self.dist / "index.html", self.dist / EXPLORER,
-                     self.dist / ARCHIVE, self.dist / V03_ARCHIVE, self.dist / V02_ARCHIVE,
-                     self.dist / PREVIOUS_ARCHIVE, self.dist / "unexpected.txt"):
+                     *(self.dist / download for _, download, _, _ in RELEASES),
+                     self.dist / "unexpected.txt"):
             with self.subTest(path=path):
                 original = path.read_bytes() if path.exists() else None
                 path.write_bytes(b"changed")
