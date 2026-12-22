@@ -14,7 +14,7 @@ def require(ok, error):
 def explorer(payload, old, records, index):
     for name in ("observations.csv", "sources.csv", "transfers.csv"):
         require(old[name] == payload[name], "Unexpected change to previously released observations or transfers")
-    tables = {name[:-4]: records(payload[name]) for name in sorted(ADDITIONS | {"feeding.csv","enclosures.csv","observations.csv", "country_labels.csv", "care_intervals.csv"})}
+    tables = {name[:-4]: records(payload[name]) for name in sorted(ADDITIONS | {"feeding_matches.csv","feeding.csv","enclosures.csv","observations.csv", "country_labels.csv", "care_intervals.csv"})}
     ids = set()
     for key, rows in tables.items():
         if key in ("observations", "country_labels", "care_intervals"):
@@ -88,7 +88,7 @@ def explorer(payload, old, records, index):
             -63 <= float(r["latitude"]) <= 87 and r["source_url"].startswith("https://raw.githubusercontent.com/nvkelso/")
             for r in labels.values()), "Missing or invalid map point")
     cases = index(tables["rescues"], "record_id")
-    require(len(cases) == 18 and not any(r["duration_days"] for r in cases.values()),
+    require(len(cases) == 20 and not any(r["duration_days"] for r in cases.values()),
             "No verified exact rehabilitation days in this release")
     evidence = {**index(tables["care"], "record_id"), **index(tables["observations"], "observation_id")}
     index(tables["feeding"],"species","subject")
@@ -98,13 +98,21 @@ def explorer(payload, old, records, index):
     for table in ("feeding", "enclosures", "care_intervals", "country_labels"):
         prior = records(old[table+".csv"])
         require(tables[table][:len(prior)] == prior, "Prior evidence changed")
-    require(len(tables["feeding"]) == 122 and len(tables["enclosures"]) == 51, "Incomplete care tables")
+    require(len(tables["feeding"]) == 123 and len(tables["enclosures"]) == 64, "Incomplete care tables")
     for r in tables["feeding"]:
         if r["prior_record_id"]:
             prior = evidence[r["prior_record_id"]]
             require(prior["source_url"] == r["source_url"] and prior["metric"] == "reported_foods", "Broken feeding link")
+    by_feed = index(tables["feeding"],"record_id")
+    matches = index(tables["feeding_matches"],"species","subject")
+    require(len(matches)==16, "Missing annual feeding matches")
+    for r in matches.values():
+        parent = by_feed[r["feeding_id"]]
+        require(parent["species"]==r["species"] and parent["source_url"] != r["source_url"]
+                and not any((f["species"],f["subject"])==(r["species"],r["subject"]) for f in by_feed.values()),
+                "Duplicate or mismatched annual feeding evidence")
     periods = index(tables["care_intervals"], "record_id")
-    require(len(periods) == 25 and len(tables["care"]) == 84, "Missing care evidence")
+    require(len(periods) == 26 and len(tables["care"]) == 85, "Missing care evidence")
     for key, row in periods.items():
         parent = evidence[key]
         require(row["source_url"] == parent["source_url"] and

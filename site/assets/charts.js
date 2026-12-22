@@ -275,7 +275,7 @@
     const associated = r => [r.rescue_country, r.transfer_from, r.return_country];
     sorted([...rescues.flatMap(associated), ...transfers.map(r => r.country_of_origin)])
       .forEach(value => selector.add(new Option(value, value)));
-    const rescueCounts = grouped(rescues, 'rescue_country');
+    const rescueCounts = grouped(rescues.filter(r => r.rescue_country), 'rescue_country');
     const transferCounts = grouped(transfers, 'country_of_origin');
     const drawMap = countryMap(country_labels, [
       {name:'Rescue locations', entries:rescueCounts, unit:'account',
@@ -304,7 +304,7 @@
       if (!cases.length) rescueList.append(element('p', 'No linked rescue case in this selection.', 'wd-empty'));
       for (const row of cases) {
         const article = element('article', null, 'wd-record');
-        const points = ['Rescue in ' + row.rescue_country];
+        const points = [row.rescue_country ? 'Rescue in ' + row.rescue_country : 'Rescue country unspecified'];
         if (row.transfer_from) points.push('Transfer from ' + row.transfer_from);
         if (row.return_country) points.push('Return to ' + row.return_country);
         article.append(element('h4', row.subject), element('small', [row.species, row.event_date].filter(Boolean).join(' · ')),
@@ -317,8 +317,8 @@
         } else {
           const milestone = care_intervals.find(t => t.rescue_id === row.record_id);
           if (milestone) {
-            const caption = milestone.time_type === 'pre_transfer_care' ? ' of care before transfer' : ' to a field care milestone';
-            const link = element('a', milestone.amount+' '+milestone.unit+caption+' · See timing ↓','wd-source');
+            const caption = milestone.time_type === 'seizure_to_transfer' ? ' from seizure to transfer' : milestone.time_type === 'pre_transfer_care' ? ' of care before transfer' : ' to a field care milestone';
+            const link = element('a', (milestone.precision === 'upper_bound' ? 'Within ' : '')+milestone.amount+' '+milestone.unit+caption+' · See timing ↓','wd-source');
             link.href = '#timing';
             article.append(link);
           }
@@ -362,7 +362,7 @@
     const evidence = new Map(care.concat(observations).map(r => [r.record_id || r.observation_id, r]));
     const type = el('time-type'), species = el('time-species');
     const label = {
-      field_care_milestone:'Field care milestone', pre_transfer_care:'Care before transfer', rescue_to_repatriation:'Rescue to repatriation', reported_stay:'Reported stay', follow_up:'Follow-up', observation_session:'Observation session',
+      seizure_to_transfer:'Seizure to transfer', field_care_milestone:'Field care milestone', pre_transfer_care:'Care before transfer', rescue_to_repatriation:'Rescue to repatriation', reported_stay:'Reported stay', follow_up:'Follow-up', observation_session:'Observation session',
       behaviour_study:'Behaviour study', supported_housing:'Supported housing', housing_milestone:'Housing milestone',
       pre_release_observation:'Pre-release observation', quarantine:'Quarantine', treatment:'Treatment'
     };
@@ -520,8 +520,10 @@
         }
         if (diet) category.add(new Option('All reports',''));
         for (const g of new Set(data[key].map(group))) category.add(new Option(g,g));
+        const matching = new Map(diet ? data.feeding_matches.map(m => [m.feeding_id,m]) : []);
         function refresh() {
-          const rows = data[key].filter(r => !category.value || group(r) === category.value);
+          const rows = data[key].filter(r => !category.value || group(r) === category.value ||
+              matching.get(r.record_id)?.subject === category.value);
           const previous = species.value;
           species.length = 1;
           for (const s of sorted(rows.map(r => r.species))) species.add(new Option(s,s,false,s === previous));
@@ -532,6 +534,11 @@
             card.append(element('h3',r.species),element('small',r.subject),
               element('p',diet ? [r.foods,r.portion,r.frequency].filter(Boolean).join(' · ') : r.space_type.replaceAll('_',' ')+' · '+r.reported_measurement+' · ≈ '+area+' ft²'),
               element('p',r.context),cite(r));
+            const match = matching.get(r.record_id);
+            if (match) {
+              card.querySelector('small').textContent = match.subject+' and 2023–24';
+              card.append(element('p','Same foods and portions also documented in 2022–23.'),cite(match));
+            }
             list.append(card);
           }
           box.querySelector('p').textContent = list.children.length+' records';

@@ -17,8 +17,8 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = Path("data/v0.7.0")
-ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.7.0.zip")
+DATA = Path("data/v0.8.0")
+ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.8.0.zip")
 V04_DATA = Path("data/v0.4.0")
 V04_ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.4.0.zip")
 V03_DATA = Path("data/v0.3.0")
@@ -34,7 +34,8 @@ V03_TABLES = {"species_year.csv", "annual_reports.csv", "care.csv", "rescues.csv
 V04_TABLES = V03_TABLES | {"country_labels.csv", "care_intervals.csv"}
 NEW_TABLES = V04_TABLES | {"feeding.csv", "enclosures.csv"}
 RELEASES = (
-    (DATA, ARCHIVE, "files", STUDY_FILES | NEW_TABLES),
+    (DATA, ARCHIVE, "files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv"}),
+    (Path("data/v0.7.0"), Path("downloads/vantara-gzrrc-open-data-v0.7.0.zip"), "v07_files", STUDY_FILES | NEW_TABLES),
     (Path("data/v0.6.0"), Path("downloads/vantara-gzrrc-open-data-v0.6.0.zip"), "v06_files", STUDY_FILES | NEW_TABLES),
     (Path("data/v0.5.0"), Path("downloads/vantara-gzrrc-open-data-v0.5.0.zip"), "v05_files", STUDY_FILES | NEW_TABLES),
     (V04_DATA, V04_ARCHIVE, "v04_files", STUDY_FILES | V04_TABLES),
@@ -144,7 +145,7 @@ class SiteTests(unittest.TestCase):
         self.build()
         self.build("--check")
         self.assertEqual({p.relative_to(self.dist) for p in self.dist.rglob("*") if p.is_file()}, OUTPUTS)
-        self.assertEqual(self.publication["version"], "0.7.0")
+        self.assertEqual(self.publication["version"], "0.8.0")
         for folder, download, key, files in RELEASES:
             with self.subTest(release=folder):
                 hashes = self.publication[key]
@@ -165,7 +166,7 @@ class SiteTests(unittest.TestCase):
         self.build()
         explorer = json.loads((self.dist / EXPLORER).read_text(encoding="utf-8"))
         expected = {Path(name).stem: self.read_csv(name)
-                    for name in NEW_TABLES | {"observations.csv"}}
+                    for name in NEW_TABLES | {"observations.csv","feeding_matches.csv"}}
         self.assertEqual(set(explorer), set(expected))
         for key, rows in expected.items():
             with self.subTest(table=key):
@@ -243,9 +244,13 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(timing["time_type"],"rescue_to_repatriation")
         self.assertEqual(int(timing["amount"]),(date(2026,10,19)-date.fromisoformat(rescue["RES001"]["event_date"])).days)
         spaces = self.read_csv("enclosures.csv")
-        self.assertEqual(sum(r["space_type"]=="plan_average" for r in spaces),24)
+        self.assertEqual(sum(r["space_type"]=="plan_average" for r in spaces),36)
         self.assertEqual(sum(r["status"]=="planned" for r in spaces),10)
         for r in spaces[24:]:
+            if r["record_id"]=="SPACE052":
+                self.assertEqual([int(r["area_"+side+"_sqft"]) for side in ("low","high")],
+                                 [round(n/0.09290304) for n in (800,1200)])
+                continue
             self.assertEqual(round(float(r["reported_measurement"].split()[0].replace(",",""))/0.09290304),int(r["area_low_sqft"]))
 
     def test_field_interventions(self):
@@ -257,6 +262,17 @@ class SiteTests(unittest.TestCase):
             row = intervals[key]
             self.assertEqual((row["rescue_id"],row["amount"],row["unit"]),(case,amount,unit))
             self.assertNotEqual(row["time_type"],"reported_stay")
+
+    def test_country_gaps_and_repeated_feeds(self):
+        cases = self.read_csv("rescues.csv")
+        self.assertEqual([r["subject"] for r in cases if not r["rescue_country"]],["David"])
+        feeds = {r["record_id"]:r for r in self.read_csv("feeding.csv")}
+        matches = self.read_csv("feeding_matches.csv")
+        self.assertEqual(len(set(r["feeding_id"] for r in matches)),16)
+        for r in matches:
+            self.assertEqual(r["species"],feeds[r["feeding_id"]]["species"])
+            self.assertIn("2022–23",r["subject"])
+            self.assertIn("2023–24",feeds[r["feeding_id"]]["subject"])
 
     def test_map_country_labels_cover_each_role(self):
         points = self.read_csv("country_labels.csv")
@@ -326,7 +342,7 @@ class SiteTests(unittest.TestCase):
 
     def test_feeding_schedules_are_distinct_and_link_to_prior_food_evidence(self):
         rows = self.read_csv("feeding.csv")
-        self.assertCountEqual([r["record_id"] for r in rows], [f"FEED{n:03d}" for n in range(1, 123)])
+        self.assertCountEqual([r["record_id"] for r in rows], [f"FEED{n:03d}" for n in range(1, 124)])
         for keys in (("species", "subject"), ("species", "foods", "frequency", "portion")):
             with self.subTest(keys=keys):
                 distinct = {tuple(r[k].strip().casefold() for k in keys) for r in rows}

@@ -27,3 +27,6 @@
 
 /data/v0.7.0/*
   Cache-Control: public, max-age=86400
+
+/data/v0.8.0/*
+  Cache-Control: public, max-age=86400
