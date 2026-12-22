@@ -1,0 +1,225 @@
+## Version 0.6.0 · 22 December 2026
+
+The [annual report listing](https://vantara.in/en/resources?section-resource-list-tag=Annual+Report) still ends at 2024–25. The inventory remains unchanged.
+
+- RES015 documents Joymoti in India. RES016 records a foundation statement about work in Venezuela. No transfer from Venezuela is established.
+- CARE107 measures 706 elapsed days from rescue to repatriation, excluding the starting day. This includes care before Vantara and ends before rehabilitation was complete. It overlaps CARE090.
+- FEED111–114 describe four parts of one elephant menu. The source gives no quantity for green fodder. Do not infer a total daily ration.
+- SPACE025–034 record selected average enclosure areas from the GZRRC master plan, including quarantine. These averages may cover spaces described elsewhere. SPACE035–037 are proposed components. No current occupancy or regulatory minimum can be inferred.
+
+# Release data dictionary
+
+UTF-8 CSV. Empty values are unknown or inapplicable. A reported zero is meaningful.
+
+## annual_reports.csv
+
+Original inventory sources, archive link and reporting limitations.
+
+| Column | Meaning |
+| --- | --- |
+| source_id | Link to annual_reports.csv for inventory records. |
+| year | Financial year as YYYY-YY. |
+| source_url | Direct evidence link. |
+| report_scope | Publisher and role of this annual inventory. |
+| coverage | reconciled = closing checks passed, date_conflict = inconsistent dates, partial = incomplete or conflicting inventory. |
+| notes | Coverage and checks at the level of the report. |
+| checked_on | Date of evidence review in YYYY-MM-DD format. |
+| archive_url | Link to an archived copy used to check this report, where available. |
+
+## species_year.csv
+
+1,381 closing counts by inventory label and financial year. Retain the coverage and review fields.
+
+| Column | Meaning |
+| --- | --- |
+| record_id | Unique project row identifier. |
+| year | Financial year as YYYY-YY. |
+| series_id | Matching key for a normalized report label across years. Some taxonomic concepts change. |
+| species | Common label of the reported animal or group. May include a subspecies or a broad group. |
+| scientific_name | Scientific label in the source with spacing and formatting cleaned. Taxonomy has not been independently revised. |
+| closing | Animals in this label at year end, calculated from the three sex counts. Zero is an explicit zero. |
+| coverage | reconciled, date_conflict, partial (comparison only) or reviewed_with_exclusion (one possible duplicate withheld). |
+| source_id | Link to annual_reports.csv for inventory records. |
+| page | Page number in the primary source. See page_type. |
+| page_type | PDF counts from the first file page. Printed uses the page number on the document. |
+| locator | Section, row or passage supporting the data. Serial numbers can repeat within a report. |
+| review_note | Comparison to a second filing or an issue affecting this record. |
+
+## rescues.csv
+
+16 accounts of rescue work or welfare transfers, with separate origin and return roles.
+
+| Column | Meaning |
+| --- | --- |
+| record_id | Unique project row identifier. |
+| species | Common label of the reported animal or group. May include a subspecies or a broad group. |
+| subject | Individual, group or setting described by the source. |
+| rescue_country | Documented place of rescue or welfare intervention. |
+| transfer_from | Country of departure for the transfer when established. |
+| return_country | Documented return destination. This may be another facility. |
+| event_date | Date of the event described in context, at the precision available. |
+| duration_days | Exact full rehabilitation period in days. Blank for all 16 accounts. |
+| duration_context | Evidence defining a precise rehabilitation interval, if known. |
+| context | What the figure or event describes and any key limitations. |
+| source_url | Direct evidence link. |
+| locator | Section, row or passage supporting the data. Serial numbers can repeat within a report. |
+| checked_on | Date of evidence review in YYYY-MM-DD format. |
+
+## transfers.csv
+
+Selected acquisition entries from section 24 of the 2023–24 annual report.
+
+| Column | Meaning |
+| --- | --- |
+| record_id | Unique project row identifier. |
+| species | Common label of the reported animal or group. May include a subspecies or a broad group. |
+| scientific_name | Scientific label in the source with spacing and formatting cleaned. Taxonomy has not been independently revised. |
+| country_of_origin | Country listed by the acquisition table. This field cannot identify rescue location. |
+| report_period | Start and end months of the reported acquisition period. |
+| animals | Animal count in this single acquisition entry. |
+| source_url | Direct evidence link. |
+| locator | Section, row or passage supporting the data. Serial numbers can repeat within a report. |
+| checked_on | Date of evidence review in YYYY-MM-DD format. |
+
+## care.csv
+
+82 observations including reported feeding, housing, enrichment and time in care.
+
+| Column | Meaning |
+| --- | --- |
+| record_id | Unique project row identifier. |
+| species | Common label of the reported animal or group. May include a subspecies or a broad group. |
+| subject | Individual, group or setting described by the source. |
+| metric | Attribute being described. Approximate values are marked in the metric. |
+| value | Reported measurement, date or description. Read with metric, unit and context. |
+| unit | Reported unit for numeric measurements. Empty for text and dates. |
+| context | What the figure or event describes and any key limitations. |
+| source_url | Direct evidence link. |
+| locator | Section, row or passage supporting the data. Serial numbers can repeat within a report. |
+| checked_on | Date of evidence review in YYYY-MM-DD format. |
+
+## observations.csv
+
+34 source-linked observations with scope and units.
+
+| Column | Meaning |
+| --- | --- |
+| observation_id | Stable assertion ID. one row is not one animal. |
+| subject_id | Stable identifier for a study group, individual case or shared living group. |
+| subject_label | Human-readable description of the subject. |
+| subject_type | research_cohort, individual_animal or animal_group. |
+| metric | Field being reported. total and subgroup counts are not additive. |
+| value | Mixed-type value stored as text. interpret using value_type. |
+| value_type | number or text in this release. |
+| unit | Animals, samples, years, days or feedings per day. Text dimensions include feet in the value. |
+| qualifier | exact_as_reported or not_applicable. not a claim of independent accuracy. |
+| reported_form | Concise representation of the published assertion. |
+| event_on | Exact event date if supplied. blank means unknown or inapplicable. |
+| valid_as_of | Explicit effective date if supplied. not replaced by collection date. |
+| source_id | Foreign key to sources.csv. |
+| source_url | Original article URL. |
+| source_locator | Section within the article supporting the value. |
+| collected_on | Evidence collection date in YYYY-MM-DD format. |
+| evidence_status | source_reported. not independently corroborated. |
+| review_status | release_reviewed. extraction and inclusion reviewed for this package. |
+| notes | Scope and interpretation limits. |
+| claim_status | descriptive for all rows in this release. |
+| period_label | Known study interval or case year at the reported precision. Blank if unavailable. |
+| reviewed_on | Date of this row’s evidence review in YYYY-MM-DD format. |
+| verification_status | verified_against_source means the published evidence supports the descriptor. |
+
+## sources.csv
+
+Five licensed articles with identifiers, verification and attribution.
+
+| Column | Meaning |
+| --- | --- |
+| source_id | Stable source identifier. |
+| title | Descriptive source title. |
+| url | Original public source URL. |
+| publisher | Publication responsible for the source. |
+| source_type | research_document in this release. |
+| published_on | Explicit source publication date, YYYY-MM-DD. |
+| checked_on | Date of the recorded source access review. |
+| access_status | Method/result of source inspection. |
+| usable_for | Scope supported by the source. |
+| locator | Useful evidence and license sections. |
+| reuse_status | open_license_identified for this release source. |
+| notes | Source limitations and inspection context. |
+| license_label | Explicit source license. |
+| license_url | License terms URL. |
+| attribution_text | Complete source credit and adaptation notice. |
+| doi | Unique publisher DOI. Use it to identify mirrors of one paper. |
+| pmcid | PubMed Central alias of this paper. |
+| crossmark_url | Crossmark status page for this DOI. |
+| crossmark_state | Publisher update status at checked_on. Recheck before subsequent use. |
+
+## care_intervals.csv
+
+A linked view of 23 time observations. Reported stays and care milestones have different meanings.
+
+| Column | Meaning |
+| --- | --- |
+| record_id | Foreign key to care.csv for CARE rows or observations.csv for OBS rows. Reuses the observation once. |
+| rescue_id | Optional link to the matching event in rescues.csv. |
+| species | Common label of the animal or group. |
+| subject | Named animal or study group in the linked evidence. |
+| time_type | What the source timed, such as a stay, observation session, follow-up or housing milestone. |
+| precision | approximate (rounded), reported (as stated), checkpoint (what was observed by then) or unspecified (no numeric amount). |
+| amount | Number in the source unit, left blank for an unspecified number of months. Never assume zero. |
+| unit | Original unit or checkpoint scale. Do not convert relative milestones into stays. |
+| country | Country label in the source or location of the interval, depending on the table. |
+| source_url | Evidence for the observation or source of the map position. |
+| locator | Section, page or identifier within the source. |
+| checked_on | Date of evidence review in YYYY-MM-DD format. |
+
+## country_labels.csv
+
+Map positions for countries in the case and acquisition tables. Each position is a general label for a country.
+
+| Column | Meaning |
+| --- | --- |
+| country | Country label in the source or location of the interval, depending on the table. |
+| iso3 | Three-letter country code used for the map. |
+| latitude | Natural Earth label latitude in decimal degrees, rounded to one decimal. |
+| longitude | Natural Earth label longitude in decimal degrees, rounded to one decimal. |
+| source_url | Evidence for the observation or source of the map position. |
+| locator | Section, page or identifier within the source. |
+| checked_on | Date of evidence review in YYYY-MM-DD format. |
+
+Version 0.5 added five rescue accounts and six timing records. Bahrain was the rescue location and the UAE provided temporary shelter. The marmoset and elephant studies identify the Jamnagar Trust separately from GZRRC. CARE102 reports healing within 14 days. CARE105 measures elapsed time between tests. Study windows do not establish lengths of stay.
+
+- **feeding.csv** gives 114 historical feeding observations. Read portion with frequency and context. Missing quantities remain unknown. These records cannot establish a complete current diet plan.
+- **enclosures.csv** distinguishes 12 reported animal spaces, five facility footprints, ten master plan averages and ten proposed components. Areas can overlap. Floor areas use the first two dimensions, rounded to square feet at 43,560 per acre or 10.76391 per square metre. Keep the precision of the original measurement.
+- Use prior_record_id to identify overlapping evidence before combining tables. Each row cites its source and locator. These are descriptions of reported practice only.
+
+## feeding.csv
+
+- record_id — Record id.
+- species — Species.
+- subject — Subject.
+- foods — Foods.
+- frequency — Frequency.
+- portion — Portion.
+- context — Context.
+- source_url — Source url.
+- locator — Locator.
+- checked_on — Checked on.
+- prior_record_id — Prior record id.
+
+## enclosures.csv
+
+- record_id — Record id.
+- species — Species.
+- subject — Subject.
+- space_type — Space type.
+- status — Status.
+- reported_measurement — Reported measurement.
+- area_low_sqft — Area low in square feet.
+- area_high_sqft — Area high in square feet.
+- context — Context.
+- source_url — Source url.
+- locator — Locator.
+- checked_on — Checked on.
+- prior_record_id — Prior record id.
+- comparison_url — Comparison url.

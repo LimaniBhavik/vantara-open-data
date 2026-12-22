@@ -278,8 +278,8 @@
     const rescueCounts = grouped(rescues, 'rescue_country');
     const transferCounts = grouped(transfers, 'country_of_origin');
     const drawMap = countryMap(country_labels, [
-      {name:'Rescue locations', entries:rescueCounts, unit:'case',
-        note:'One intervention can involve a group. Select a country to read the accounts.'},
+      {name:'Rescue locations', entries:rescueCounts, unit:'account',
+        note:'Venezuela records mission participation only. One account may cover a group. Select a country to read the accounts.'},
       {name:'Documented returns', entries:grouped(rescues.filter(r => r.return_country),'return_country'), unit:'return',
         note:'An animal may return to managed care or continue rehabilitation elsewhere.'},
       {name:'Acquisition origins', entries:transferCounts, unit:'acquisition entry',
@@ -307,7 +307,7 @@
         if (row.return_country) points.push('Return to ' + row.return_country);
         article.append(element('h4', row.subject), element('small', [row.species, row.event_date].filter(Boolean).join(' · ')),
           element('p', points.join(' · '), 'wd-strong'), element('p', row.context));
-        const stay = care_intervals.find(t => t.rescue_id === row.record_id);
+        const stay = care_intervals.find(t => t.rescue_id === row.record_id && t.time_type === "reported_stay");
         if (stay) {
           const link = element('a', 'About ' + stay.amount + ' months in care · See timing ↓', 'wd-source');
           link.href = '#timing';
@@ -351,7 +351,7 @@
     const evidence = new Map(care.concat(observations).map(r => [r.record_id || r.observation_id, r]));
     const type = el('time-type'), species = el('time-species');
     const label = {
-      reported_stay:'Reported stay', follow_up:'Follow-up', observation_session:'Observation session',
+      rescue_to_repatriation:'Rescue to repatriation', reported_stay:'Reported stay', follow_up:'Follow-up', observation_session:'Observation session',
       behaviour_study:'Behaviour study', supported_housing:'Supported housing', housing_milestone:'Housing milestone',
       pre_release_observation:'Pre-release observation', quarantine:'Quarantine', treatment:'Treatment'
     };
@@ -501,7 +501,12 @@
       for (const key of ['feeding','enclosures']) {
         const diet = key === 'feeding', box = el(key).querySelector('.evidence');
         const [species,category] = box.querySelectorAll('select'), list = box.querySelector('div');
-        const group = r => diet ? r.subject : r.status === 'planned' ? 'Proposed designs' : r.space_type === 'facility' ? 'Whole facilities' : 'Animal spaces';
+        function group(r) {
+          if (diet) return r.subject.startsWith('Leelawati · ') ? 'Leelawati · daily menu' : r.subject;
+          if (r.space_type === 'plan_average') return 'Master plan averages';
+          if (r.status === 'planned') return 'Proposed designs';
+          return r.space_type === 'facility' ? 'Whole facilities' : 'Animal spaces';
+        }
         if (diet) category.add(new Option('All reports',''));
         for (const g of new Set(data[key].map(group))) category.add(new Option(g,g));
         function refresh() {

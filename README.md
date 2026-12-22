@@ -1,13 +1,15 @@
 # Vantara Open Data
 
-[Explore the website](https://vantara-open-data.pages.dev/) · [Kaggle version 5](https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/5) · [Download v0.5.0](https://vantara-open-data.pages.dev/downloads/vantara-gzrrc-open-data-v0.5.0.zip) · [Daily source checks](https://vantara-open-data.pages.dev/#updates)
+[Explore the website](https://vantara-open-data.pages.dev/) · [Kaggle version 6](https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/6) · [Download v0.6.0](https://vantara-open-data.pages.dev/downloads/vantara-gzrrc-open-data-v0.6.0.zip) · [Daily source checks](https://vantara-open-data.pages.dev/#updates)
 
-This independent project documents the Greens Zoological Rescue and Rehabilitation Centre (GZRRC) in Jamnagar, India. **Version 0.5.0 covers 1,381 species-year records from 2020–21 through 2024–25.** Each chart links to evidence. The inventory series include subspecies, hybrids and spelling variants. Animals can recur across years.
+This independent project documents the Greens Zoological Rescue and Rehabilitation Centre (GZRRC) in Jamnagar, India. **Version 0.6.0 covers 1,381 species-year records from 2020–21 through 2024–25.** Each chart links to evidence. The inventory series include subspecies, hybrids and spelling variants. Animals can recur across years.
 
-- [Explore inventory counts by year](https://vantara-open-data.pages.dev/#inventory) or join [species_year.csv](data/v0.5.0/species_year.csv) to the [annual filing register](data/v0.5.0/annual_reports.csv) on `source_id`. The 2020–21 dates conflict. The next three years reconcile to 1,873, 3,889 and 10,360 animals. We restored 25 bird rows from two archived pages in 2024–25. The filings disagree on the total. One possible duplicate is withheld.
-- [View rescue locations and transfers](https://vantara-open-data.pages.dev/#countries). 14 documented rescue or welfare-transfer cases cover Bahrain, South Africa, India, Mexico, Slovakia and Tunisia. The [map](https://vantara-open-data.pages.dev/#countries) separates rescues, returns and acquisitions using approximate country labels. The 50 acquisition examples across 15 countries describe a different measure.
-- [Filter evidence on care](https://vantara-open-data.pages.dev/#care). The 81 care records include six new intervals. Explore [feeding](https://vantara-open-data.pages.dev/#feeding) and [enclosures](https://vantara-open-data.pages.dev/#enclosures). The [time index](data/v0.5.0/care_intervals.csv) separates approximate stays, care stages, observation and follow-up. Exact lengths of rehabilitation are unknown.
-- [Read the release notes](data/v0.5.0/README.md) for inventory checks and duplication issues. We used the Central Zoo Authority table for 2024–25 and retained the GZRRC filing as a comparison source. All 882 national entries passed the closing count checks. The latest verified GZRRC reporting year is 2024–25.
+- [Explore inventory counts by year](https://vantara-open-data.pages.dev/#inventory) or join [species_year.csv](data/v0.6.0/species_year.csv) to the [annual filing register](data/v0.6.0/annual_reports.csv) on `source_id`. The 2020–21 dates conflict. The next three years reconcile to 1,873, 3,889 and 10,360 animals. We restored 25 bird rows from two archived pages in 2024–25. The filings disagree on the total. One possible duplicate is withheld.
+- [View rescue locations and transfers](https://vantara-open-data.pages.dev/#countries). 16 accounts of rescue work and welfare transfers cover Venezuela, Bahrain, South Africa, India, Mexico, Slovakia and Tunisia. The [map](https://vantara-open-data.pages.dev/#countries) separates rescues, returns and acquisitions using approximate country labels. The 50 acquisition examples across 15 countries describe a different measure.
+- [Filter evidence on care](https://vantara-open-data.pages.dev/#care). The 82 care records include a dated rescue-to-return interval for Heera. Explore [feeding](https://vantara-open-data.pages.dev/#feeding) and [enclosures](https://vantara-open-data.pages.dev/#enclosures). The [time index](data/v0.6.0/care_intervals.csv) separates approximate stays, care stages, observation and follow-up. Exact lengths of rehabilitation are unknown.
+- [Read the release notes](data/v0.6.0/README.md) for inventory checks and duplication issues. We used the Central Zoo Authority table for 2024–25 and retained the GZRRC filing as a comparison source. All 882 national entries passed the closing count checks. The latest verified GZRRC reporting year is 2024–25.
+
+The time index also uses `calculated` for elapsed dates and `upper_bound` for a milestone reached within a time limit. The rescue-to-return interval covers multiple settings.
 
 ## Research observations
 
@@ -25,9 +27,9 @@ Some tigers may appear in both studies. Never add the study totals, count specim
 
 ## Evidence and changes
 
-- [Observations](data/v0.5.0/observations.csv) carry a stable ID, original URL, passage locator, dates and scope notes. Join the [source register](data/v0.5.0/sources.csv) on `source_id` for DOI, PMC alias, update status, license and author credit.
+- [Observations](data/v0.6.0/observations.csv) carry a stable ID, original URL, passage locator, dates and scope notes. Join the [source register](data/v0.6.0/sources.csv) on `source_id` for DOI, PMC alias, update status, license and author credit.
 - The [v0.2 reference review](docs/REFERENCE_REVIEW.md) explains the checks on the reports, institutional websites and social channels. It records why the latest annual total and unresolved release counts remain outside the research dataset.
-- The [data dictionary](data/v0.5.0/DATA_DICTIONARY.md) explains the columns. The [change history](data/v0.5.0/CHANGELOG.md) records updates. [v0.1.0](data/v0.1.0/), [v0.2.0](data/v0.2.0/) and [v0.3.0](data/v0.3.0/) remain available.
+- The [data dictionary](data/v0.6.0/DATA_DICTIONARY.md) explains the columns. The [change history](data/v0.6.0/CHANGELOG.md) records updates. [v0.1.0](data/v0.1.0/), [v0.2.0](data/v0.2.0/), [v0.3.0](data/v0.3.0/), [v0.4.0](data/v0.4.0/) and [v0.5.0](data/v0.5.0/) remain available.
 - [Report a correction](https://github.com/LimaniBhavik/vantara-open-data/issues/new) with an observation ID, source URL, date and section. Please keep private details and sensitive animal locations out of issues.
 
 ## Daily source checks
@@ -60,7 +62,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 Open [the preview](http://127.0.0.1:8000/). To check the external sources separately, run `python3 scripts/collect.py --output /tmp/vantara-source-check.json`. The collector uses public endpoints with bounded response sizes, one transient retry and a six-minute workflow limit. It never writes to the reviewed data folders.
 
-[Publication metadata](publication.json) pins all four releases by SHA-256. The builder checks evidence and scope, renders the research table, prepares the chart data and creates all four ZIPs in `dist/`. The latest ZIP contains the same thirteen files as Kaggle version 5. The Kaggle metadata file is used only for publishing.
+[Publication metadata](publication.json) pins all six releases by SHA-256. The builder checks evidence and scope, renders the research table, prepares the chart data and creates all six ZIPs in `dist/`. The latest ZIP contains the same fifteen files as Kaggle version 6. The Kaggle metadata file is used only for publishing.
 
 ## Hosting
 
@@ -70,6 +72,6 @@ The project uses [standard GitHub-hosted runners on a public repository](https:/
 
 ## Attribution
 
-Data and adapted release documents use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain the [complete author credit, links and change notice](data/v0.5.0/LICENSE.md). We selected published descriptors, normalized dates and terms, and added provenance and review fields. Linked third-party materials remain with their original publishers. Map geometry and label positions are adapted from [Natural Earth v5.1.2](https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson). Original website code and scripts use the [MIT license](LICENSE).
+Data and adapted release documents use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain the [complete author credit, links and change notice](data/v0.6.0/LICENSE.md). We selected published descriptors, normalized dates and terms, and added provenance and review fields. Linked third-party materials remain with their original publishers. Map geometry and label positions are adapted from [Natural Earth v5.1.2](https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson). Original website code and scripts use the [MIT license](LICENSE).
 
 This is an independent project by [Bhavik Limani](https://github.com/LimaniBhavik), unaffiliated with Vantara, the authors and the publisher.

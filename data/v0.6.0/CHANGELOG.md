@@ -1,0 +1,42 @@
+## Version 0.6.0 · 22 December 2026
+
+The [annual report listing](https://vantara.in/en/resources?section-resource-list-tag=Annual+Report) still ends at 2024–25. The inventory remains unchanged.
+
+- RES015 documents Joymoti in India. RES016 records a foundation statement about work in Venezuela. No transfer from Venezuela is established.
+- CARE107 measures 706 elapsed days from rescue to repatriation, excluding the starting day. This includes care before Vantara and ends before rehabilitation was complete. It overlaps CARE090.
+- FEED111–114 describe four parts of one elephant menu. The source gives no quantity for green fodder. Do not infer a total daily ration.
+- SPACE025–034 record selected average enclosure areas from the GZRRC master plan, including quarantine. These averages may cover spaces described elsewhere. SPACE035–037 are proposed components. No current occupancy or regulatory minimum can be inferred.
+
+# v0.5.0 · 22 December 2026
+
+Added five rescue accounts and six timing records. Bahrain was the rescue location and the UAE provided temporary shelter. The marmoset and elephant studies identify the Jamnagar Trust separately from GZRRC. CARE102 reports healing within 14 days. CARE105 measures elapsed time between tests. Study windows do not establish lengths of stay.
+
+- **feeding.csv** gives 110 historical feeding observations. Read portion with frequency and context. Missing quantities remain unknown. These records cannot establish a complete current diet plan.
+- **enclosures.csv** distinguishes 12 reported animal spaces, five facility footprints and seven proposed aviary designs. Areas can overlap. Floor areas use the first two dimensions, rounded to square feet at 43,560 per acre or 10.76391 per square metre. Keep the precision of the original measurement.
+- Use prior_record_id to identify overlapping evidence before combining tables. Each row cites its source and locator. These are descriptions of reported practice only.
+
+# Change history
+
+## 0.4.0 · 21 December 2026
+
+- Recovered all 25 previously missing bird rows from the archived national inventory. Rechecked all 882 source rows. Retained the exclusion of white rhinoceros entry 468.
+- Matched 17 scientific labels to the printed PDF. Their record_id stays fixed and series_id follows the updated spelling. Added an archive link, revised coverage and noted movement discrepancies.
+- Added five rescue or welfare-transfer cases and 45 care facts. Added a time index and map positions. Earlier study, source and acquisition files remain byte-identical.
+- Reviewed Vantara’s annual reports and CZA indexes. A 2025–26 GZRRC filing is still unverified.
+
+## 0.3.0 · 21 December 2026
+
+- Added 1,356 species-year records, six report references, four rescue cases, 50 acquisition examples and 30 care observations. Published interactive charts and kept both earlier downloads available.
+- Recovered the 2022–23 filing and compared its rows with CZA. Flagged 2020–21 dates and 2024–25 coverage. See README.md for excluded duplicates and conflicts.
+- Retained all 34 observations and the five-source register byte for byte. New records have their own identifiers. Gaps in the CARE sequence reflect overlap with rescue events.
+
+## 0.2.0 · 20 December 2026
+
+- Retained OBS011–OBS015 and their original collection dates. All five values matched the source. Replaced the brittle paragraph number for OBS015 with the annual assessment description in Study population.
+- Added OBS101–OBS129 from SRC101–SRC104. These cover a second tiger study, three individual cases and the group settings described in two papers.
+- Added review dates, verification status, DOI, PMC and Crossmark fields. Each paper occurs once. Source discovery is separate from review.
+- Retained the five original IDs and the Kaggle dataset address. Missing IDs are intentional.
+
+## 0.1.0 · 19 December 2026
+
+Five observations from the tiger annual health assessment study, preserved in Kaggle version 1.

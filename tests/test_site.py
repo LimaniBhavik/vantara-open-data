@@ -17,8 +17,8 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = Path("data/v0.5.0")
-ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.5.0.zip")
+DATA = Path("data/v0.6.0")
+ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.6.0.zip")
 V04_DATA = Path("data/v0.4.0")
 V04_ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.4.0.zip")
 V03_DATA = Path("data/v0.3.0")
@@ -35,6 +35,7 @@ V04_TABLES = V03_TABLES | {"country_labels.csv", "care_intervals.csv"}
 NEW_TABLES = V04_TABLES | {"feeding.csv", "enclosures.csv"}
 RELEASES = (
     (DATA, ARCHIVE, "files", STUDY_FILES | NEW_TABLES),
+    (Path("data/v0.5.0"), Path("downloads/vantara-gzrrc-open-data-v0.5.0.zip"), "v05_files", STUDY_FILES | NEW_TABLES),
     (V04_DATA, V04_ARCHIVE, "v04_files", STUDY_FILES | V04_TABLES),
     (V03_DATA, V03_ARCHIVE, "v03_files", STUDY_FILES | V03_TABLES),
     (V02_DATA, V02_ARCHIVE, "v02_files", STUDY_FILES),
@@ -142,7 +143,7 @@ class SiteTests(unittest.TestCase):
         self.build()
         self.build("--check")
         self.assertEqual({p.relative_to(self.dist) for p in self.dist.rglob("*") if p.is_file()}, OUTPUTS)
-        self.assertEqual(self.publication["version"], "0.5.0")
+        self.assertEqual(self.publication["version"], "0.6.0")
         for folder, download, key, files in RELEASES:
             with self.subTest(release=folder):
                 hashes = self.publication[key]
@@ -232,6 +233,20 @@ class SiteTests(unittest.TestCase):
                 for row in old:
                     self.assertEqual(current[row["record_id"]], row, row["record_id"])
 
+    def test_new_sources_and_scopes(self):
+        from datetime import date
+        rescue = {r["record_id"]:r for r in self.read_csv("rescues.csv")}
+        self.assertEqual(rescue["RES016"]["rescue_country"], "Venezuela")
+        self.assertFalse(rescue["RES016"]["transfer_from"])
+        timing = self.read_csv("care_intervals.csv")[-1]
+        self.assertEqual(timing["time_type"],"rescue_to_repatriation")
+        self.assertEqual(int(timing["amount"]),(date(2026,10,19)-date.fromisoformat(rescue["RES001"]["event_date"])).days)
+        spaces = self.read_csv("enclosures.csv")
+        self.assertEqual(sum(r["space_type"]=="plan_average" for r in spaces),10)
+        self.assertEqual(sum(r["status"]=="planned" for r in spaces),10)
+        for r in spaces[24:]:
+            self.assertEqual(round(float(r["reported_measurement"].split()[0].replace(",",""))/0.09290304),int(r["area_low_sqft"]))
+
     def test_map_country_labels_cover_each_role(self):
         points = self.read_csv("country_labels.csv")
         self.assertEqual(len({p["iso3"] for p in points}), len(points))
@@ -300,7 +315,7 @@ class SiteTests(unittest.TestCase):
 
     def test_feeding_schedules_are_distinct_and_link_to_prior_food_evidence(self):
         rows = self.read_csv("feeding.csv")
-        self.assertCountEqual([r["record_id"] for r in rows], [f"FEED{n:03d}" for n in range(1, 111)])
+        self.assertCountEqual([r["record_id"] for r in rows], [f"FEED{n:03d}" for n in range(1, 115)])
         for keys in (("species", "subject"), ("species", "foods", "frequency", "portion")):
             with self.subTest(keys=keys):
                 distinct = {tuple(r[k].strip().casefold() for k in keys) for r in rows}
