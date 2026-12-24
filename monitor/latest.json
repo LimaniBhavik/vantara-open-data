@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-23T08:49:56Z",
+  "checked_at": "2026-12-24T08:55:01Z",
   "schema": 1,
   "sources": {
     "gzrrc": {
       "digest": "2ca03fa2fcff9668466d7ab6c5069846e7016ca2871a16688eb10c6bf2cde37b",
       "items": [],
       "last_change": null,
-      "last_success": "2026-12-23T08:49:56Z",
+      "last_success": "2026-12-24T08:55:01Z",
       "state": "ok"
     },
     "literature": {
@@ -89,11 +89,11 @@
         }
       ],
       "last_change": null,
-      "last_success": "2026-12-23T08:49:56Z",
+      "last_success": "2026-12-24T08:55:01Z",
       "state": "ok"
     },
     "resources": {
-      "digest": "fb2ea5336edce1dc95fda4cb51deefbe32099ead1fa3e349d556e0c03e2d8a87",
+      "digest": "e5dbccc6c795d0acd37b4aa80ebb9f6abd92fc346ec0ee217663c673fb01fbc4",
       "items": [
         {
           "first_seen": "2026-12-20",
@@ -102,12 +102,12 @@
         },
         {
           "first_seen": "2026-12-20",
-          "id": "https://cms.vantara.in/uploads/animals_16_02972_2_f0b7c08291.pdf",
+          "id": "https://cms.vantara.in/uploads/Website_Final_PR_Champions_of_Care_Vantara_3f7f199ce9.pdf",
           "published": null
         },
         {
-          "first_seen": "2026-12-20",
-          "id": "https://cms.vantara.in/uploads/Website_Final_PR_Champions_of_Care_Vantara_3f7f199ce9.pdf",
+          "first_seen": "2026-12-24",
+          "id": "https://cms.vantara.in/uploads/TIMES_OF_VANTARA_Apr_Jun_26_11mb_1da384ab38.pdf",
           "published": null
         },
         {
@@ -136,15 +136,15 @@
           "published": null
         }
       ],
-      "last_change": "2026-12-23T08:49:56Z",
-      "last_success": "2026-12-23T08:49:56Z",
+      "last_change": "2026-12-24T08:55:01Z",
+      "last_success": "2026-12-24T08:55:01Z",
       "state": "ok"
     },
     "vantara": {
       "digest": "dd445882c11ea33430a73eb9bf37fc9654d280077d68aa08b0e0da223dcb4800",
       "items": [],
       "last_change": null,
-      "last_success": "2026-12-23T08:49:56Z",
+      "last_success": "2026-12-24T08:55:01Z",
       "state": "ok"
     },
     "youtube": {
@@ -227,7 +227,7 @@
         }
       ],
       "last_change": null,
-      "last_success": "2026-12-23T08:49:56Z",
+      "last_success": "2026-12-24T08:55:01Z",
       "state": "ok"
     }
   }
