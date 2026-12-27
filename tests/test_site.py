@@ -17,8 +17,8 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = Path("data/v0.9.0")
-ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.9.0.zip")
+DATA = Path("data/v1.0.0")
+ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v1.0.0.zip")
 V04_DATA = Path("data/v0.4.0")
 V04_ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.4.0.zip")
 V03_DATA = Path("data/v0.3.0")
@@ -34,6 +34,7 @@ V03_TABLES = {"species_year.csv", "annual_reports.csv", "care.csv", "rescues.csv
 V04_TABLES = V03_TABLES | {"country_labels.csv", "care_intervals.csv"}
 NEW_TABLES = V04_TABLES | {"feeding.csv", "enclosures.csv"}
 RELEASES = (
+    (Path("data/v0.9.0"), Path("downloads/vantara-gzrrc-open-data-v0.9.0.zip"), "v09_files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (DATA, ARCHIVE, "files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (Path("data/v0.8.0"), Path("downloads/vantara-gzrrc-open-data-v0.8.0.zip"), "v08_files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv"}),
     (Path("data/v0.7.0"), Path("downloads/vantara-gzrrc-open-data-v0.7.0.zip"), "v07_files", STUDY_FILES | NEW_TABLES),
@@ -51,6 +52,10 @@ OUTPUTS = {folder / name for folder, _, _, files in RELEASES for name in files} 
     *(download for _, download, _, _ in RELEASES), Path("index.html"), Path("organizations.html"), EXPLORER, *map(Path, STATIC),
 }
 
+
+with (ROOT/DATA/"species_year.csv").open() as stream:
+    OUTPUTS.update(Path("species/"+r["series_id"]+".html") for r in csv.DictReader(stream))
+OUTPUTS.update(map(Path, ["atlas.css","atlas.js","species.html"]))
 
 class Page(HTMLParser):
     """Collect visible text and links separately for each evidence row and footer."""
@@ -146,7 +151,7 @@ class SiteTests(unittest.TestCase):
         self.build()
         self.build("--check")
         self.assertEqual({p.relative_to(self.dist) for p in self.dist.rglob("*") if p.is_file()}, OUTPUTS)
-        self.assertEqual(self.publication["version"], "0.9.0")
+        self.assertEqual(self.publication["version"], "1.0.0")
         for folder, download, key, files in RELEASES:
             with self.subTest(release=folder):
                 hashes = self.publication[key]

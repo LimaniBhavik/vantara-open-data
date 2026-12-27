@@ -1,0 +1,22 @@
+.field{margin:0;color:#103d33;background:#f4f3e9;font:17px/1.55 system-ui;overflow-wrap:anywhere}
+.field main{width:min(94%,980px);margin:auto}
+.field nav,.field footer{padding:24px 0;font-size:14px}
+.field a{color:#086755;text-underline-offset:4px}
+.field header,.atlas-link{background:repeating-radial-gradient(ellipse at 96% 120%,transparent 0 22px,#ffffff12 23px 24px),#103e33;color:#fff;border-radius:24px;padding:clamp(20px,4vw,50px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+a.atlas-link{color:#fff;display:flex;margin:18px auto;width:min(92%,1110px);font:600 20px system-ui;text-decoration:none}
+.field header div{flex:1 1 250px}
+.field h1{font:clamp(36px,6vw,76px)/1.05 Georgia;margin:14px 0}
+.field figure{margin:0;text-align:center;width:min(100%,300px)}
+.field figure span{font-size:84px}
+.field figure img{width:100%;max-height:310px;object-fit:contain;border-radius:16px}
+.field figure a,.field header small{color:#ccecb0;font-size:13px}
+.field section,.field input{background:white;padding:22px;border-radius:18px;margin:16px 0}
+.field h2{font:30px Georgia;margin:0 0 12px}
+.field article{border-top:1px solid #dae5df;padding:14px 0}
+.field small,.field progress{display:block;color:#49665e}
+.field progress{accent-color:#16856a;width:100%;transform-origin:left;margin:10px 0}
+.field input{font:inherit;border:1px solid #adc4ba;width:100%}
+.cards,.well{max-height:58vh;overflow:auto}
+.field .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px}
+.cards a{padding:16px;background:#eef4ea;border-radius:12px;text-decoration:none}
+.cards a:hover,.cards a:focus{background:#d4ecbd}
