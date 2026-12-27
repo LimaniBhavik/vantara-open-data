@@ -39,14 +39,15 @@ ARTICLE_ROOT = "https://www.frontiersin.org/journals/veterinary-science/articles
 
 def read_release(version, hashes):
     expected_files = FILES | {UPLOAD_ONLY}
-    if version in ("0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0","1.0.0","1.1.0","1.2.0","1.2.1"):
+    if version=="1.3.0":expected_files.add("photo_index.csv")
+    if version in ("0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0","1.0.0","1.1.0","1.2.0","1.2.1","1.3.0"):
         expected_files |= ADDITIONS
-    if version in ("0.5.0","0.6.0", "0.7.0", "0.8.0", "0.9.0","1.0.0","1.1.0","1.2.0","1.2.1"): expected_files |= {"feeding.csv","enclosures.csv"}
-    if version in ("0.4.0","0.5.0","0.6.0", "0.7.0", "0.8.0", "0.9.0","1.0.0","1.1.0","1.2.0","1.2.1"):
+    if version in ("0.5.0","0.6.0", "0.7.0", "0.8.0", "0.9.0","1.0.0","1.1.0","1.2.0","1.2.1","1.3.0"): expected_files |= {"feeding.csv","enclosures.csv"}
+    if version in ("0.4.0","0.5.0","0.6.0", "0.7.0", "0.8.0", "0.9.0","1.0.0","1.1.0","1.2.0","1.2.1","1.3.0"):
         expected_files |= {"country_labels.csv", "care_intervals.csv"}
-    if version in ("0.9.0","1.0.0","1.1.0","1.2.0","1.2.1"): expected_files |= {"weekday_feeding.csv","institutions.csv"}
-    if version in ("0.8.0","0.9.0","1.0.0","1.1.0","1.2.0","1.2.1"): expected_files.add("feeding_matches.csv")
-    if version not in ("0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0","1.0.0","1.1.0","1.2.0","1.2.1") or set(hashes) != expected_files:
+    if version in ("0.9.0","1.0.0","1.1.0","1.2.0","1.2.1","1.3.0"): expected_files |= {"weekday_feeding.csv","institutions.csv"}
+    if version in ("0.8.0","0.9.0","1.0.0","1.1.0","1.2.0","1.2.1","1.3.0"): expected_files.add("feeding_matches.csv")
+    if version not in ("0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0","1.0.0","1.1.0","1.2.0","1.2.1","1.3.0") or set(hashes) != expected_files:
         raise ValueError("Unexpected release or file list")
     folder = ROOT / "data" / ("v" + version)
     payload = {}
@@ -236,7 +237,7 @@ def outputs(preview=False):
     v02.pop(UPLOAD_ONLY)
     v03 = read_release("0.3.0", config["v03_files"])
     v03.pop(UPLOAD_ONLY)
-    if (not preview and not config["kaggle_published"]) or config["kaggle_url"] != "https://www.kaggle.com/datasets/" + meta["id"] + "/versions/13":
+    if (not preview and not config["kaggle_published"]) or config["kaggle_url"] != "https://www.kaggle.com/datasets/" + meta["id"] + "/versions/14":
         raise ValueError("Verify Kaggle release before building")
     sources, obs = validate(current, previous)
     v04 = read_release("0.4.0",config["v04_files"])
@@ -257,6 +258,8 @@ def outputs(preview=False):
     v11.pop(UPLOAD_ONLY)
     v12 = read_release("1.2.0",config["v12_files"])
     v12.pop(UPLOAD_ONLY)
+    v13 = read_release("1.2.1",config["v13_files"])
+    v13.pop(UPLOAD_ONLY)
     charts = explorer(current, v08, records, index)
     result = {"index.html": render(config, sources, obs, charts), "assets/explorer.json": charts}
     result["organizations.html"] = organisations(config,current)
@@ -288,6 +291,7 @@ def outputs(preview=False):
         ("1.0.0", v10, "open-data", "2026-12-27"),
         ("1.1.0", v11, "open-data", "2026-12-27"),
         ("1.2.0", v12, "open-data", "2026-12-27"),
+        ("1.2.1", v13, "open-data", "2026-12-27"),
         (version, current, "open-data", config["prepared_on"]),
     ):
         result.update({f"data/v{release}/{key}": value for key, value in files.items()})

@@ -7,10 +7,10 @@ if(root){
  let all=[],limit=preview?4:12
  const render=()=>{
   const words=input.value.toLowerCase().trim().split(/\s+/)
-  const found=all.filter(r=>words.every(w=>(r[1]+' '+r[2]).toLowerCase().includes(w)))
+  const found=all.filter(r=>words.every(w=>(r[1]+' '+r[2]+' '+(r[6]||'')).toLowerCase().includes(w)))
   status.textContent=found.length?('Showing '+Math.min(limit,found.length)+' of '+found.length):'No match. Try a shorter name.'
   grid.replaceChildren()
-  for(const [slug,name,latin,count,icon,photo] of found.slice(0,limit)){
+  for(const [slug,name,latin,count,icon,photo,matched] of found.slice(0,limit)){
    const a=document.createElement('a')
    a.href='/species/'+slug
    const visual=document.createElement('div')
@@ -28,7 +28,7 @@ if(root){
     visual.append(image)
    }
    a.append(visual)
-   for(const [tag,value] of [['b',name],['i',latin],['span',count+' · 2024–25 closing'],['small',photo?photo[4]+' · '+photo[5]:'Original illustration']]){
+   for(const [tag,value] of [['b',name],['i',matched&&matched!==latin?latin+' · '+matched:latin],['span',count+' · 2024–25 closing'],['small',photo?photo[4]+' · '+photo[5]:'Original illustration']]){
     const el=document.createElement(tag);el.textContent=value;a.append(el)
    }
    grid.append(a)

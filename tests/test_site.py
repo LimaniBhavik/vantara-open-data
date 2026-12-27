@@ -17,8 +17,8 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = Path("data/v1.2.1")
-ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v1.2.1.zip")
+DATA = Path("data/v1.3.0")
+ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v1.3.0.zip")
 V04_DATA = Path("data/v0.4.0")
 V04_ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.4.0.zip")
 V03_DATA = Path("data/v0.3.0")
@@ -38,7 +38,8 @@ RELEASES = (
     (Path("data/v1.0.0"), Path("downloads/vantara-gzrrc-open-data-v1.0.0.zip"), "v10_files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (Path("data/v1.1.0"), Path("downloads/vantara-gzrrc-open-data-v1.1.0.zip"), "v11_files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (Path("data/v1.2.0"), Path("downloads/vantara-gzrrc-open-data-v1.2.0.zip"), "v12_files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
-    (DATA, ARCHIVE, "files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
+    (Path("data/v1.2.1"), Path("downloads/vantara-gzrrc-open-data-v1.2.1.zip"), "v13_files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
+    (DATA, ARCHIVE, "files", STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (Path("data/v0.8.0"), Path("downloads/vantara-gzrrc-open-data-v0.8.0.zip"), "v08_files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv"}),
     (Path("data/v0.7.0"), Path("downloads/vantara-gzrrc-open-data-v0.7.0.zip"), "v07_files", STUDY_FILES | NEW_TABLES),
     (Path("data/v0.6.0"), Path("downloads/vantara-gzrrc-open-data-v0.6.0.zip"), "v06_files", STUDY_FILES | NEW_TABLES),
@@ -156,7 +157,7 @@ class SiteTests(unittest.TestCase):
         self.build()
         self.build("--check")
         self.assertEqual({p.relative_to(self.dist) for p in self.dist.rglob("*") if p.is_file()}, OUTPUTS)
-        self.assertEqual(self.publication["version"], "1.2.1")
+        self.assertEqual(self.publication["version"], "1.3.0")
         for folder, download, key, files in RELEASES:
             with self.subTest(release=folder):
                 hashes = self.publication[key]
@@ -256,8 +257,11 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(int(timing["amount"]),(date(2026,10,19)-date.fromisoformat(rescue["RES001"]["event_date"])).days)
         spaces = self.read_csv("enclosures.csv")
         self.assertEqual(sum(r["space_type"]=="plan_average" for r in spaces),40)
-        self.assertEqual(sum(r["status"]=="planned" for r in spaces),10)
+        self.assertEqual(sum(r["status"]=="planned" for r in spaces),11)
         for r in spaces[24:]:
+            if r["record_id"]=="SPACE071":
+                self.assertEqual(int(r["area_low_sqft"]),6*43560)
+                continue
             if r["record_id"]=="SPACE052":
                 self.assertEqual([int(r["area_"+side+"_sqft"]) for side in ("low","high")],
                                  [round(n/0.09290304) for n in (800,1200)])
@@ -371,7 +375,7 @@ class SiteTests(unittest.TestCase):
 
     def test_feeding_schedules_are_distinct_and_link_to_prior_food_evidence(self):
         rows = self.read_csv("feeding.csv")
-        self.assertCountEqual([r["record_id"] for r in rows], [f"FEED{n:03d}" for n in range(1, 125)])
+        self.assertCountEqual([r["record_id"] for r in rows], [f"FEED{n:03d}" for n in range(1, 126)])
         for keys in (("species", "subject"), ("species", "foods", "frequency", "portion")):
             with self.subTest(keys=keys):
                 distinct = {tuple(r[k].strip().casefold() for k in keys) for r in rows}
