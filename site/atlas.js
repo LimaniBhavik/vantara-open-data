@@ -16,7 +16,7 @@ if(root){
    const visual=document.createElement('div')
    visual.className='visual'
    visual.textContent=icon
-   if(photo){
+   {
     const image=new Image()
     image.alt=name
     image.loading='lazy'
@@ -24,11 +24,11 @@ if(root){
     image.referrerPolicy='no-referrer'
     image.onerror=()=>image.remove()
     image.onload=()=>image.classList.add('ready')
-    image.src=photo[2]
+    image.src=photo?photo[2]:'/art/'+slug+'.svg'
     visual.append(image)
    }
    a.append(visual)
-   for(const [tag,value] of [['b',name],['i',latin],['span',count+' · 2024–25 closing'],['small',photo?photo[4]+' · '+photo[5]:'Group icon · photo unverified']]){
+   for(const [tag,value] of [['b',name],['i',latin],['span',count+' · 2024–25 closing'],['small',photo?photo[4]+' · '+photo[5]:'Original illustration']]){
     const el=document.createElement(tag);el.textContent=value;a.append(el)
    }
    grid.append(a)
@@ -79,3 +79,28 @@ for(const photo of document.querySelectorAll('figure img[referrerpolicy]')){
  if(photo.complete&&!photo.naturalWidth)missing()
  else photo.addEventListener('error',missing,{once:true})
 }
+;(()=>{
+ const menu=document.querySelector('.explore-menu')
+ if(menu){
+  document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false})
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})
+ }
+ const motion=document.querySelector('.motion')
+ if(!motion)return
+ const button=motion.querySelector('button')
+ let timer
+ function play(on){
+  clearTimeout(timer)
+  motion.classList.toggle('playing',on)
+  button.textContent=on?'Stop movement':'Play movement'
+  button.setAttribute('aria-pressed',String(on))
+  if(on)timer=setTimeout(()=>play(false),4600)
+ }
+ button.onclick=()=>play(!motion.classList.contains('playing'))
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const observer=new IntersectionObserver(([entry])=>{
+   if(entry.isIntersecting){observer.disconnect();play(true)}
+  },{threshold:.45})
+  observer.observe(motion)
+ }
+})()

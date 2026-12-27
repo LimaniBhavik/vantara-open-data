@@ -6820,5 +6820,410 @@
   "(c) Gert Jan Verspui, some rights reserved (CC BY-NC), uploaded by Gert Jan Verspui",
   "CC-BY-NC",
   "https://creativecommons.org/licenses/by-nc/4.0/"
+ ],
+ "iguana-iguana": [
+  "Iguana iguana",
+  "i35342",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/19063248/medium.jpeg",
+  "https://www.inaturalist.org/photos/19063248",
+  "(c) Richard Stovall, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "panthera-tigris-tigris-bengal": [
+  "Panthera tigris tigris",
+  "i130793",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/111317641/medium.jpg",
+  "https://www.inaturalist.org/photos/111317641",
+  "(c) Morten Ross, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "lampropeltis-getula": [
+  "Lampropeltis getula",
+  "i29813",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/44297569/medium.jpg",
+  "https://www.inaturalist.org/photos/44297569",
+  "no rights reserved",
+  "CC0",
+  "https://creativecommons.org/publicdomain/zero/1.0/"
+ ],
+ "rhacodactylus-leachianus": [
+  "Rhacodactylus leachianus",
+  "i33862",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/33603748/medium.jpeg",
+  "https://www.inaturalist.org/photos/33603748",
+  "(c) Lennart Hudel, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "pteronura-brasiliensis": [
+  "Pteronura brasiliensis",
+  "i41845",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/10663302/medium.jpg",
+  "https://www.inaturalist.org/photos/10663302",
+  "(c) avocat, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "mniarogekko-chahoua": [
+  "Mniarogekko chahoua",
+  "i200409",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/33663116/medium.jpg",
+  "https://www.inaturalist.org/photos/33663116",
+  "(c) Lennart Hudel, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "equus-quagga": [
+  "Equus quagga",
+  "i43335",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/261523831/medium.jpeg",
+  "https://www.inaturalist.org/photos/261523831",
+  "(c) Connor Long, some rights reserved (CC BY-SA)",
+  "CC-BY-SA",
+  "https://creativecommons.org/licenses/by-sa/4.0/"
+ ],
+ "lampropeltis-leonis": [
+  "Lampropeltis leonis",
+  "i1098318",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/560602844/medium.jpg",
+  "https://www.inaturalist.org/photos/560602844",
+  "(c) Joey Santore, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "psittacus-erithacus": [
+  "Psittacus erithacus",
+  "i19269",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/42638096/medium.jpg",
+  "https://www.inaturalist.org/photos/42638096",
+  "(c) Sandra Keller, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "bos-taurus-indicus": [
+  "Bos taurus indicus",
+  "i1645911",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/354343330/medium.jpeg",
+  "https://www.inaturalist.org/photos/354343330",
+  "no rights reserved",
+  "CC0",
+  "https://creativecommons.org/publicdomain/zero/1.0/"
+ ],
+ "crocodylus-siamensis": [
+  "Crocodylus siamensis",
+  "i26044",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/425753930/medium.png",
+  "https://www.inaturalist.org/photos/425753930",
+  "(c) James Hunt, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "python-breitensteini": [
+  "Python breitensteini",
+  "i32161",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/429890704/medium.jpeg",
+  "https://www.inaturalist.org/photos/429890704",
+  "no rights reserved",
+  "CC0",
+  "https://creativecommons.org/publicdomain/zero/1.0/"
+ ],
+ "manouria-emys": [
+  "Manouria emys",
+  "i57389",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/109867941/medium.jpeg",
+  "https://www.inaturalist.org/photos/109867941",
+  "(c) Jan Vršovský, some rights reserved (CC BY-SA)",
+  "CC-BY-SA",
+  "https://creativecommons.org/licenses/by-sa/4.0/"
+ ],
+ "bitis-cornuta": [
+  "Bitis cornuta",
+  "i95803",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/156646016/medium.jpeg",
+  "https://www.inaturalist.org/photos/156646016",
+  "(c) Joey Santore, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "phelsuma-astriata": [
+  "Phelsuma astriata",
+  "i34068",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/468445750/medium.jpg",
+  "https://www.inaturalist.org/photos/468445750",
+  "(c) Kseniia Marianna Prondzynska, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "testudo-marginata": [
+  "Testudo marginata",
+  "i40038",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/165973935/medium.jpg",
+  "https://www.inaturalist.org/photos/165973935",
+  "(c) pavlaki1968, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "naja-naja": [
+  "Naja naja",
+  "i53492",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/169465348/medium.jpeg",
+  "https://www.inaturalist.org/photos/169465348",
+  "(c) Aravinth, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "varanus-yuwonoi": [
+  "Varanus yuwonoi",
+  "i39437",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/710672799/medium.jpg",
+  "https://www.inaturalist.org/photos/710672799",
+  "(c) Ben Costamagna, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "elaphe-taeniura-ridleyi": [
+  "Elaphe taeniura ridleyi",
+  "i606404",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/632601890/medium.jpg",
+  "https://www.inaturalist.org/photos/632601890",
+  "no rights reserved",
+  "CC0",
+  "https://creativecommons.org/publicdomain/zero/1.0/"
+ ],
+ "mycteria-ibis": [
+  "Mycteria ibis",
+  "i4744",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/20939802/medium.jpeg",
+  "https://www.inaturalist.org/photos/20939802",
+  "(c) Wynand Uys, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "fowlea-piscator": [
+  "Fowlea piscator",
+  "i966799",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/110611626/medium.jpeg",
+  "https://www.inaturalist.org/photos/110611626",
+  "(c) Chayant Gonsalves, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "dendroaspis-angusticeps": [
+  "Dendroaspis angusticeps",
+  "i30411",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/69840194/medium.jpeg",
+  "https://www.inaturalist.org/photos/69840194",
+  "(c) Brendan Smith, some rights reserved (CC BY-SA)",
+  "CC-BY-SA",
+  "https://creativecommons.org/licenses/by-sa/4.0/"
+ ],
+ "elaphe-taeniura": [
+  "Elaphe taeniura",
+  "i558884",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/64923983/medium.jpg",
+  "https://www.inaturalist.org/photos/64923983",
+  "(c) 呂一起(Lyu yi-chi), some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "oedura-castelnaui": [
+  "Oedura castelnaui",
+  "i107378",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/484339443/medium.jpeg",
+  "https://www.inaturalist.org/photos/484339443",
+  "(c) Evert Materman, some rights reserved (CC BY-SA)",
+  "CC-BY-SA",
+  "https://creativecommons.org/licenses/by-sa/4.0/"
+ ],
+ "ara-rubrogenys": [
+  "Ara rubrogenys",
+  "i19019",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/582858917/medium.jpg",
+  "https://www.inaturalist.org/photos/582858917",
+  "(c) David F. Belmonte, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "chelus-fimbriata": [
+  "Chelus fimbriata",
+  "i539453",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/58429910/medium.jpg",
+  "https://www.inaturalist.org/photos/58429910",
+  "(c) Rafael Bernhard, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "varanus-varius": [
+  "Varanus varius",
+  "i39469",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/167349723/medium.jpeg",
+  "https://www.inaturalist.org/photos/167349723",
+  "(c) Tim, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "ptenopus-carpi": [
+  "Ptenopus carpi",
+  "i33894",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/344999691/medium.jpg",
+  "https://www.inaturalist.org/photos/344999691",
+  "(c) Ryan van Huyssteen, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "metlapilcoatlus-olmec": [
+  "Metlapilcoatlus olmec",
+  "i1119915",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/67104558/medium.jpg",
+  "https://www.inaturalist.org/photos/67104558",
+  "(c) Jorge Armín Escalante-Pasos, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "macaca-maura": [
+  "Macaca maura",
+  "i43449",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/620549513/medium.jpg",
+  "https://www.inaturalist.org/photos/620549513",
+  "no rights reserved",
+  "CC0",
+  "https://creativecommons.org/publicdomain/zero/1.0/"
+ ],
+ "oedura-fimbria": [
+  "Oedura fimbria",
+  "i566225",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/149794484/medium.jpg",
+  "https://www.inaturalist.org/photos/149794484",
+  "(c) dhfischer, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "geronticus-eremita": [
+  "Geronticus eremita",
+  "i3753",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/471012243/medium.jpg",
+  "https://www.inaturalist.org/photos/471012243",
+  "(c) Diego González Dopico, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "naultinus-grayii": [
+  "Naultinus grayii",
+  "i106629",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/284381402/medium.jpg",
+  "https://www.inaturalist.org/photos/284381402",
+  "no rights reserved",
+  "CC0",
+  "https://creativecommons.org/publicdomain/zero/1.0/"
+ ],
+ "calloselasma-rhodostoma": [
+  "Calloselasma rhodostoma",
+  "i30825",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/102037426/medium.jpg",
+  "https://www.inaturalist.org/photos/102037426",
+  "(c) Gerard Chartier, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "amazona-autumnalis-salvini": [
+  "Amazona autumnalis salvini",
+  "i418216",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/14719962/medium.jpeg",
+  "https://www.inaturalist.org/photos/14719962",
+  "(c) carnifex, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "papio-anubis": [
+  "Papio anubis",
+  "i74832",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/12713186/medium.jpeg",
+  "https://www.inaturalist.org/photos/12713186",
+  "no rights reserved",
+  "CC0",
+  "https://creativecommons.org/publicdomain/zero/1.0/"
+ ],
+ "aspidites-ramsayi": [
+  "Aspidites ramsayi",
+  "i32131",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/485009936/medium.jpg",
+  "https://www.inaturalist.org/photos/485009936",
+  "no rights reserved",
+  "CC0",
+  "https://creativecommons.org/publicdomain/zero/1.0/"
+ ],
+ "prionailurus-rubiginosus": [
+  "Prionailurus rubiginosus",
+  "i41948",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/756981514/medium.jpg",
+  "https://www.inaturalist.org/photos/756981514",
+  "(c) desertnaturalist, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "crotalus-morulus": [
+  "Crotalus morulus",
+  "i544978",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/361731087/medium.jpeg",
+  "https://www.inaturalist.org/photos/361731087",
+  "no rights reserved",
+  "CC0",
+  "https://creativecommons.org/publicdomain/zero/1.0/"
+ ],
+ "tiliqua-gigas-gigas": [
+  "Tiliqua gigas gigas",
+  "i37469",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/572199417/medium.jpg",
+  "https://www.inaturalist.org/photos/572199417",
+  "(c) bewambay, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "lycodon-aulicus": [
+  "Lycodon aulicus",
+  "i29574",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/1960836/medium.jpg",
+  "https://www.inaturalist.org/photos/1960836",
+  "(c) Eliane Küpfer, some rights reserved (CC BY-SA)",
+  "CC-BY-SA",
+  "https://creativecommons.org/licenses/by-sa/4.0/"
+ ],
+ "naja-melanoleuca": [
+  "Naja melanoleuca",
+  "i30489",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/427474599/medium.jpeg",
+  "https://www.inaturalist.org/photos/427474599",
+  "(c) Ryan van Huyssteen, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "lampropeltis-alterna": [
+  "Lampropeltis alterna",
+  "i29808",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/178080282/medium.jpeg",
+  "https://www.inaturalist.org/photos/178080282",
+  "(c) Tom Kennedy, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "phoenicircus-carnifex": [
+  "Phoenicircus carnifex",
+  "i8892",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/467858195/medium.jpeg",
+  "https://www.inaturalist.org/photos/467858195",
+  "(c) scaup, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "pseudaspis-cana": [
+  "Pseudaspis cana",
+  "i28948",
+  "https://inaturalist-open-data.s3.amazonaws.com/photos/58917184/medium.jpg",
+  "https://www.inaturalist.org/photos/58917184",
+  "(c) Wynand Uys, some rights reserved (CC BY)",
+  "CC-BY",
+  "https://creativecommons.org/licenses/by/4.0/"
  ]
 }
