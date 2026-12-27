@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Vantara is organised · Vantara Open Data</title>
+  <link rel="icon" href="assets/tiger.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/charts.css">
+  <script defer src="assets/charts.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner wrap">
+  <a class="brand" href="./"><img src="assets/tiger.svg" alt="" width="44" height="40"><span>Vantara <strong>Open Data</strong></span></a>
+  <nav aria-label="Main navigation"><a href="./#inventory">Wildlife charts</a><a href="#register">Evidence</a><a class="nav-download" href="data/v$VERSION/institutions.csv">CSV ↓</a></nav>
+</div></header>
+<main id="main" class="wrap network">
+  <div class="eyebrow">Jamnagar, Gujarat · $DATE</div>
+  <h1>How Vantara is organised</h1>
+  <p class="lead">Follow the relationships between the initiative, its supporters and the organisations providing animal care. The lines show working relationships and funding. They do not establish ownership.</p>
+  <div class="org-tree" aria-label="Vantara affiliations">
+    <div class="org-pair">$SUPPORT</div>
+    <div class="org-middle">$HUB</div>
+    <div class="org-pair">$CENTRES</div>
+    <p class="org-note">$SOCIETY</p>
+  </div>
+  <section id="species-review">
+    <div class="eyebrow">Central Zoo Authority · 2024–25</div>
+    <h2>Selected animals at year end</h2>
+    <p>Each bar shows the closing count for one GZRRC inventory label. Related labels can overlap. The report lists Eastern Gorilla without specifying a subspecies. A missing label does not mean zero.</p>
+    <div id="org-bars" role="region" aria-label="Selected closing counts with printed source pages" tabindex="0">$CHART</div>
+    <a href="./#inventory">Compare across all five reporting years →</a>
+  </section>
+  <section id="register">
+    <div class="eyebrow">Original publications · $COUNT records</div><h2>Explore the evidence</h2>
+    <p>Choose a topic or search by name. Dates refer to the source period or event. Reported footprints can overlap and should not be added together.</p>
+    <div class="net-controls" hidden><label>Topic<select id="org-topic"><option value="">All topics</option>$OPTIONS</select></label><label>Find a record<input type="search" id="org-search" placeholder="Try Madagascar or hospital"></label><button id="org-reset">Reset</button></div>
+    <p id="org-total" role="status"></p>
+    <div id="org-list" tabindex="0" role="region" aria-label="Institutional evidence">$EVIDENCE</div>
+    <p class="org-note">The 2026 court judgment identifies the CITES paper as SC79 Doc. 6.3.4. We could not verify specimen source-code totals in the original CITES paper. The <a href="./#inventory">inventory charts</a> use annual filings. A species entry alone cannot establish a rescue, country of origin or conservation status.</p>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="./">Vantara Open Data</a><p>Independent research by Bhavik Limani · v$VERSION</p></div>
+<p>Sources include Vantara, GZRRC, RKTEWT, Reliance Industries, the Press Information Bureau and the Supreme Court of India. Each entry links to the original record. This project is unaffiliated with those institutions.</p>
+<p><a href="data/v$VERSION/institutions.csv">Source register</a> · <a href="data/v$VERSION/LICENSE.md">Credits and licence</a> · <a href="$KAGGLE">Kaggle</a> · <a href="$GITHUB">GitHub</a></p></div></footer>
+</body></html>

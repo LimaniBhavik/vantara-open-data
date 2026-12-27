@@ -2,7 +2,31 @@
   'use strict';
 
   const el = id => document.getElementById(id);
+  if (el('org-list')) {
+    const list = el('org-list'), topic = el('org-topic'), query = el('org-search');
+    document.querySelector('.net-controls').hidden = false;
+    function filter() {
+      let count = 0;
+      for (const item of list.children) {
+        item.hidden = (topic.value && item.dataset.topic !== topic.value) ||
+          !item.textContent.toLowerCase().includes(query.value.toLowerCase().trim());
+        if (!item.hidden) count++;
+      }
+      el('org-total').textContent = count ? count+' of '+list.children.length+' records' : 'No matching records. Reset the filters to see all sources.';
+      list.scrollTop = 0;
+    }
+    topic.onchange = query.oninput = filter;
+    el('org-reset').onclick = () => {topic.value = query.value = ''; filter(); topic.focus();};
+    filter();
+    return;
+  }
   if (!el('explorer-status')) return;
+  for (const [id,label] of Object.entries({'rescue-list':'Rescue accounts','transfer-list':'Transfer records','care-list':'Species care','time-list':'Recorded intervals','feed-results':'Daily source list'})) {
+    const box = el(id);
+    box.tabIndex = 0;
+    box.setAttribute('role','region');
+    box.setAttribute('aria-label',label);
+  }
   const num = n => Number(n).toLocaleString('en-IN');
   const yearText = y => y.replace(/-(\d{2})$/, '–$1');
   const countText = (n, noun) => num(n) + ' ' + (n === 1 ? noun : noun.endsWith('entry') ? noun.slice(0, -1) + 'ies' : noun + 's');
@@ -113,6 +137,7 @@
         target.append(element('p', 'The available extract has no closing count for this label.'),
           source(report.source_url, 'View ' + yearText(y) + ' report'));
       }
+      if (report.source_id === 'AR2024') target.append(source('https://cms.vantara.in/uploads/AR_GZRRC_2023_2024_294664e9d5.pdf','Official GZRRC edition'));
       if (report.archive_url) target.append(source(report.archive_url, 'Archived inventory', row ? String(Number(row.page) + 1) : null));
       if (report.notes && (report.coverage !== 'reconciled' || !row)) {
         target.append(element('p', report.notes, 'wd-small'));
@@ -318,7 +343,7 @@
           const milestone = care_intervals.find(t => t.rescue_id === row.record_id);
           if (milestone) {
             const caption = milestone.time_type === 'seizure_to_transfer' ? ' from seizure to transfer' : milestone.time_type === 'pre_transfer_care' ? ' of care before transfer' : ' to a field care milestone';
-            const link = element('a', (milestone.precision === 'upper_bound' ? 'Within ' : '')+milestone.amount+' '+milestone.unit+caption+' · See timing ↓','wd-source');
+            const link = element('a', !milestone.amount ? 'Observation before transfer · See timing ↓' : (milestone.precision === 'upper_bound' ? 'Within ' : '')+milestone.amount+' '+milestone.unit+caption+' · See timing ↓','wd-source');
             link.href = '#timing';
             article.append(link);
           }
@@ -362,7 +387,7 @@
     const evidence = new Map(care.concat(observations).map(r => [r.record_id || r.observation_id, r]));
     const type = el('time-type'), species = el('time-species');
     const label = {
-      seizure_to_transfer:'Seizure to transfer', field_care_milestone:'Field care milestone', pre_transfer_care:'Care before transfer', rescue_to_repatriation:'Rescue to repatriation', reported_stay:'Reported stay', follow_up:'Follow-up', observation_session:'Observation session',
+      pre_transfer_observation:'Observation before transfer', pre_transfer_quarantine:'Quarantine before transfer', seizure_to_transfer:'Seizure to transfer', field_care_milestone:'Field care milestone', pre_transfer_care:'Care before transfer', rescue_to_repatriation:'Rescue to repatriation', reported_stay:'Reported stay', follow_up:'Follow-up', observation_session:'Observation session',
       behaviour_study:'Behaviour study', supported_housing:'Supported housing', housing_milestone:'Housing milestone',
       pre_release_observation:'Pre-release observation', quarantine:'Quarantine', treatment:'Treatment'
     };
@@ -370,7 +395,8 @@
     for (const key of sorted(rows.map(r => r.time_type))) type.add(new Option(label[key],key));
     for (const name of sorted(rows.map(r => r.species))) species.add(new Option(name,name));
     function describe(r) {
-      if (!r.amount) return 'Months, length unspecified';
+      if (!r.amount) return r.unit === 'weeks' ? 'Several weeks' : 'Months, length unspecified';
+      if (r.precision === 'lower_bound') return 'More than ' + r.amount + ' ' + r.unit;
       if (r.precision === 'upper_bound') return 'Within ' + r.amount + ' days';
       if (r.precision === 'checkpoint') return 'By ' + r.unit.split(' ')[0] + ' ' + r.amount;
       return (r.precision === 'approximate' ? 'About ' : '') + r.amount + ' ' + r.unit;
@@ -509,9 +535,29 @@
       inventory(data);
       countries(data);
       intervals(data);
+      const menu = el('week-species');
+      for (const name of sorted(data.weekday_feeding.map(r=>r.species))) menu.add(new Option(name,name));
+      menu.value = 'Leopard';
+      function showWeek() {
+        const entries = data.weekday_feeding.filter(r => r.species === menu.value);
+        const sample = entries.find(r=>r.portion);
+        el('week-note').textContent = (sample.component === 'produce' ? 'Produce only · ' : 'Meat rotation · ') + sample.portion;
+        el('week-days').replaceChildren(...['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].map(day=>{
+          const row = entries.find(r=>r.weekday === day);
+          const item = element('div',null,!row ? 'absent' : row.component);
+          item.append(element('small',day),element('strong',row ? row.food || 'Fast' : 'Unreported'));
+          return item;
+        }));
+        el('week-cite').replaceChildren(cite(data.feeding.find(r=>r.record_id === sample.feeding_id)));
+      }
+      menu.onchange = showWeek;
+      showWeek();
       for (const key of ['feeding','enclosures']) {
         const diet = key === 'feeding', box = el(key).querySelector('.evidence');
         const [species,category] = box.querySelectorAll('select'), list = box.querySelector('div');
+        list.tabIndex = 0;
+        list.setAttribute('role','region');
+        list.setAttribute('aria-label',key+' records');
         function group(r) {
           if (diet) return r.subject.startsWith('Leelawati · ') ? 'Leelawati · daily menu' : r.subject;
           if (r.space_type === 'plan_average') return 'Master plan averages';

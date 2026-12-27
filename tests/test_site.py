@@ -17,8 +17,8 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = Path("data/v0.8.0")
-ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.8.0.zip")
+DATA = Path("data/v0.9.0")
+ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.9.0.zip")
 V04_DATA = Path("data/v0.4.0")
 V04_ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.4.0.zip")
 V03_DATA = Path("data/v0.3.0")
@@ -34,7 +34,8 @@ V03_TABLES = {"species_year.csv", "annual_reports.csv", "care.csv", "rescues.csv
 V04_TABLES = V03_TABLES | {"country_labels.csv", "care_intervals.csv"}
 NEW_TABLES = V04_TABLES | {"feeding.csv", "enclosures.csv"}
 RELEASES = (
-    (DATA, ARCHIVE, "files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv"}),
+    (DATA, ARCHIVE, "files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
+    (Path("data/v0.8.0"), Path("downloads/vantara-gzrrc-open-data-v0.8.0.zip"), "v08_files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv"}),
     (Path("data/v0.7.0"), Path("downloads/vantara-gzrrc-open-data-v0.7.0.zip"), "v07_files", STUDY_FILES | NEW_TABLES),
     (Path("data/v0.6.0"), Path("downloads/vantara-gzrrc-open-data-v0.6.0.zip"), "v06_files", STUDY_FILES | NEW_TABLES),
     (Path("data/v0.5.0"), Path("downloads/vantara-gzrrc-open-data-v0.5.0.zip"), "v05_files", STUDY_FILES | NEW_TABLES),
@@ -47,7 +48,7 @@ STATIC = {"_headers", "assets/land.svg", "assets/style.css", "assets/app.js", "a
           "assets/charts.js", "assets/charts.css"}
 EXPLORER = Path("assets/explorer.json")
 OUTPUTS = {folder / name for folder, _, _, files in RELEASES for name in files} | {
-    *(download for _, download, _, _ in RELEASES), Path("index.html"), EXPLORER, *map(Path, STATIC),
+    *(download for _, download, _, _ in RELEASES), Path("index.html"), Path("organizations.html"), EXPLORER, *map(Path, STATIC),
 }
 
 
@@ -145,7 +146,7 @@ class SiteTests(unittest.TestCase):
         self.build()
         self.build("--check")
         self.assertEqual({p.relative_to(self.dist) for p in self.dist.rglob("*") if p.is_file()}, OUTPUTS)
-        self.assertEqual(self.publication["version"], "0.8.0")
+        self.assertEqual(self.publication["version"], "0.9.0")
         for folder, download, key, files in RELEASES:
             with self.subTest(release=folder):
                 hashes = self.publication[key]
@@ -166,7 +167,7 @@ class SiteTests(unittest.TestCase):
         self.build()
         explorer = json.loads((self.dist / EXPLORER).read_text(encoding="utf-8"))
         expected = {Path(name).stem: self.read_csv(name)
-                    for name in NEW_TABLES | {"observations.csv","feeding_matches.csv"}}
+                    for name in NEW_TABLES | {"observations.csv","feeding_matches.csv","weekday_feeding.csv"}}
         self.assertEqual(set(explorer), set(expected))
         for key, rows in expected.items():
             with self.subTest(table=key):
@@ -244,7 +245,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(timing["time_type"],"rescue_to_repatriation")
         self.assertEqual(int(timing["amount"]),(date(2026,10,19)-date.fromisoformat(rescue["RES001"]["event_date"])).days)
         spaces = self.read_csv("enclosures.csv")
-        self.assertEqual(sum(r["space_type"]=="plan_average" for r in spaces),36)
+        self.assertEqual(sum(r["space_type"]=="plan_average" for r in spaces),40)
         self.assertEqual(sum(r["status"]=="planned" for r in spaces),10)
         for r in spaces[24:]:
             if r["record_id"]=="SPACE052":
@@ -273,6 +274,24 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(r["species"],feeds[r["feeding_id"]]["species"])
             self.assertIn("2022–23",r["subject"])
             self.assertIn("2023–24",feeds[r["feeding_id"]]["subject"])
+
+    def test_weekdays_and_bounds(self):
+        week = self.read_csv("weekday_feeding.csv")
+        self.assertEqual(len({(r["species"],r["weekday"]) for r in week}),40)
+        self.assertEqual([(r["species"],r["weekday"]) for r in week if r["component"]=="fast"],[("Leopard","Saturday")])
+        self.assertFalse(any(r["weekday"]=="Sunday" and r["species"] in ("Golden jackal","Indian fox") for r in week))
+        times = {r["record_id"]:r for r in self.read_csv("care_intervals.csv")}
+        self.assertEqual(times["CARE112"]["precision"],"lower_bound")
+        self.assertEqual(times["CARE111"]["amount"],"")
+
+    def test_organisation_sources(self):
+        self.build()
+        page = Page((self.dist/"organizations.html").read_text())
+        rows = self.read_csv("institutions.csv")
+        self.assertEqual(len(rows),46)
+        for row in rows:
+            self.assertIn(row["record_id"], page.ids)
+            self.assertIn(row["source_url"], page.links)
 
     def test_map_country_labels_cover_each_role(self):
         points = self.read_csv("country_labels.csv")

@@ -1,4 +1,5 @@
 """Render only the reviewed public release. Run from a checkout with Python 3.9+."""
+from urllib.parse import urlsplit
 import argparse
 from explorer import ADDITIONS, explorer
 import csv
@@ -38,13 +39,14 @@ ARTICLE_ROOT = "https://www.frontiersin.org/journals/veterinary-science/articles
 
 def read_release(version, hashes):
     expected_files = FILES | {UPLOAD_ONLY}
-    if version in ("0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0"):
+    if version in ("0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0"):
         expected_files |= ADDITIONS
-    if version in ("0.5.0","0.6.0", "0.7.0", "0.8.0"): expected_files |= {"feeding.csv","enclosures.csv"}
-    if version in ("0.4.0","0.5.0","0.6.0", "0.7.0", "0.8.0"):
+    if version in ("0.5.0","0.6.0", "0.7.0", "0.8.0", "0.9.0"): expected_files |= {"feeding.csv","enclosures.csv"}
+    if version in ("0.4.0","0.5.0","0.6.0", "0.7.0", "0.8.0", "0.9.0"):
         expected_files |= {"country_labels.csv", "care_intervals.csv"}
-    if version == "0.8.0": expected_files.add("feeding_matches.csv")
-    if version not in ("0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0") or set(hashes) != expected_files:
+    if version == "0.9.0": expected_files |= {"weekday_feeding.csv","institutions.csv"}
+    if version in ("0.8.0","0.9.0"): expected_files.add("feeding_matches.csv")
+    if version not in ("0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0") or set(hashes) != expected_files:
         raise ValueError("Unexpected release or file list")
     folder = ROOT / "data" / ("v" + version)
     payload = {}
@@ -73,7 +75,7 @@ def index(rows, *fields):
     unique = {tuple(row[k] for k in fields) for row in rows}
     if len(unique) != len(rows):
         raise ValueError("Duplicate fields " + repr(fields))
-    return {r[fields[0]]: r for r in rows}
+    return {((r[fields[0]]) if len(fields)==1 else tuple(r[k] for k in fields)): r for r in rows}
 
 
 def validate(payload, previous):
@@ -174,6 +176,43 @@ def render(config, sources, obs, charts):
     return Template((SITE/"index.template.html").read_text(encoding="utf8")).substitute(safe).encode()
 
 
+def organisations(config, payload):
+    rows = records(payload["institutions.csv"])
+    by_id = index(rows, "record_id")
+    index(rows, "topic", "entity", "role")
+    if len(rows) != 46:
+        raise ValueError("Missing institutional evidence")
+    articles = []
+    for row in rows:
+        url = urlsplit(row["source_url"])
+        if (url.scheme != "https" or url.hostname not in {"cza.nic.in", "www.ril.com", "vantara.in", "www.rktewt.in",
+            "www.gzrrc.in", "cms.vantara.in", "api.sci.gov.in", "www.pib.gov.in"}
+            or any(not v.strip() for k,v in row.items() if k!="period")):
+            raise ValueError("Invalid institutional source")
+        date.fromisoformat(row["checked_on"])
+        r = {k:escape(v) for k,v in row.items()}
+        articles.append(f'<article id="{r["record_id"]}" data-topic="{r["topic"]}"><div><small>{r["topic"]} · {r["period"] or "Undated"}</small><h3>{r["entity"]}</h3><b>{r["role"]}</b></div><div><p>{r["detail"]}</p><a href="{r["source_url"]}">{r["locator"]} ↗</a></div></article>')
+    def node(i):
+        r = by_id[f"ORG{i:03d}"]
+        return f'<a href="{escape(r["source_url"])}"><small>{escape(r["role"])}</small><strong>{escape(r["entity"])} ↗</strong></a>'
+    options = "".join(f"<option>{escape(v)}</option>" for v in dict.fromkeys(r["topic"] for r in rows))
+    selected = {"African Forest Elephant","Cheetah","Northeast African Cheetah","Eastern Gorilla",
+                "Okapi","Chimpanzee","Bengal Tiger","Asiatic Lion","African Lion","Ring-tailed Lemur",
+                "Sumatran Orangutan","Bornean Orangutan","Tapanuli orangutan","Indian Rhinoceros (Greater One-horned Rhino)"}
+    sample = sorted((r for r in records(payload["species_year.csv"]) if r["source_id"]=="CZA2025" and r["species"] in selected),
+                    key=lambda r: -int(r["closing"]))
+    if {r["species"] for r in sample} != selected or len(sample)!=len(selected):
+        raise ValueError("Review species comparison")
+    report = index(records(payload["annual_reports.csv"]),"source_id")["CZA2025"]
+    chart = []
+    for r in sample:
+        chart.append(f'<a href="{escape(report["source_url"])}" title="{escape(r["locator"])}"><span>{escape(r["species"])}<small>{escape(r["scientific_name"])} · p. {r["page"]} ↗</small></span><meter min="0" max="{sample[0]["closing"]}" value="{r["closing"]}"></meter><b>{r["closing"]}</b></a>')
+    return Template((SITE/"organizations.template.html").read_text()).substitute(
+        DATE=config["reviewed_on"], VERSION=config["version"], COUNT=len(rows), OPTIONS=options,
+        CHART="".join(chart), SUPPORT=node(1)+node(2), HUB=node(3), CENTRES=node(4)+node(5), SOCIETY=node(6),
+        EVIDENCE="".join(articles), KAGGLE=escape(config["kaggle_url"]), GITHUB=escape(config["github_repository"])).encode()
+
+
 def archive(payload, prepared):
     buf = io.BytesIO()
     with ZipFile(buf, "w") as bundle:
@@ -197,7 +236,7 @@ def outputs(preview=False):
     v02.pop(UPLOAD_ONLY)
     v03 = read_release("0.3.0", config["v03_files"])
     v03.pop(UPLOAD_ONLY)
-    if (not preview and not config["kaggle_published"]) or config["kaggle_url"] != "https://www.kaggle.com/datasets/" + meta["id"] + "/versions/8":
+    if (not preview and not config["kaggle_published"]) or config["kaggle_url"] != "https://www.kaggle.com/datasets/" + meta["id"] + "/versions/9":
         raise ValueError("Verify Kaggle release before building")
     sources, obs = validate(current, previous)
     v04 = read_release("0.4.0",config["v04_files"])
@@ -208,8 +247,11 @@ def outputs(preview=False):
     v06.pop(UPLOAD_ONLY)
     v07 = read_release("0.7.0",config["v07_files"])
     v07.pop(UPLOAD_ONLY)
-    charts = explorer(current, v07, records, index)
+    v08 = read_release("0.8.0",config["v08_files"])
+    v08.pop(UPLOAD_ONLY)
+    charts = explorer(current, v08, records, index)
     result = {"index.html": render(config, sources, obs, charts), "assets/explorer.json": charts}
+    result["organizations.html"] = organisations(config,current)
     for name in STATIC:
         path = SITE / name
         if path.resolve() != path:
@@ -223,6 +265,7 @@ def outputs(preview=False):
         ("0.5.0", v05, "open-data", "2026-12-22"),
         ("0.6.0", v06, "open-data", "2026-12-22"),
         ("0.7.0", v07, "open-data", "2026-12-22"),
+        ("0.8.0", v08, "open-data", "2026-12-22"),
         (version, current, "open-data", config["prepared_on"]),
     ):
         result.update({f"data/v{release}/{key}": value for key, value in files.items()})

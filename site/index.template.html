@@ -49,11 +49,12 @@
           <img src="assets/tiger.svg" width="260" height="236" alt="">
         </div>
         <div class="topic-list">
+          <a href="organizations.html"><span>How Vantara works</span><span>Affiliations ↗</span></a>
           <a href="#inventory"><span>Species by year</span><span>5 years ↓</span></a>
-          <a href="#countries"><span>Rescue map</span><span>20 accounts ↓</span></a>
-          <a href="#timing"><span>Time in care</span><span>26 intervals ↓</span></a>
+          <a href="#countries"><span>Rescue map</span><span>23 accounts ↓</span></a>
+          <a href="#timing"><span>Time in care</span><span>28 intervals ↓</span></a>
           <a href="#feeding"><span>Feeding schedules</span><span>123 records ↓</span></a>
-          <a href="#enclosures"><span>Enclosures</span><span>64 records ↓</span></a>
+          <a href="#enclosures"><span>Enclosures</span><span>68 records ↓</span></a>
           <a href="#observations"><span>Research data</span><span>$N observations ↓</span></a>
         </div>
       </aside>
@@ -76,7 +77,7 @@
         <button class="reset-button" type="button" id="reset">Reset filters</button>
       </div>
       <p class="result-count" id="result-count" aria-live="polite">Showing all $N observations</p>
-      <div class="table-scroll">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Research observations">
         <table>
           <caption class="sr-only">Reported observations from five GZRRC studies, version $VERSION</caption>
           <thead><tr><th scope="col">Observation</th><th scope="col">Reported value</th><th scope="col">Context</th><th scope="col">Evidence</th></tr></thead>
@@ -150,12 +151,12 @@
     <section class="download-section wrap" id="download" aria-labelledby="download-title">
       <div>
         <div class="eyebrow">Version $VERSION</div><h2 id="download-title">Download the dataset</h2>
-        <p>Get twelve CSV files, including <a href="data/v$VERSION/species_year.csv" download>species by year</a>, together with the <a href="data/v$VERSION/README.md">review notes</a>, <a href="data/v$VERSION/DATA_DICTIONARY.md">data dictionary</a>, <a href="data/v$VERSION/CHANGELOG.md">change history</a> and <a href="data/v$VERSION/LICENSE.md">license</a>.</p>
+        <p>Get fourteen CSV files, including <a href="data/v$VERSION/species_year.csv" download>species by year</a>, together with the <a href="data/v$VERSION/README.md">review notes</a>, <a href="data/v$VERSION/DATA_DICTIONARY.md">data dictionary</a>, <a href="data/v$VERSION/CHANGELOG.md">change history</a> and <a href="data/v$VERSION/LICENSE.md">license</a>.</p>
       </div>
       <div class="download-actions">
         <a class="button primary" href="downloads/vantara-gzrrc-open-data-v$VERSION.zip" download>Download ZIP <span aria-hidden="true">↓</span></a>
         <a class="button secondary" href="$KAGGLE">View on Kaggle ↗</a>
-        <p class="download-caption">16 files · Earlier versions · <a href="downloads/vantara-gzrrc-open-data-v0.7.0.zip">v0.7</a> · <a href="downloads/vantara-gzrrc-open-data-v0.6.0.zip">v0.6</a> · <a href="downloads/vantara-gzrrc-open-data-v0.5.0.zip">v0.5</a> · <a href="downloads/vantara-gzrrc-open-data-v0.4.0.zip">v0.4</a> · <a href="downloads/vantara-gzrrc-open-data-v0.3.0.zip" download>v0.3</a> · <a href="downloads/vantara-gzrrc-wildlife-studies-v0.2.0.zip" download>v0.2</a> · <a href="downloads/vantara-gzrrc-tiger-study-v0.1.0.zip" download>v0.1</a></p>
+        <p class="download-caption">18 files · Earlier versions · <a href="downloads/vantara-gzrrc-open-data-v0.8.0.zip">v0.8</a> · <a href="downloads/vantara-gzrrc-open-data-v0.7.0.zip">v0.7</a> · <a href="downloads/vantara-gzrrc-open-data-v0.6.0.zip">v0.6</a> · <a href="downloads/vantara-gzrrc-open-data-v0.5.0.zip">v0.5</a> · <a href="downloads/vantara-gzrrc-open-data-v0.4.0.zip">v0.4</a> · <a href="downloads/vantara-gzrrc-open-data-v0.3.0.zip" download>v0.3</a> · <a href="downloads/vantara-gzrrc-wildlife-studies-v0.2.0.zip" download>v0.2</a> · <a href="downloads/vantara-gzrrc-tiger-study-v0.1.0.zip" download>v0.1</a></p>
       </div>
     </section>
   </main>
@@ -169,7 +170,7 @@
         <p>Feeding and space records credit GZRRC reports, master plans, reporting and published studies in each row. The 2025–26 GZRRC report remains unverified.<br>Study observations v$VERSION · Adapted under <a href="$LICENSE_URL">CC BY 4.0</a> from <i>Frontiers in Veterinary Science</i> (2026)<br>$CREDITS</p>
         <div><a href="#sources">Acknowledgements</a><a href="$KAGGLE">Kaggle</a><a href="$GITHUB">GitHub</a><a href="$GITHUB/issues/new">Report an error</a></div>
       </div>
-      <p class="footer-license">Annual records credit <a href="data/v$VERSION/annual_reports.csv">GZRRC and the Central Zoo Authority</a>. We thank <a href="https://doi.org/10.1155/ijz/8311481">Allwin et al.</a>, Vantara, Reliance Foundation, the Centre for Orangutan Protection, Indonesia’s Ministry of Forestry, The Indian Express and The Times of India for the <a href="data/v$VERSION/rescues.csv">rescue</a> and <a href="data/v$VERSION/care.csv">care evidence</a>.</p>
+      <p class="footer-license"><a href="organizations.html">Organisation sources</a> include Vantara, RKTEWT, GZRRC, Reliance Industries, the Press Information Bureau and the Supreme Court of India. Annual records credit <a href="data/v$VERSION/annual_reports.csv">GZRRC and the Central Zoo Authority</a>. We thank <a href="https://doi.org/10.1155/ijz/8311481">Allwin et al.</a>, Vantara, Reliance Foundation, the Centre for Orangutan Protection, Indonesia’s Ministry of Forestry, The Indian Express and The Times of India for the <a href="data/v$VERSION/rescues.csv">rescue</a> and <a href="data/v$VERSION/care.csv">care evidence</a>.</p>
       <p class="footer-license">The map uses <a href="https://www.naturalearthdata.com/">Natural Earth</a> coastlines and <a href="data/v$VERSION/country_labels.csv">country labels</a>. Additional <a href="data/v$VERSION/rescues.csv">case reporting</a> comes from PTI, TASR, Expansión and <a href="https://apnews.com/article/10e16dc6d7854a882b9716805ca1ee70">Associated Press</a>. The <a href="data/v$VERSION/annual_reports.csv">annual source register</a> links to the copy preserved by the Internet Archive.</p>
       <p class="footer-license">Daily links and availability checks reference <a href="https://vantara.in/en/resources">Vantara</a>, <a href="https://www.gzrrc.in/">GZRRC</a>, <a href="https://www.youtube.com/@reliancevantara">YouTube</a> and <a href="https://europepmc.org/">Europe PMC</a>. Their original material remains with the source publishers.</p>
       <p class="footer-license">We structured the published observations, standardized terminology and dates, and added provenance fields. <a href="data/v$VERSION/LICENSE.md">Full credit and license</a> · <a href="$GITHUB/blob/main/LICENSE">Website code under MIT</a></p>

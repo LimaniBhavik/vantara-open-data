@@ -14,7 +14,7 @@ def require(ok, error):
 def explorer(payload, old, records, index):
     for name in ("observations.csv", "sources.csv", "transfers.csv"):
         require(old[name] == payload[name], "Unexpected change to previously released observations or transfers")
-    tables = {name[:-4]: records(payload[name]) for name in sorted(ADDITIONS | {"feeding_matches.csv","feeding.csv","enclosures.csv","observations.csv", "country_labels.csv", "care_intervals.csv"})}
+    tables = {name[:-4]: records(payload[name]) for name in sorted(ADDITIONS | {"weekday_feeding.csv","feeding_matches.csv","feeding.csv","enclosures.csv","observations.csv", "country_labels.csv", "care_intervals.csv"})}
     ids = set()
     for key, rows in tables.items():
         if key in ("observations", "country_labels", "care_intervals"):
@@ -88,7 +88,7 @@ def explorer(payload, old, records, index):
             -63 <= float(r["latitude"]) <= 87 and r["source_url"].startswith("https://raw.githubusercontent.com/nvkelso/")
             for r in labels.values()), "Missing or invalid map point")
     cases = index(tables["rescues"], "record_id")
-    require(len(cases) == 20 and not any(r["duration_days"] for r in cases.values()),
+    require(len(cases) == 23 and not any(r["duration_days"] for r in cases.values()),
             "No verified exact rehabilitation days in this release")
     evidence = {**index(tables["care"], "record_id"), **index(tables["observations"], "observation_id")}
     index(tables["feeding"],"species","subject")
@@ -98,7 +98,7 @@ def explorer(payload, old, records, index):
     for table in ("feeding", "enclosures", "care_intervals", "country_labels"):
         prior = records(old[table+".csv"])
         require(tables[table][:len(prior)] == prior, "Prior evidence changed")
-    require(len(tables["feeding"]) == 123 and len(tables["enclosures"]) == 64, "Incomplete care tables")
+    require(len(tables["feeding"]) == 123 and len(tables["enclosures"]) == 68, "Incomplete care tables")
     for r in tables["feeding"]:
         if r["prior_record_id"]:
             prior = evidence[r["prior_record_id"]]
@@ -111,8 +111,15 @@ def explorer(payload, old, records, index):
         require(parent["species"]==r["species"] and parent["source_url"] != r["source_url"]
                 and not any((f["species"],f["subject"])==(r["species"],r["subject"]) for f in by_feed.values()),
                 "Duplicate or mismatched annual feeding evidence")
+    week = index(tables["weekday_feeding"],"feeding_id","weekday")
+    require(len(week)==40, "Missing weekday entries")
+    for r in week.values():
+        parent = by_feed[r["feeding_id"]]
+        require(r["species"]==parent["species"] and r["source_url"]==parent["source_url"]
+                and (r["component"]=="fast") == (not r["food"] and not r["portion"]),
+                "Incorrect feeding rotation")
     periods = index(tables["care_intervals"], "record_id")
-    require(len(periods) == 26 and len(tables["care"]) == 85, "Missing care evidence")
+    require(len(periods) == 28 and len(tables["care"]) == 87, "Missing care evidence")
     for key, row in periods.items():
         parent = evidence[key]
         require(row["source_url"] == parent["source_url"] and
