@@ -1,0 +1,7 @@
+name = "vantara-open-data"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-19"
+[[d1_databases]]
+binding = "COUNTS"
+database_name = "vantara-page-counts"
+database_id = "3a175d94-3d8b-44b2-9ab7-7505a71152b5"

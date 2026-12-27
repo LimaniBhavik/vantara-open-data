@@ -1,32 +1,81 @@
-const input=document.querySelector('.field input')
-if(input) input.oninput=()=>{
- let n=0
- for(const a of document.querySelectorAll('.cards a')){
-  a.hidden=!a.textContent.toLowerCase().includes(input.value.trim().toLowerCase())
-  if(!a.hidden)n++
+(()=>{
+const root=document.querySelector('.finder')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+if(root){
+ const input=root.querySelector('input'), grid=root.querySelector('.tiles'),status=root.querySelector('output')
+ const more=root.querySelector('button'), preview=root.dataset.mode==='preview'
+ let all=[],limit=preview?4:12
+ const render=()=>{
+  const words=input.value.toLowerCase().trim().split(/\s+/)
+  const found=all.filter(r=>words.every(w=>(r[1]+' '+r[2]).toLowerCase().includes(w)))
+  status.textContent=found.length?('Showing '+Math.min(limit,found.length)+' of '+found.length):'No match. Try a shorter name.'
+  grid.replaceChildren()
+  for(const [slug,name,latin,count,icon,photo] of found.slice(0,limit)){
+   const a=document.createElement('a')
+   a.href='/species/'+slug
+   const visual=document.createElement('div')
+   visual.className='visual'
+   visual.textContent=icon
+   if(photo){
+    const image=new Image()
+    image.alt=name
+    image.loading='lazy'
+    image.decoding='async'
+    image.referrerPolicy='no-referrer'
+    image.onerror=()=>image.remove()
+    image.onload=()=>image.classList.add('ready')
+    image.src=photo[2]
+    visual.append(image)
+   }
+   a.append(visual)
+   for(const [tag,value] of [['b',name],['i',latin],['span',count+' · 2024–25 closing'],['small',photo?photo[4]+' · '+photo[5]:'Group icon · photo unverified']]){
+    const el=document.createElement(tag);el.textContent=value;a.append(el)
+   }
+   grid.append(a)
+  }
+  if(preview)root.querySelector('.see-all').href='/species?q='+encodeURIComponent(input.value)
+  more.hidden=preview||limit>=found.length
  }
- document.querySelector('output').textContent=n+' records'
+ input.oninput=()=>{limit=preview?4:12;render()}
+ more.onclick=()=>{limit+=12;render()}
+ if(!preview)input.value=new URLSearchParams(location.search).get('q')||''
+ const io=new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting)return
+  io.disconnect()
+  fetch('/profiles.json').then(r=>r.json()).then(rows=>{all=rows;render()}).catch(()=>status.textContent='Directory unavailable. Reload to retry.')
+ },{rootMargin:'500px'})
+ io.observe(root)
 }
-const taxon=document.querySelector('#taxon')?.textContent
-if(taxon && /^[A-Z][a-z]+ [a-z]+$/.test(taxon)){
- fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(taxon.replace(' ','_')))
- .then(r=>r.json()).then(d=>{
- const url=d.thumbnail?.source
- if(!url?.startsWith('https://upload.wikimedia.org/wikipedia/commons/thumb/') || !d.extract?.includes(taxon))return
- const img=new Image(), credit=document.createElement('a')
- credit.href='https://commons.wikimedia.org/wiki/File:'+url.split('/').at(-2)
- credit.textContent='Reference image · author & licence ↗'
- img.alt=taxon+' · Wikimedia reference image'
- img.onload=()=>document.querySelector('figure').replaceChildren(img,credit)
- img.src=url
- }).catch(()=>{})
-}
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+if(!reduced){
  const once=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
- if(!isIntersecting)return
- target.animate([{opacity:.45,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:480,easing:'ease-out'})
- target.querySelectorAll('progress').forEach(el=>el.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:700}))
- once.unobserve(target)
+  if(!isIntersecting)return
+  target.animate([{opacity:.5,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:440,easing:'ease-out'})
+  target.querySelectorAll('progress').forEach(el=>el.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:680}))
+  once.unobserve(target)
  }))
- document.querySelectorAll('section, .field header').forEach(el=>once.observe(el))
+ document.querySelectorAll('section, .field header,h1,h2').forEach(el=>once.observe(el))
+}
+const panel=document.createElement('aside')
+panel.className='usage'
+panel.innerHTML='<label><input type="checkbox"> Share anonymous page counts</label> <small>Optional · sends only the page category to a daily counter. Totals go to a private Kaggle dataset. Your choice stays on this device.</small>'
+document.body.append(panel)
+const toggle=panel.querySelector('input')
+const blocked=navigator.globalPrivacyControl||navigator.doNotTrack==='1'
+toggle.disabled=!!blocked
+let sent=false
+function count(){
+ if(sent||blocked||!toggle.checked)return
+ sent=true
+ const p=location.pathname
+ const group=p.startsWith('/species/')?'profile':p.startsWith('/species')?'atlas':p.startsWith('/organizations')?'organisations':'home'
+ fetch('/count',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'X-Page-Group':group},keepalive:true}).catch(()=>{})
+}
+try{toggle.checked=!blocked&&localStorage.getItem('shareCounts')==='yes'}catch{}
+toggle.onchange=()=>{try{localStorage.setItem('shareCounts',toggle.checked?'yes':'no')}catch{}count()}
+count()
+})()
+for(const photo of document.querySelectorAll('figure img[referrerpolicy]')){
+ const missing=()=>{photo.replaceWith(document.createTextNode('Reference photo unavailable · '))}
+ if(photo.complete&&!photo.naturalWidth)missing()
+ else photo.addEventListener('error',missing,{once:true})
 }

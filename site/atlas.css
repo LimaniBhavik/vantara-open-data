@@ -20,3 +20,42 @@ a.atlas-link{color:#fff;display:flex;margin:18px auto;width:min(92%,1110px);font
 .field .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px}
 .cards a{padding:16px;background:#eef4ea;border-radius:12px;text-decoration:none}
 .cards a:hover,.cards a:focus{background:#d4ecbd}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.finder{width:min(1180px,92%);margin:2.4rem auto;padding:clamp(18px,3vw,42px);background:linear-gradient(120deg,#eef3e4,#eff5f1);border:1px solid #d9e4d6;border-radius:26px;color:#123e31}
+.field .finder{width:100%;padding:clamp(12px,2vw,26px)}
+.finder h2,.field .finder h2{font:clamp(32px,4vw,54px)/1.1 Georgia;margin:8px 0 20px}
+.finder .kicker,.tiles span{font:650 12px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#41604d}
+.finder input[type=search]{display:block;width:100%;padding:16px 20px;border-radius:14px;border:1px solid #b8cbbc;background:white;font:16px system-ui;margin:10px 0}
+.finder output{display:block;font-size:14px;margin:14px 0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-height:68vh;overflow:auto;overscroll-behavior:contain}
+.tiles a{border-radius:16px;background:white;display:flex;flex-direction:column;overflow:hidden;text-decoration:none;color:#103d33;overflow-wrap:anywhere}
+.tiles a:focus-visible{outline-offset:-4px}
+.tiles a>*:not(div){margin:4px 14px}
+.tiles b{font:600 19px/1.2 system-ui}
+.tiles i{font:italic 16px Georgia}
+.tiles small{font:11px/1.4 system-ui;color:#455f54;padding-bottom:12px}
+.visual{position:relative;aspect-ratio:1.6;display:grid;place-items:center;font-size:46px;background:#d5e4d5;overflow:hidden;margin-bottom:12px}
+.visual img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0}
+.visual img.ready{opacity:1}
+.finder .see-all,.finder button{display:inline-block;background:#123e31;color:white;padding:14px 20px;text-decoration:none;border:0;border-radius:99px;margin-top:20px;font:600 15px system-ui}
+.field .directory{display:flex;align-items:center;gap:18px;flex-wrap:wrap;line-height:1.3}
+.directory a{display:flex;align-items:center;gap:6px;text-decoration:none;font-weight:600}
+.directory img{width:44px}
+.field figure{overflow-wrap:anywhere;font-size:13px}
+.field figure img{display:block;margin:auto}
+.usage{max-width:1120px;margin:24px auto;padding:20px;color:#365c4f;font:14px/1.6 system-ui;border-top:1px solid #bdd1c5}
+.usage label{font-weight:600;cursor:pointer}
+.usage input[type=checkbox]{width:auto;margin:0}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.field .directory{gap:12px}.directory a:first-child{width:100%}}
+@media(max-width:520px){.tiles{grid-template-columns:1fr}.finder{padding:16px}.tiles a{min-height:max-content}.field h1{font-size:34px}}
+@media(min-width:1700px){.field main,.wrap,.finder{width:min(84vw,1820px)}.field,.finder,.wrap{font-size:clamp(18px,1.1vw,26px)}.field figure{width:420px}.field .tiles{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){
+.visual img,.brand img,.directory img{transition:transform .45s,opacity .34s}
+.tiles a:hover img{transform:scale(1.045)}
+.directory a:hover img,.brand:hover img{transform:rotate(-8deg) scale(1.08)}
+.field figure img,.field figure span,.directory img,.brand img,.tiles a{display:block;animation:enterField .55s ease-out}
+@keyframes enterField{from{opacity:.35;transform:translateY(6px) scale(.97)}}
+}
+.site-header nav{flex-wrap:wrap}
+@media(max-width:480px){.site-header nav{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px}.site-header nav a{padding-block:5px}.site-header .nav-download{padding-inline:4px}.site-header{position:static}.finder input[type=search]{min-width:0}}

@@ -88,7 +88,7 @@ def explorer(payload, old, records, index):
             -63 <= float(r["latitude"]) <= 87 and r["source_url"].startswith("https://raw.githubusercontent.com/nvkelso/")
             for r in labels.values()), "Missing or invalid map point")
     cases = index(tables["rescues"], "record_id")
-    require(len(cases) == 24 and not any(r["duration_days"] for r in cases.values()),
+    require(len(cases) == 25 and not any(r["duration_days"] for r in cases.values()),
             "No verified exact rehabilitation days in this release")
     evidence = {**index(tables["care"], "record_id"), **index(tables["observations"], "observation_id")}
     index(tables["feeding"],"species","subject")
@@ -119,7 +119,7 @@ def explorer(payload, old, records, index):
                 and (r["component"]=="fast") == (not r["food"] and not r["portion"]),
                 "Incorrect feeding rotation")
     periods = index(tables["care_intervals"], "record_id")
-    require(len(periods) == 28 and len(tables["care"]) == 87, "Missing care evidence")
+    require(len(periods) == 28 and len(tables["care"]) == 89, "Missing care evidence")
     for key, row in periods.items():
         parent = evidence[key]
         require(row["source_url"] == parent["source_url"] and
