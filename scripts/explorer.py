@@ -88,7 +88,7 @@ def explorer(payload, old, records, index):
             -63 <= float(r["latitude"]) <= 87 and r["source_url"].startswith("https://raw.githubusercontent.com/nvkelso/")
             for r in labels.values()), "Missing or invalid map point")
     cases = index(tables["rescues"], "record_id")
-    require(len(cases) == 31 and not any(r["duration_days"] for r in cases.values()),
+    require(len(cases) == 33 and not any(r["duration_days"] for r in cases.values()),
             "No verified exact rehabilitation days in this release")
     evidence = {**index(tables["care"], "record_id"), **index(tables["observations"], "observation_id")}
     index(tables["feeding"],"species","subject")

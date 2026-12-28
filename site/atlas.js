@@ -31,14 +31,72 @@ if(panels.length){
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 if(root){
  const input=root.querySelector('input'), grid=root.querySelector('.tiles'),status=root.querySelector('output')
- const more=root.querySelector('button'), preview=root.dataset.mode==='preview'
- let all=[],limit=preview?4:12
+ const preview=root.dataset.mode==='preview', size=preview?4:10
+ const params=new URLSearchParams(location.search)
+ let all=[],page=Math.max(1,parseInt(params.get('page'),10)||1)
+ const toolbar=document.createElement('div')
+ toolbar.className='atlas-tools'
+ status.before(toolbar)
+ toolbar.append(status)
+ const pager=document.createElement('nav')
+ pager.setAttribute('aria-label','Species pages')
+ pager.className='atlas-pages'
+ grid.after(pager)
+ const button=(label,action,parent)=>{
+  const b=document.createElement('button')
+  b.type='button';b.textContent=label;b.onclick=action;parent.append(b)
+  return b
+ }
+ const view=mode=>{
+  grid.dataset.view=mode
+  for(const b of toolbar.querySelectorAll('button')) b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
+  if(!preview){
+   params.set('view',mode)
+   history.replaceState(null,'','?'+params)
+  }
+ }
+ if(!preview){
+  input.value=params.get('q')||''
+  for(const mode of ['grid','list']){
+   const b=button(mode==='grid'?'Grid':'List',()=>view(mode),toolbar)
+   b.dataset.mode=mode
+  }
+  view(params.get('view')==='list'?'list':'grid')
+ }
+ const go=n=>{
+  page=n;render()
+  status.tabIndex=-1
+  status.focus({preventScroll:true})
+  toolbar.scrollIntoView({block:'start'})
+ }
  const render=()=>{
   const words=input.value.toLowerCase().trim().split(/\s+/)
   const found=all.filter(r=>words.every(w=>(r[1]+' '+r[2]+' '+(r[6]||'')).toLowerCase().includes(w)))
-  status.textContent=found.length?('Showing '+Math.min(limit,found.length)+' of '+found.length):'No match. Try a shorter name.'
+  const pages=Math.max(1,Math.ceil(found.length/size))
+  page=preview?1:Math.min(page,pages)
+  const start=(page-1)*size
+  status.textContent=found.length?('Showing '+(start+1)+'–'+Math.min(start+size,found.length)+' of '+found.length):'No match. Try a shorter name.'
+  pager.replaceChildren()
+  pager.hidden=preview||pages<2
+  if(!preview){
+   params.set('page',page)
+   if(input.value)params.set('q',input.value)
+   else params.delete('q')
+   history.replaceState(null,'','?'+params)
+   button('‹ Prev',()=>go(page-1),pager).disabled=page===1
+   let last=0
+   for(let n=1;n<=pages;n++){
+    if(n!==1&&n!==pages&&Math.abs(page-n)>1)continue
+    if(last&&last+1<n)pager.append('…')
+    const b=button(n,()=>go(n),pager)
+    b.setAttribute('aria-label','Page '+n)
+    if(n===page)b.setAttribute('aria-current','page')
+    last=n
+   }
+   button('Next ›',()=>go(page+1),pager).disabled=page===pages
+  }
   grid.replaceChildren()
-  for(const [slug,name,latin,count,icon,photo,matched] of found.slice(0,limit)){
+  for(const [slug,name,latin,count,icon,photo,matched] of found.slice(start,start+size)){
    const a=document.createElement('a')
    a.href='/species/'+slug
    const visual=document.createElement('div')
@@ -59,14 +117,17 @@ if(root){
    for(const [tag,value] of [['b',name],['i',matched&&matched!==latin?latin+' · '+matched:latin],['span',count+' · 2024–25 closing'],['small',photo?photo[4]+' · '+photo[5]:'Original illustration']]){
     const el=document.createElement(tag);el.textContent=value;a.append(el)
    }
+   if(!preview){
+    const link=document.createElement('strong')
+    link.textContent='View profile →'
+    a.append(link)
+    a.style.setProperty('--animal',JSON.stringify(icon))
+   }
    grid.append(a)
   }
   if(preview)root.querySelector('.see-all').href='/species?q='+encodeURIComponent(input.value)
-  more.hidden=preview||limit>=found.length
  }
- input.oninput=()=>{limit=preview?4:12;render()}
- more.onclick=()=>{limit+=12;render()}
- if(!preview)input.value=new URLSearchParams(location.search).get('q')||''
+ input.oninput=()=>{page=1;render()}
  const io=new IntersectionObserver(([entry])=>{
   if(!entry.isIntersecting)return
   io.disconnect()

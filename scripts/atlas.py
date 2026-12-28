@@ -11,7 +11,7 @@ def finder(preview):
     return f"""<section class="finder" data-mode="{mode}"><div class="kicker">887 profiles · 1,381 annual records</div><h2>Species profiles</h2>
     <input type="search" aria-label="Find species" placeholder="Search by common or scientific name">
     <output aria-live="polite">Loading profiles…</output><div class="tiles" tabindex="0"></div>
-    <button hidden>Show 12 more</button>{link}<p>869 reference photos · 18 illustration-only profiles. <a href="/data/v1.4.0/photo_index.csv" download>Download image sources ↓</a> · <a href="/subjects.html">Browse care subjects and groups</a></p></section>"""
+    {link}<p>876 reference photos · 11 illustration-only profiles. <a href="/data/v1.5.0/photo_index.csv" download>Download image sources ↓</a> · <a href="/subjects.html">Browse care subjects and groups</a></p></section>"""
 
 
 def atlas(files, records):
@@ -27,7 +27,7 @@ def atlas(files, records):
         return (f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Vantara Open Data</title><link href="/atlas.css" rel="stylesheet"><script defer src="/atlas.js"></script>
 <body class="field"><main><nav class="directory" aria-label="Main navigation"><a href="/"><img src="/assets/tiger.svg" alt="">Vantara Open Data</a><a href="/species">Species</a><a href="/#inventory">Charts</a><a href="/#countries">Map</a><a href="/#updates">Updates</a><a href="/#sources">Sources</a><a href="/#download">Download ↓</a></nav>
-{body}<footer>Independent project · v1.4 · Sources credited beside each entry. Thanks to <a href="https://vantara.in/en">Vantara</a>, GZRRC, <a href="https://cza.nic.in/">CZA</a> and the cited researchers. <a href="/data/v1.4.0/LICENSE.md">Credits &amp; licensing</a></footer></main></body></html>''').encode()
+{body}<footer>Independent project · v1.5 · Sources credited beside each entry. Thanks to <a href="https://vantara.in/en">Vantara</a>, GZRRC, <a href="https://cza.nic.in/">CZA</a> and the cited researchers. <a href="/data/v1.5.0/LICENSE.md">Credits &amp; licensing</a></footer></main></body></html>''').encode()
     credits={r['series_id']:r for r in data['photo_index']}
     assert len(credits)==len(data['photo_index'])==887 and credits.keys()==groups.keys()
     subjects=evidence(data)
@@ -56,7 +56,7 @@ def atlas(files, records):
             match='https://www.wikidata.org/wiki/'+code if code.startswith('Q') else 'https://www.inaturalist.org/taxa/'+code[1:]
             if code.startswith('C'):
                 match=credit['taxon_url']
-                assert match.startswith('https://commons.wikimedia.org/wiki/Category:')
+                assert match==source or match.startswith('https://commons.wikimedia.org/wiki/Category:')
             terms=terms if terms.startswith('https://creativecommons.org/') else source
             portrait=f'<img src="{e(url)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="{e(credit["photo_taxon"])} reference image"><a href="{e(source)}">Image ↗</a> · {e(author)} · <a href="{e(terms)}">{e(license)}</a> · <a href="{match}">Taxon ↗</a>'
             if credit['photo_taxon']!=taxon:

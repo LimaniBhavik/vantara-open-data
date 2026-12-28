@@ -102,3 +102,43 @@ a.atlas-link{color:#fff;display:flex;margin:18px auto;width:min(92%,1110px);font
 .field .jump{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
 .field .jump a{background:#e0ecdd;padding:9px 13px;border-radius:20px;font:600 14px system-ui;text-decoration:none}
 @media(max-width:550px){.field .evidence-panel{padding:16px}.field dl{display:block}.field dd{padding-bottom:10px}.field .well{padding-right:3px}}
+/* Atlas layout follows available CSS pixels, including zoomed displays. */
+.field main:has(.finder){width:min(95%,2200px)}
+.field .finder{margin:1rem auto;background:#eaf0e6}
+.atlas-tools,.field .atlas-pages{display:flex;flex-wrap:wrap;align-items:center;gap:6px;scroll-margin-top:1rem}
+.atlas-tools output{margin-right:auto;font-weight:600}
+.field .atlas-pages{justify-content:center;padding:24px 0 8px}
+.field .finder button{cursor:pointer;padding:0 .85em;min-width:44px;min-height:44px;margin:0;color:#174739;background:white;border:1px solid #bdd2c5;font-size:clamp(14px,1vw,22px)}
+.field .finder button:is([aria-pressed=true],[aria-current],:hover:enabled){background:#124739;color:white}
+.field .finder button:disabled{opacity:.55;cursor:default}
+.atlas-tools button:before{content:"▦";margin-right:.4em;font-size:1.2em}
+.atlas-tools button[data-mode=list]:before{content:"☰"}
+.field .tiles{max-height:none;overflow:visible;margin-top:14px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.field .tiles a{display:flex;box-shadow:0 2px 6px #103d3310;border:1px solid #d5e3d7}
+.field .tiles a:hover{border-color:#438265}
+.field .tiles b{font-size:clamp(17px,1.24vw,31px)}
+.field .tiles i{font-size:clamp(15px,1vw,24px)}
+.field .tiles span,.field .tiles small{font-size:clamp(12px,.85vw,19px);letter-spacing:.025em}
+.field .tiles strong{margin-top:auto;padding:12px 0;border-top:1px solid #d5e3d7;color:#12614d;font-size:clamp(14px,1vw,24px)}
+.field .tiles b:before{content:var(--animal);margin-right:.4em}
+.field .tiles[data-view=list]{grid-template-columns:1fr;gap:10px}
+.field .tiles[data-view=list] a{display:grid;grid-template-columns:clamp(110px,13vw,250px) minmax(0,1fr) minmax(150px,20%) auto;align-items:center;padding:10px}
+.tiles[data-view=list] .visual{grid-area:1/1/4/2;aspect-ratio:1.45;margin:0;border-radius:10px}
+.tiles[data-view=list] b,.tiles[data-view=list] i,.tiles[data-view=list] small{grid-column:2;padding:0}
+.tiles[data-view=list] span{grid-area:1/3/4/4}
+.field .tiles[data-view=list] strong{grid-area:1/4/4/5;margin:auto 10px;border:0}
+@media(max-width:1180px){.field .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){
+ .field .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .field .tiles[data-view=list] a{grid-template-columns:26% minmax(0,1fr)}
+ .tiles[data-view=list] .visual{grid-area:1/1/6/2;aspect-ratio:1}
+ .field .tiles[data-view=list] :is(span,strong){grid-area:auto/2;margin:4px 14px;padding:0}
+}
+@media(max-width:540px){
+ .field .tiles{grid-template-columns:1fr}
+ .atlas-tools output{width:100%}
+ .field .atlas-pages{gap:4px}
+ .field .atlas-pages button{min-width:32px;padding:0 7px}
+ .field .tiles[data-view=list] a{padding:7px}
+}
+@media(min-width:1900px){.atlas-tools output,.field .finder input[type=search]{font-size:clamp(20px,1vw,30px)}}
