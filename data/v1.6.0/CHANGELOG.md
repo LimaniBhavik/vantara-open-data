@@ -1,0 +1,119 @@
+## Version 1.6.0 · 28 December 2026
+
+- [Shyamu](https://www.freepressjournal.in/indore/after-nine-years-in-ujjains-mahakal-processions-elephant-shyamu-moves-to-vantara-in-gujarat-for-treatment) travelled on 13 November 2026. [Leelavati](https://cms.vantara.in/uploads/Coffee_Table_Book_Oct_26_ed7e045946.pdf#page=22) brings the welfare and rescue index to 34 accounts, 27 mapped. No full rehabilitation duration was verified.
+- [Infant baboon intake and food frequency](https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2026.1885581/full) refine FEED120 and FEED126. [Leopard facility corridor width](https://cms.vantara.in/uploads/Innovation_in_Zoo_Designing_76bb56e9c5.pdf#page=6) is excluded from animal floor area.
+- 878 of 887 inventory profiles have photo references. Nine retain illustrations. The latest verified GZRRC annual report remains 2024–25.
+- Corrected the documentation total to 1,381 species-year rows. Inventory values are unchanged.
+
+## Version 1.5.0 · 28 December 2026
+
+- 33 rescue and welfare accounts include [Shyamu in India](https://www.freepressjournal.in/indore/after-nine-years-in-ujjains-mahakal-processions-elephant-shyamu-moves-to-vantara-in-gujarat-for-treatment) and [Bahadur](https://www.deccanchronicle.com/lifestyle/environment/the-gentle-giants-of-vantara-the-stories-of-gauri-bahadur-madhuri-joymotis-rescue-rehabilitation-1982113). 27 have a documented country. Six remain unmapped.
+- Seven new Commons references cover 876 of 887 profiles. The milk snake reference is species-level. Photos illustrate named taxa and do not identify individuals or confirm subspecies in the inventory.
+- The latest verified annual report remains 2024–25. No new complete rehabilitation stays, measured rations or floor areas were confirmed.
+
+## Version 1.4.0 · 27 December 2026
+
+- [Gauri in Rajasthan](https://www.tribuneindia.com/news/india/vantara-unveils-edutainment-videos-to-make-a-difference-in-wildlife-preservation/) and [Rosie, Ari and Pedro](https://cms.vantara.in/uploads/Coffee_Table_Book_Oct_26_ed7e045946.pdf) bring the total to 31 rescue and transfer accounts. Only 26 are mapped. Country is missing for five. No exact complete rehabilitation interval was verified.
+- [Baboon formula feeding](https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2026.1885581/full) precedes the transition foods already listed. [Leopard enclosure dimensions](https://cms.vantara.in/uploads/Innovation_in_Zoo_Designing_76bb56e9c5.pdf#page=4) distinguish cover height from floor area.
+- The photo index covers 869 inventory labels. Separate series may point to the same taxon. Reference images may differ in colour, age or population. They do not establish individual identity. All images retain their original licences.
+- The newest verified GZRRC annual filing is 2024–25.
+
+## Version 1.3.0 · 27 December 2026
+
+- [Malti (RES027)](https://www.petaindia.com/blog/victory-abused-amer-fort-elephant-malti-sent-to-a-sanctuary-for-rehabilitation-following-vigorous-peta-india-campaign/) adds one Indian welfare transfer. The map covers 25 of 27 accounts across seven countries. Exact full rehabilitation times remain unavailable.
+- [Madhuri at Nandani](https://indianexpress.com/article/cities/pune/madhuris-nandani-satellite-rehab-centre-likely-in-six-eight-months-vantara-ceo-10876154/) adds one post-return menu and a proposed six-acre site. No new occupied Jamnagar floor area was verified.
+- [Times of Vantara](https://cms.vantara.in/uploads/TIMES_OF_VANTARA_Apr_Jun_26_11mb_1da384ab38.pdf#page=13) describes three seal pools with a combined 276 m³ capacity. The giant otter fish intake figure on PDF page 10 is a general upper bound.
+- photo_index.csv links 856 reference photos and 31 illustration-only profiles. Names are matched using taxonomic records. The original inventory is unchanged. Image licences are separate. No photograph is distributed in this archive.
+- The latest verified inventory remains 2024–25.
+
+## Version 1.2.1 · 27 December 2026
+
+[RES026](https://www.petaindia.com/blog/after-killing-of-mahout-iskcon-mayapur-elephants-sent-to-vantara-for-rehabilitation-following-peta-india-campaign/) adds one Indian welfare transfer involving Bishnupriya and Lakshmipriya from Mayapur. There are 26 rescue and transfer accounts, including 24 with known rescue countries across seven countries. The reporting date is not a rehabilitation endpoint.
+
+## Version 1.2.0 · 27 December 2026
+
+[Times of Vantara, April–June 2026, PDF pp. 12–13](https://cms.vantara.in/uploads/TIMES_OF_VANTARA_Apr_Jun_26_11mb_1da384ab38.pdf#page=13) documents a Cape fur seal diet (FEED124) and a 574 m² paddock within a 3,800 m² campus (SPACE069–070). Kalu's soft diet was already recorded. The annual inventory still ends in 2024–25. No verified new rescue country or full rehabilitation interval was identified.
+
+[Explore the illustrated atlas](https://vantara-open-data.pages.dev/species). Images and motion graphics are website features and excluded from the tabular data.
+
+## Version 1.1.0 · 27 December 2026
+
+RES025 documents Anna the jaguar. The rescue map includes 23 of 25 accounts. The source countries for Anna and David remain unknown. CARE113 and CARE114 describe Mohini before rescue in Jammu. These observations do not describe care at Vantara. No exact full rehabilitation interval was verified. The latest annual filing found covers 2024–25.
+
+[Search the species atlas](https://vantara-open-data.pages.dev/species). Reference photographs are separately credited on the website and excluded from this dataset and its licence.
+
+## Version 1.0.0 · 27 December 2026
+
+[Browse 887 species profiles](https://vantara-open-data.pages.dev/species) or join species_year.csv by series_id and year. Use source_id to locate the annual filing. Compare closing inventory with historical feeding and space records by checking the species label and facility. Missing values are unknown. Planned space is not a welfare standard.
+
+RES024 adds one Indian welfare transfer involving 20 captive elephants. The 24 accounts include group events. Exact full rehabilitation days remain unavailable. The last verified annual inventory covers 2024–25.
+
+## Version 0.9.0 · 27 December 2026
+
+- The annual report filter still lists 2024–25 as the latest GZRRC year. No inventory values were extrapolated.
+- RES021–023 add three Indian accounts involving elephants and reptiles. Pune dates conflict with the filing year. Mumbai and Pune refer to the agencies credited with rescue, without a claim about the original country of the animals.
+- CARE111 is an unspecified number of weeks before transfer. CARE112 records a strict lower bound (more than 28 days) for quarantine in Germany. Neither establishes complete rehabilitation.
+- **weekday_feeding.csv** expands six 2021–22 schedules into 40 day entries. Join feeding_id to feeding.csv record_id. Each entry describes a component, not total intake. Only the leopard has an explicit Saturday fast. Sunday is unreported for the two canids. Do not add these rows to the parent counts.
+- SPACE065–068 are four category averages in a planning table with zero current stock. They are excluded from the reported animal spaces filter.
+
+## Version 0.8.0 · 22 December 2026
+
+Vantara’s annual report listing still ends at 2024–25. No 2025–26 GZRRC inventory was verified.
+
+- RES019 is a reported Indian seizure and transfer. CARE110 is an upper bound on transfer time. It cannot establish rehabilitation duration. RES020 gives Eastern Europe only. Nineteen of twenty accounts have a named rescue country.
+- FEED123 and SPACE052 describe one leopard study. Twelve further averages from the master plan are planning figures. We excluded apparent conflicts, including a rhinoceros average that exceeds the facility footprint.
+- **feeding_matches.csv** links 16 additional year citations to schedules with matching food groups and amounts. Join feeding_id to feeding.csv record_id to recover the schedule. The match refers to reported facts and does not imply identical wording or actual consumption. Count matches only for year coverage.
+
+## Version 0.7.0 · 22 December 2026
+
+- The Vantara annual report filter still ends in 2024–25. We found no verified 2025–26 filing for GZRRC.
+- RES017 and RES018 cover Indian field interventions. A blank transfer origin means no verified movement. CARE108 and CARE109 record a field milestone and pre-transfer care. Neither measures complete rehabilitation.
+- FEED115–117 cover leopard rations, enrichment and training. FEED118–122 index five previously published food observations. Join on prior_record_id before combining tables to avoid duplicate counts.
+- SPACE038–051 add 14 selected category averages from the GZRRC master plan. We omitted zero-area entries and categories with multiple ambiguous rows within a facility. Keep facility and category together when comparing averages.
+
+## Version 0.6.0 · 22 December 2026
+
+The [annual report listing](https://vantara.in/en/resources?section-resource-list-tag=Annual+Report) still ends at 2024–25. The inventory remains unchanged.
+
+- RES015 documents Joymoti in India. RES016 records a foundation statement about work in Venezuela. No transfer from Venezuela is established.
+- CARE107 measures 706 elapsed days from rescue to repatriation, excluding the starting day. This includes care before Vantara and ends before rehabilitation was complete. It overlaps CARE090.
+- FEED111–114 describe four parts of one elephant menu. The source gives no quantity for green fodder. Do not infer a total daily ration.
+- SPACE025–034 record selected average enclosure areas from the GZRRC master plan, including quarantine. These averages may cover spaces described elsewhere. SPACE035–037 are proposed components. No current occupancy or regulatory minimum can be inferred.
+
+# v0.5.0 · 22 December 2026
+
+Added five rescue accounts and six timing records. Bahrain was the rescue location and the UAE provided temporary shelter. The marmoset and elephant studies identify the Jamnagar Trust separately from GZRRC. CARE102 reports healing within 14 days. CARE105 measures elapsed time between tests. Study windows do not establish lengths of stay.
+
+- **feeding.csv** gives 110 historical feeding observations. Read portion with frequency and context. Missing quantities remain unknown. These records cannot establish a complete current diet plan.
+- **enclosures.csv** distinguishes 12 reported animal spaces, five facility footprints and seven proposed aviary designs. Areas can overlap. Floor areas use the first two dimensions, rounded to square feet at 43,560 per acre or 10.76391 per square metre. Keep the precision of the original measurement.
+- Use prior_record_id to identify overlapping evidence before combining tables. Each row cites its source and locator. These are descriptions of reported practice only.
+
+# Change history
+
+## 0.4.0 · 21 December 2026
+
+- Recovered all 25 previously missing bird rows from the archived national inventory. Rechecked all 882 source rows. Retained the exclusion of white rhinoceros entry 468.
+- Matched 17 scientific labels to the printed PDF. Their record_id stays fixed and series_id follows the updated spelling. Added an archive link, revised coverage and noted movement discrepancies.
+- Added five rescue or welfare-transfer cases and 45 care facts. Added a time index and map positions. Earlier study, source and acquisition files remain byte-identical.
+- Reviewed Vantara’s annual reports and CZA indexes. A 2025–26 GZRRC filing is still unverified.
+
+## 0.3.0 · 21 December 2026
+
+- Added 1,356 species-year records, six report references, four rescue cases, 50 acquisition examples and 30 care observations. Published interactive charts and kept both earlier downloads available.
+- Recovered the 2022–23 filing and compared its rows with CZA. Flagged 2020–21 dates and 2024–25 coverage. See README.md for excluded duplicates and conflicts.
+- Retained all 34 observations and the five-source register byte for byte. New records have their own identifiers. Gaps in the CARE sequence reflect overlap with rescue events.
+
+## 0.2.0 · 20 December 2026
+
+- Retained OBS011–OBS015 and their original collection dates. All five values matched the source. Replaced the brittle paragraph number for OBS015 with the annual assessment description in Study population.
+- Added OBS101–OBS129 from SRC101–SRC104. These cover a second tiger study, three individual cases and the group settings described in two papers.
+- Added review dates, verification status, DOI, PMC and Crossmark fields. Each paper occurs once. Source discovery is separate from review.
+- Retained the five original IDs and the Kaggle dataset address. Missing IDs are intentional.
+
+## 0.1.0 · 19 December 2026
+
+Five observations from the tiger annual health assessment study, preserved in Kaggle version 1.
+
+## Evidence for institutions
+
+**institutions.csv** records relationships, milestones, services and reported areas. Publication dates and review dates are separate. The diagram shows affiliations and operational roles only. Footprints can overlap. The court’s December 2026 judgment refers to SC79 Doc. 6.3.4. We withheld unverified CITES code totals, export routes, legal classifications, individual care protocols and present-day staffing claims. The species inventory preserves report labels without inferring conservation status or rescue history. Historical press accounts remain attributed to their publishers. The source documents retain their original rights.
