@@ -1,5 +1,33 @@
 (()=>{
 const root=document.querySelector('.finder')
+const seed=[...location.pathname.replace(/\.html$/,'')].reduce((n,c)=>Math.imul(n^c.charCodeAt(0),16777619)>>>0,2166136261)
+const search=document.querySelector('#subject-search')
+if(search){
+ const cards=[...document.querySelectorAll('.cards a')]
+ search.oninput=()=>{
+  let n=0
+  for(const a of cards){
+   a.hidden=!a.textContent.toLowerCase().includes(search.value.trim().toLowerCase())
+   if(!a.hidden)n++
+  }
+  document.querySelector('output').textContent=n+' matching subjects'
+ }
+ search.oninput()
+}
+const panels=[...document.querySelectorAll('.evidence-panel')]
+if(panels.length){
+ const jump=document.createElement('nav')
+ jump.className='jump'
+ jump.setAttribute('aria-label','On this page')
+ panels.forEach((panel,i)=>{
+  panel.id='evidence-'+i
+  const a=document.createElement('a')
+  a.textContent=panel.querySelector('h2').firstChild.textContent.trim()
+  a.href='#'+panel.id
+  jump.append(a)
+ })
+ document.querySelector('.field header').after(jump)
+}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 if(root){
  const input=root.querySelector('input'), grid=root.querySelector('.tiles'),status=root.querySelector('output')
@@ -49,11 +77,13 @@ if(root){
 if(!reduced){
  const once=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
   if(!isIntersecting)return
-  target.animate([{opacity:.5,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:440,easing:'ease-out'})
+  const offset=(seed%5-2)*5
+  const initial=target.matches('article')?'translateY(10px)':('translate('+offset+'px,'+(8+seed%13)+'px)')
+  target.animate([{opacity:.48,transform:initial},{opacity:1,transform:'none'}],{duration:340+seed%210,easing:'ease-out'})
   target.querySelectorAll('progress').forEach(el=>el.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:680}))
   once.unobserve(target)
  }))
- document.querySelectorAll('section, .field header,h1,h2').forEach(el=>once.observe(el))
+ document.querySelectorAll('section, .field header,h1,h2, .evidence-panel article').forEach(el=>once.observe(el))
 }
 const panel=document.createElement('aside')
 panel.className='usage'
@@ -67,7 +97,7 @@ function count(){
  if(sent||blocked||!toggle.checked)return
  sent=true
  const p=location.pathname
- const group=p.startsWith('/species/')?'profile':p.startsWith('/species')?'atlas':p.startsWith('/organizations')?'organisations':'home'
+ const group=(p.startsWith('/species/')||p.startsWith('/subjects/'))?'profile':(p.startsWith('/species')||p.startsWith('/subjects'))?'atlas':p.startsWith('/organizations')?'organisations':'home'
  fetch('/count',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'X-Page-Group':group},keepalive:true}).catch(()=>{})
 }
 try{toggle.checked=!blocked&&localStorage.getItem('shareCounts')==='yes'}catch{}
@@ -88,13 +118,26 @@ for(const photo of document.querySelectorAll('figure img[referrerpolicy]')){
  const motion=document.querySelector('.motion')
  if(!motion)return
  const button=motion.querySelector('button')
+ const rhythm=[...location.pathname.replace(/\.html$/,'')].reduce((v,c)=>Math.imul(v^c.charCodeAt(0),16777619)>>>0,2166136261)
+ motion.dataset.rhythm=String(rhythm)
  let timer
  function play(on){
   clearTimeout(timer)
   motion.classList.toggle('playing',on)
   button.textContent=on?'Stop movement':'Play movement'
   button.setAttribute('aria-pressed',String(on))
-  if(on)timer=setTimeout(()=>play(false),4600)
+  if(on){
+   const cycles=new Map()
+   for(const animation of motion.getAnimations({subtree:true})){
+    const type=animation.animationName
+    const pair=type==='wild-step'?'feet':type
+    if(!cycles.has(pair))cycles.set(pair,((rhythm>>>cycles.size*4)%997)/997)
+    const variation=cycles.get(pair)
+    animation.playbackRate=.77+variation*.48
+    animation.currentTime=variation*300
+   }
+   timer=setTimeout(()=>play(false),4600)
+  }
  }
  button.onclick=()=>play(!motion.classList.contains('playing'))
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){

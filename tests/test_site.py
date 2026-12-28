@@ -17,8 +17,8 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = Path("data/v1.3.0")
-ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v1.3.0.zip")
+DATA = Path("data/v1.4.0")
+ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v1.4.0.zip")
 V04_DATA = Path("data/v0.4.0")
 V04_ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.4.0.zip")
 V03_DATA = Path("data/v0.3.0")
@@ -39,6 +39,7 @@ RELEASES = (
     (Path("data/v1.1.0"), Path("downloads/vantara-gzrrc-open-data-v1.1.0.zip"), "v11_files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (Path("data/v1.2.0"), Path("downloads/vantara-gzrrc-open-data-v1.2.0.zip"), "v12_files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (Path("data/v1.2.1"), Path("downloads/vantara-gzrrc-open-data-v1.2.1.zip"), "v13_files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
+    (Path("data/v1.3.0"), Path("downloads/vantara-gzrrc-open-data-v1.3.0.zip"), "v14_files", STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (DATA, ARCHIVE, "files", STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (Path("data/v0.8.0"), Path("downloads/vantara-gzrrc-open-data-v0.8.0.zip"), "v08_files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv"}),
     (Path("data/v0.7.0"), Path("downloads/vantara-gzrrc-open-data-v0.7.0.zip"), "v07_files", STUDY_FILES | NEW_TABLES),
@@ -62,6 +63,17 @@ with (ROOT/DATA/"species_year.csv").open() as stream:
 photos=json.loads((ROOT/'site/images.json').read_text())
 OUTPUTS.update(Path('art/'+p.stem+'.svg') for p in list(OUTPUTS) if p.parent==Path('species') and p.stem not in photos)
 OUTPUTS.update(map(Path, ["atlas.css","atlas.js","species.html","profiles.json","_routes.json"]))
+
+sys.path.insert(0,str(ROOT/"scripts"))
+import evidence
+def subject_outputs():
+    tables={}
+    for table in evidence.TABLES:
+        with (ROOT/DATA/(table+'.csv')).open() as stream:
+            tables[table]=list(csv.DictReader(stream))
+    return {Path('subjects/'+evidence.key(label)+'.html') for label in evidence.evidence(tables)}
+OUTPUTS.update(subject_outputs())
+OUTPUTS.add(Path('subjects.html'))
 
 class Page(HTMLParser):
     """Collect visible text and links separately for each evidence row and footer."""
@@ -157,7 +169,7 @@ class SiteTests(unittest.TestCase):
         self.build()
         self.build("--check")
         self.assertEqual({p.relative_to(self.dist) for p in self.dist.rglob("*") if p.is_file()}, OUTPUTS)
-        self.assertEqual(self.publication["version"], "1.3.0")
+        self.assertEqual(self.publication["version"], "1.4.0")
         for folder, download, key, files in RELEASES:
             with self.subTest(release=folder):
                 hashes = self.publication[key]
@@ -280,7 +292,7 @@ class SiteTests(unittest.TestCase):
 
     def test_country_gaps_and_repeated_feeds(self):
         cases = self.read_csv("rescues.csv")
-        self.assertEqual([r["subject"] for r in cases if not r["rescue_country"]],["David","Anna"])
+        self.assertEqual([r["subject"] for r in cases if not r["rescue_country"]],["David","Anna","Rosie","Ari","Pedro"])
         feeds = {r["record_id"]:r for r in self.read_csv("feeding.csv")}
         matches = self.read_csv("feeding_matches.csv")
         self.assertEqual(len(set(r["feeding_id"] for r in matches)),16)
@@ -375,7 +387,7 @@ class SiteTests(unittest.TestCase):
 
     def test_feeding_schedules_are_distinct_and_link_to_prior_food_evidence(self):
         rows = self.read_csv("feeding.csv")
-        self.assertCountEqual([r["record_id"] for r in rows], [f"FEED{n:03d}" for n in range(1, 126)])
+        self.assertCountEqual([r["record_id"] for r in rows], [f"FEED{n:03d}" for n in range(1, 127)])
         for keys in (("species", "subject"), ("species", "foods", "frequency", "portion")):
             with self.subTest(keys=keys):
                 distinct = {tuple(r[k].strip().casefold() for k in keys) for r in rows}

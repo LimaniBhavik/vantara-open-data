@@ -87,3 +87,18 @@ a.atlas-link{color:#fff;display:flex;margin:18px auto;width:min(92%,1110px);font
 .playing .calm .step,.playing .calm .back,.playing .calm .wing{animation-duration:.85s}
 .playing .calm .sway,.playing .calm .nod,.playing .calm .tail{animation-duration:1.45s}
 @media(max-width:600px){.field .menu-links{top:100%;max-height:60vh}}
+.evidence-panel h2{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.evidence-panel h2 small{font:600 13px system-ui;padding:6px 13px;border-radius:20px;background:#e7f1e6;color:#2f6151}
+.field .well{max-height:min(62vh,640px);scrollbar-gutter:stable;padding-right:8px;scrollbar-color:#6a9d85 #eff6ee}
+.evidence-panel article{content-visibility:auto;contain-intrinsic-size:auto 340px}
+.field .well article>small:first-child{color:#41745f;font-weight:600;margin-bottom:6px}
+.field dl{display:grid;grid-template-columns:minmax(112px,26%) minmax(0,1fr);margin:12px 0;font-size:.94em}
+.field dt,.field dd{margin:0;border-top:1px solid #edf1e9;padding:6px 10px}
+.field dt{color:#416354;font-weight:600;background:#f3f6ef}
+.field .well article>small:last-child{margin-top:10px}
+.field .well:focus-visible{outline:2px solid #3c765f}
+.field header a{color:#e5f4ca}
+.field .cards a[hidden]{display:none}
+.field .jump{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
+.field .jump a{background:#e0ecdd;padding:9px 13px;border-radius:20px;font:600 14px system-ui;text-decoration:none}
+@media(max-width:550px){.field .evidence-panel{padding:16px}.field dl{display:block}.field dd{padding-bottom:10px}.field .well{padding-right:3px}}
