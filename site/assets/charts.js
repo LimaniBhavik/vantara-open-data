@@ -342,7 +342,7 @@
         } else {
           const milestone = care_intervals.find(t => t.rescue_id === row.record_id);
           if (milestone) {
-            const caption = milestone.time_type === 'seizure_to_transfer' ? ' from seizure to transfer' : milestone.time_type === 'pre_transfer_care' ? ' of care before transfer' : ' to a field care milestone';
+            const caption = milestone.time_type === 'platform_habituation_duration' ? ' of platform adjustment' : milestone.time_type === 'seizure_to_transfer' ? ' from seizure to transfer' : milestone.time_type === 'pre_transfer_care' ? ' of care before transfer' : ' to a field care milestone';
             const link = element('a', !milestone.amount ? 'Observation before transfer · See timing ↓' : (milestone.precision === 'upper_bound' ? 'Within ' : '')+milestone.amount+' '+milestone.unit+caption+' · See timing ↓','wd-source');
             link.href = '#timing';
             article.append(link);
@@ -388,7 +388,7 @@
     const type = el('time-type'), species = el('time-species');
     const label = {
       pre_transfer_observation:'Observation before transfer', pre_transfer_quarantine:'Quarantine before transfer', seizure_to_transfer:'Seizure to transfer', field_care_milestone:'Field care milestone', pre_transfer_care:'Care before transfer', rescue_to_repatriation:'Rescue to repatriation', reported_stay:'Reported stay', follow_up:'Follow-up', observation_session:'Observation session',
-      behaviour_study:'Behaviour study', supported_housing:'Supported housing', housing_milestone:'Housing milestone',
+      platform_habituation_duration:'Adjustment to training platform', behaviour_study:'Behaviour study', supported_housing:'Supported housing', housing_milestone:'Housing milestone',
       pre_release_observation:'Pre-release observation', quarantine:'Quarantine', treatment:'Treatment'
     };
     for (const r of rows) label[r.time_type] ||= r.time_type.replaceAll("_"," ");

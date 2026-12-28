@@ -17,8 +17,8 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = Path("data/v1.6.0")
-ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v1.6.0.zip")
+DATA = Path("data/v1.7.0")
+ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v1.7.0.zip")
 V04_DATA = Path("data/v0.4.0")
 V04_ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.4.0.zip")
 V03_DATA = Path("data/v0.3.0")
@@ -42,6 +42,7 @@ RELEASES = (
     (Path("data/v1.3.0"), Path("downloads/vantara-gzrrc-open-data-v1.3.0.zip"), "v14_files", STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (Path("data/v1.4.0"), Path("downloads/vantara-gzrrc-open-data-v1.4.0.zip"), "v15_files", STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (Path("data/v1.5.0"), Path("downloads/vantara-gzrrc-open-data-v1.5.0.zip"), "v16_files", STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
+    (Path("data/v1.6.0"), Path("downloads/vantara-gzrrc-open-data-v1.6.0.zip"), "v17_files", STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (DATA, ARCHIVE, "files", STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (Path("data/v0.8.0"), Path("downloads/vantara-gzrrc-open-data-v0.8.0.zip"), "v08_files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv"}),
     (Path("data/v0.7.0"), Path("downloads/vantara-gzrrc-open-data-v0.7.0.zip"), "v07_files", STUDY_FILES | NEW_TABLES),
@@ -171,7 +172,7 @@ class SiteTests(unittest.TestCase):
         self.build()
         self.build("--check")
         self.assertEqual({p.relative_to(self.dist) for p in self.dist.rglob("*") if p.is_file()}, OUTPUTS)
-        self.assertEqual(self.publication["version"], "1.6.0")
+        self.assertEqual(self.publication["version"], "1.7.0")
         for folder, download, key, files in RELEASES:
             with self.subTest(release=folder):
                 hashes = self.publication[key]
@@ -291,6 +292,24 @@ class SiteTests(unittest.TestCase):
             row = intervals[key]
             self.assertEqual((row["rescue_id"],row["amount"],row["unit"]),(case,amount,unit))
             self.assertNotEqual(row["time_type"],"reported_stay")
+
+    def test_indian_leopard_cohort_and_group_housing(self):
+        cases = self.read_csv("rescues.csv")
+        self.assertEqual(sum(bool(r["rescue_country"]) for r in cases), 28)
+        cohort, = [r for r in cases if r["record_id"] == "RES035"]
+        self.assertEqual(cohort["rescue_country"], "India")
+        phase, = [r for r in self.read_csv("care_intervals.csv") if r["rescue_id"] == "RES035"]
+        self.assertEqual((phase["time_type"], phase["amount"], phase["unit"]),
+                         ("platform_habituation_duration", "15", "days"))
+        groups = [r for r in self.read_csv("care.csv") if r["metric"] == "housing_group_members"]
+        self.assertEqual(len(groups), 6)
+        animals = []
+        for i, row in enumerate(groups, 1):
+            animals.extend(row["value"].replace(" and ", ", ").split(", "))
+            self.assertIn("SPACE009" if i in (1, 3) else "SPACE010", row["context"])
+            self.assertIn("SPACE011" if i in (1, 3, 4) else "SPACE012", row["context"])
+        self.assertEqual(len(animals), 12)
+        self.assertEqual(len(set(animals)), 12)
 
     def test_country_gaps_and_repeated_feeds(self):
         cases = self.read_csv("rescues.csv")

@@ -88,7 +88,7 @@ def explorer(payload, old, records, index):
             -63 <= float(r["latitude"]) <= 87 and r["source_url"].startswith("https://raw.githubusercontent.com/nvkelso/")
             for r in labels.values()), "Missing or invalid map point")
     cases = index(tables["rescues"], "record_id")
-    require(len(cases) == 34 and not any(r["duration_days"] for r in cases.values()),
+    require(len(cases) == 35 and not any(r["duration_days"] for r in cases.values()),
             "No verified exact rehabilitation days in this release")
     evidence = {**index(tables["care"], "record_id"), **index(tables["observations"], "observation_id")}
     index(tables["feeding"],"species","subject")
@@ -103,6 +103,10 @@ def explorer(payload, old, records, index):
                 if row["record_id"] == "FEED120":
                     row.update(frequency="From week eight, fruit and vegetables three times daily, boiled chicken and eggs once daily (CARE011)",
                                checked_on="2026-12-28")
+                if row["record_id"] == "FEED117":
+                    row.update(context="Rewards were weighed as part of the diet, sometimes with extra meat. Habituation pieces measured about 2 × 2 cm. See CARE104 and RES035. This is not a daily ration.",
+                               source_url="https://cms.vantara.in/uploads/Positive_Reinforcement_Training_Improves_Behaviour_and_Welfare_of_Captive_Indian_Leopards_Panthera_pardus_fusca_6d4281c414.pdf#page=5",
+                               locator="PDF p. 5, Creating training conditions, opening paragraph and paragraph on weighed rewards", checked_on="2026-12-28")
         require(tables[table][:len(prior)] == prior, "Prior evidence changed")
     require(len(tables["feeding"]) == 126 and len(tables["enclosures"]) == 71, "Incomplete care tables")
     for r in tables["feeding"]:
@@ -125,7 +129,7 @@ def explorer(payload, old, records, index):
                 and (r["component"]=="fast") == (not r["food"] and not r["portion"]),
                 "Incorrect feeding rotation")
     periods = index(tables["care_intervals"], "record_id")
-    require(len(periods) == 28 and len(tables["care"]) == 96, "Missing care evidence")
+    require(len(periods) == 29 and len(tables["care"]) == 104, "Missing care evidence")
     for key, row in periods.items():
         parent = evidence[key]
         require(row["source_url"] == parent["source_url"] and

@@ -92,6 +92,8 @@ def inventory_evidence(subjects,slug,last,rows):
     labels={}
     for label in subjects:
         if label.casefold()==last['species'].casefold():labels[label]='Reported label · '
+        if slug=='panthera-pardus' and label=='Indian leopard':
+            labels[label]='Indian leopard study · '
         if ALIASES.get(slug)==label:labels[label]='Related name · '
         if label==last['species'] and any(r['scientific_name']==last['scientific_name'] for r in subjects[label].get('transfers',[])):
             labels.setdefault(label,'Scientific name match · ')
