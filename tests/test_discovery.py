@@ -4,7 +4,7 @@ from collections import Counter
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT/'data/v1.8.0'
+DATA = ROOT/'data/v1.9.0'
 
 
 def rows(name):
@@ -47,3 +47,19 @@ class EvidenceCoverage(unittest.TestCase):
         self.assertEqual(counts['photo_references'],sum(bool(r['photo_source']) for r in rows('photo_index')))
         self.assertEqual(counts['exact_rehab_stays'],0)
         self.assertEqual(counts['reachable_links'],sum(r['link_check']=='200' for r in rows('source_registry')))
+
+    def test_field_coverage(self):
+        metrics = {r['metric']:r for r in rows('data_quality')}
+        for table,field in [('feeding','portion'),('enclosures','area_low_sqft'),('rescues','event_date')]:
+            data = rows(table)
+            self.assertEqual(len(data), int(metrics[field]['denominator']))
+            self.assertEqual(sum(bool(r[field].strip()) for r in data), int(metrics[field]['count']))
+
+    def test_duplicate_rows_and_keys(self):
+        for f in DATA.glob('*.csv'):
+            data = rows(f.stem)
+            self.assertEqual(len(data), len({tuple(r.values()) for r in data}), f.name)
+            if 'record_id' in data[0]:
+                self.assertEqual(len(data), len({r['record_id'] for r in data}), f.name)
+        annual = rows('species_year')
+        self.assertEqual(len(annual), len({(r['year'],r['series_id']) for r in annual}))

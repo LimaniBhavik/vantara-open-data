@@ -5,6 +5,9 @@ from urllib.parse import urlsplit
 from evidence import key
 
 LABELS = {
+    'portion': ('Diet portions', 'Feeding records with portion information, including qualitative descriptions.'),
+    'area_low_sqft': ('Space measurements', 'Records with a numeric area. Includes shared spaces and plans.'),
+    'event_date': ('Dated accounts', 'Rescue accounts with an event date. This may differ from admission.'),
     'photo_references': ('Photo references', 'Includes parent species and genus-only references.'),
     'linked_names': ('Taxonomic identifiers', 'GBIF, Wikidata or iNaturalist links associated with inventory names.'),
     'gbif_accepted_matches': ('GBIF accepted names', 'Exact matches in the selected name review. Other profiles may be unassessed.'),
@@ -39,7 +42,7 @@ def discover(data, subjects, page):
         index.append(['Organisation',row['entity'],row['record_id']+' · '+row['role'],'/organizations#register'])
     for row in data['annual_reports']:
         index.append(['Report',row['year'],row['report_scope'],row['source_url']])
-    head = '<header><div><small>DATA QUALITY / V1.8.0</small><h1>Behind the records</h1><p>Review coverage, compare names and trace evidence back to the original source.</p><small>29 December 2026 · Schema 1.0</small></div></header>'
+    head = '<header><div><small>DATA QUALITY / V1.9.0</small><h1>Behind the records</h1><p>Review coverage, compare names and trace evidence back to the original source.</p><small>29 December 2026 · Schema 1.0</small></div></header>'
     body = '<section><h2>Evidence coverage</h2><div class="coverage-grid">'
     for r in data['data_quality']:
         label, note = LABELS[r['metric']]
@@ -70,7 +73,7 @@ def discover(data, subjects, page):
     body += '<section><h2>Download the evidence</h2><p>Source categories describe the publisher. They do not rank scientific reliability. Check record locators and scope before reuse. Media credits are listed separately.</p>'
     for name in ('data_quality','species_master','name_review','source_registry','photo_index','DATA_DICTIONARY'):
         file=name+('.md' if name=='DATA_DICTIONARY' else '.csv')
-        body+=f'<a class="audit-download" download href="/data/v1.8.0/{file}">{file} ↓</a>'
+        body+=f'<a class="audit-download" download href="/data/v1.9.0/{file}">{file} ↓</a>'
     return {'quality.html':page('Data quality',head+body+'</section>'),
             'search-index.json':json.dumps(index,ensure_ascii=False,separators=(',',':')).encode()}
 
@@ -78,6 +81,7 @@ def discover(data, subjects, page):
 def enhance(path, raw):
     html=raw.decode().replace('</head>','<link rel="stylesheet" href="/discovery.css"><script defer src="/discovery.js"></script></head>',1)
     if path!='index.html':
+        html=html.replace('<main>', '<main><a class="jump-content" href="#page-heading">Skip to content</a>',1).replace('<h1>', '<h1 id="page-heading" tabindex="-1">',1)
         section=path.split('/')[0]
         parent={'species':'Species atlas','subjects':'Care subjects'}.get(section)
         crumbs='<a href="/">Home</a>'

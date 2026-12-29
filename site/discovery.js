@@ -1,4 +1,4 @@
-(() => {
+;(() => {
   const open = document.querySelector('.open-search')
   const dialog = document.createElement('dialog')
   dialog.className = 'lookup'
@@ -85,5 +85,59 @@
     })
     publisher.oninput=review.onchange=()=>display(sources.filter(n=>(!review.checked||n.dataset.status==='Review')&&clean(n.textContent).includes(clean(publisher.value.trim()))))
     publisher.oninput()
+  }
+})()
+
+// Reading preferences stay on this device. Native dialogs handle focus and Escape.
+;(() => {
+  const trigger = document.querySelector('.reading-open')
+  if (!trigger) return
+  const panel = document.createElement('dialog')
+  panel.className = 'reader'
+  panel.setAttribute('aria-labelledby', 'reader-title')
+  panel.innerHTML = `<form method="dialog">
+    <h2 id="reader-title">Reading settings</h2>
+    <label>Colour theme<select name="theme">
+      <option value="day">Daylight</option><option value="night">Dark</option>
+      <option value="contrast">High contrast</option></select></label>
+    <label><input type="checkbox" name="large"> Presentation size</label>
+    <label><input type="checkbox" name="still"> Reduce motion</label>
+    <p>Applies to all pages on this device. Your system’s reduced motion setting always takes priority.</p>
+    <button type="reset">Reset</button> <button value="done">Done</button></form>`
+  document.body.append(panel)
+  const form = panel.querySelector('form')
+  const {theme, large, still} = form.elements
+  const root = document.documentElement
+  const key = 'vantara.reading.v1'
+  function apply() {
+    root.dataset.theme = theme.value
+    root.classList.toggle('presentation', large.checked)
+    root.classList.toggle('still', still.checked)
+    try { localStorage.setItem(key, JSON.stringify([theme.value,large.checked,still.checked])) } catch {}
+  }
+  try {
+    const values = JSON.parse(localStorage.getItem(key))
+    if (values && ['day','night','contrast'].includes(values[0])) {
+      theme.value = values[0]
+      large.checked = values[1]
+      still.checked = values[2]
+      apply()
+    }
+  } catch {}
+  form.onchange = apply
+  form.onreset = () => queueMicrotask(apply)
+  const menu = trigger.closest('details')
+  trigger.onclick = () => { menu.open = false; panel.showModal() }
+  panel.onclose = () => menu.querySelector('summary').focus()
+  menu.addEventListener('focusout', () => requestAnimationFrame(() => {
+    if (!menu.contains(document.activeElement)) menu.open = false
+  }))
+  for (const table of document.querySelectorAll('table')) {
+    const wrap = table.parentElement
+    if (['auto','scroll'].includes(getComputedStyle(wrap).overflowX)) {
+      wrap.tabIndex = 0
+      wrap.setAttribute('role','region')
+      if (!wrap.hasAttribute('aria-label')) wrap.setAttribute('aria-label', table.caption?.textContent || 'Scrollable data table')
+    }
   }
 })()

@@ -1,0 +1,41 @@
+record_id,feeding_id,species,weekday,component,food,portion,source_url,locator,checked_on
+DAY001,FEED002,Sloth bear,Monday,produce,"Watermelon, mango or seasonal fruit, pomegranate",Three 500 g portions of produce,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 13, continuing on p. 14, section 13, row 1",2026-12-22
+DAY002,FEED002,Sloth bear,Tuesday,produce,"Muskmelon, guava, apple",Three 500 g portions of produce,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 13, continuing on p. 14, section 13, row 1",2026-12-22
+DAY003,FEED002,Sloth bear,Wednesday,produce,"Banana, carrot, cucumber",Three 500 g portions of produce,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 13, continuing on p. 14, section 13, row 1",2026-12-22
+DAY004,FEED002,Sloth bear,Thursday,produce,"Orange, sweet potato, pumpkin",Three 500 g portions of produce,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 13, continuing on p. 14, section 13, row 1",2026-12-22
+DAY005,FEED002,Sloth bear,Friday,produce,"Watermelon, grapes, bottle gourd",Three 500 g portions of produce,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 13, continuing on p. 14, section 13, row 1",2026-12-22
+DAY006,FEED002,Sloth bear,Saturday,produce,"Papaya, sapodilla, pear",Three 500 g portions of produce,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 13, continuing on p. 14, section 13, row 1",2026-12-22
+DAY007,FEED002,Sloth bear,Sunday,produce,"Watermelon, mango or seasonal fruit, corn on the cob",Three 500 g portions of produce,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 13, continuing on p. 14, section 13, row 1",2026-12-22
+DAY008,FEED005,Leopard,Monday,meat,Beef,Winter 2.5 kg for females and 3 kg for males. Summer 2 kg for females and 2.5 kg for males.,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 16, section 13, row 4",2026-12-22
+DAY009,FEED005,Leopard,Tuesday,meat,Chicken,Winter 2.5 kg for females and 3 kg for males. Summer 2 kg for females and 2.5 kg for males.,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 16, section 13, row 4",2026-12-22
+DAY010,FEED005,Leopard,Wednesday,meat,Mutton,Winter 2.5 kg for females and 3 kg for males. Summer 2 kg for females and 2.5 kg for males.,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 16, section 13, row 4",2026-12-22
+DAY011,FEED005,Leopard,Thursday,meat,Beef,Winter 2.5 kg for females and 3 kg for males. Summer 2 kg for females and 2.5 kg for males.,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 16, section 13, row 4",2026-12-22
+DAY012,FEED005,Leopard,Friday,meat,Chicken,Winter 2.5 kg for females and 3 kg for males. Summer 2 kg for females and 2.5 kg for males.,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 16, section 13, row 4",2026-12-22
+DAY013,FEED005,Leopard,Saturday,fast,,,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 16, section 13, row 4",2026-12-22
+DAY014,FEED005,Leopard,Sunday,meat,Mutton,Winter 2.5 kg for females and 3 kg for males. Summer 2 kg for females and 2.5 kg for males.,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 16, section 13, row 4",2026-12-22
+DAY015,FEED011,Jungle cat,Monday,meat,Beef,250 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 17, continuing on p. 18, section 13, row 10",2026-12-22
+DAY016,FEED011,Jungle cat,Tuesday,meat,Chicken,250 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 17, continuing on p. 18, section 13, row 10",2026-12-22
+DAY017,FEED011,Jungle cat,Wednesday,meat,Mutton,250 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 17, continuing on p. 18, section 13, row 10",2026-12-22
+DAY018,FEED011,Jungle cat,Thursday,meat,Beef,250 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 17, continuing on p. 18, section 13, row 10",2026-12-22
+DAY019,FEED011,Jungle cat,Friday,meat,Chicken,250 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 17, continuing on p. 18, section 13, row 10",2026-12-22
+DAY020,FEED011,Jungle cat,Saturday,meat,Chicken,250 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 17, continuing on p. 18, section 13, row 10",2026-12-22
+DAY021,FEED011,Jungle cat,Sunday,meat,Mutton,250 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 17, continuing on p. 18, section 13, row 10",2026-12-22
+DAY022,FEED012,Leopard cat,Monday,meat,Beef,300–500 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 18, section 13, row 11",2026-12-22
+DAY023,FEED012,Leopard cat,Tuesday,meat,Chicken,300–500 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 18, section 13, row 11",2026-12-22
+DAY024,FEED012,Leopard cat,Wednesday,meat,Mutton,300–500 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 18, section 13, row 11",2026-12-22
+DAY025,FEED012,Leopard cat,Thursday,meat,Beef,300–500 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 18, section 13, row 11",2026-12-22
+DAY026,FEED012,Leopard cat,Friday,meat,Chicken,300–500 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 18, section 13, row 11",2026-12-22
+DAY027,FEED012,Leopard cat,Saturday,meat,Chicken,300–500 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 18, section 13, row 11",2026-12-22
+DAY028,FEED012,Leopard cat,Sunday,meat,Mutton,300–500 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 18, section 13, row 11",2026-12-22
+DAY029,FEED013,Golden jackal,Monday,meat,Beef,400 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 18, section 13, row 12",2026-12-22
+DAY030,FEED013,Golden jackal,Tuesday,meat,Chicken,400 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 18, section 13, row 12",2026-12-22
+DAY031,FEED013,Golden jackal,Wednesday,meat,Mutton,400 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 18, section 13, row 12",2026-12-22
+DAY032,FEED013,Golden jackal,Thursday,meat,Beef,400 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 18, section 13, row 12",2026-12-22
+DAY033,FEED013,Golden jackal,Friday,meat,Chicken,400 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 18, section 13, row 12",2026-12-22
+DAY034,FEED013,Golden jackal,Saturday,meat,Mutton,400 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 18, section 13, row 12",2026-12-22
+DAY035,FEED014,Indian fox,Monday,meat,Beef,300 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 18, section 13, row 13",2026-12-22
+DAY036,FEED014,Indian fox,Tuesday,meat,Chicken,300 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 18, section 13, row 13",2026-12-22
+DAY037,FEED014,Indian fox,Wednesday,meat,Mutton,300 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 18, section 13, row 13",2026-12-22
+DAY038,FEED014,Indian fox,Thursday,meat,Beef,300 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 18, section 13, row 13",2026-12-22
+DAY039,FEED014,Indian fox,Friday,meat,Chicken,300 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 18, section 13, row 13",2026-12-22
+DAY040,FEED014,Indian fox,Saturday,meat,Mutton,300 g on each listed day,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,"PDF p. 18, section 13, row 13",2026-12-22

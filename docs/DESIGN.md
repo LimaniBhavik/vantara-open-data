@@ -24,3 +24,9 @@ Chromium via Playwright, 29 December 2026. One navigation per route and width, l
 | 3840 | 51 | 15 | 12 | 23 | 14 | 90 |
 
 The next audit should cover screen readers, 200% zoom, slow networks, larger translated strings, full keyboard navigation through every chart and physical TV or projector testing. No accessibility certification is claimed.
+
+## Reading controls in v1.9
+
+Use Explore all → Reading settings. Native dialog and form elements support keyboard selection. Escape and Done return focus to Explore all. Reset restores daylight, standard size and system motion. Preferences stay in local storage. Presentation size enlarges reading text and widens profile layouts. For a static presentation also select Reduce motion. The system reduced motion setting takes priority for CSS animations.
+
+Test the first Tab and Enter on a profile to reach its heading, then use Shift+Tab to return through the breadcrumb. Check the menu by keyboard, change themes, close with Escape and navigate across pages. Check search, charts and paginated results at 320–3840 CSS pixels. Screen reader testing on physical devices remains open.
