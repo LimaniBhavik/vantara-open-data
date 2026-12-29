@@ -1,0 +1,32 @@
+:root{--forest:#103d33;--fern:#086755;--mist:#e6f1e8;--line:#d6e3dc;--ink:#284940;--round:18px}
+.open-search,.audit-pager button,.lookup button{border:0;background:var(--forest);color:#fff;border-radius:99px;padding:11px 17px;font:600 14px/1.4 system-ui;cursor:pointer;min-height:44px}
+.open-search:before{content:"⌕ ";font-size:1.2em}
+.crumbs{color:var(--ink);font:14px/1.6 system-ui;margin:0 auto 14px;width:min(100%,1300px);padding:8px 4px}
+.crumbs a,.quality-cta a,.lookup a{color:var(--fern)}
+.quality-cta,.tax-summary,.audit-pager{display:flex;align-items:center;flex-wrap:wrap;gap:14px;justify-content:space-between}
+.quality-cta{background:var(--mist);padding:22px;width:min(92%,1180px);margin:20px auto;border-radius:var(--round)}
+.lookup{border:0;color:var(--forest);width:min(94%,720px);max-height:88dvh;box-sizing:border-box;border-radius:var(--round);padding:clamp(16px,3vw,30px);font:16px/1.5 system-ui;overscroll-behavior:contain}
+.lookup[open]{display:flex;flex-direction:column;gap:12px}
+.lookup::backdrop{background:#09271f99}
+.lookup h2{font:clamp(23px,4vw,34px)/1.3 Georgia;margin:0}
+.lookup form button{float:right}
+.lookup input[type=search]{border:1px solid #709382;font:inherit;width:100%;padding:14px;margin:0;border-radius:12px;box-sizing:border-box}
+.hits{overflow:auto;min-height:0}
+.lookup .hits a{display:grid;gap:3px;padding:13px 10px;border-top:1px solid var(--line);text-decoration:none;overflow-wrap:anywhere}
+.lookup small{font:700 12px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--fern)}
+.lookup span,.lookup [role=status],#link-count{color:var(--ink);font:14px/1.45 system-ui}
+.hits a:hover,.hits a:focus-visible,.preview:hover{background:var(--mist)}
+.audit-pager[hidden]{display:none}
+.audit-pager button:disabled{opacity:.52;cursor:default}
+.coverage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:14px}
+.field .coverage-grid article{padding:18px;background:#f1f6ed;border:0;border-radius:var(--round)}
+.coverage-grid p{margin:8px 0}
+.coverage-grid strong{font:40px Georgia}
+.field .preview{padding:13px 5px;border-top:1px solid var(--line)}
+.preview summary{cursor:pointer;font-weight:600}
+.preview summary span,.audit-download{display:inline-block;padding:6px 12px;margin:4px;border-radius:14px;background:var(--mist);font:600 14px system-ui}
+.preview[data-status=Review] span{color:#784815;background:#ffedc3}
+.field #unresolved{width:20px;height:20px;vertical-align:middle;accent-color:var(--fern)}
+:where(.lookup,.preview,.directory,.open-search,.audit-pager) :focus-visible,.open-search:focus-visible{outline:3px solid #a56618;outline-offset:2px}
+@media(max-width:760px){.site-header nav .open-search{padding:7px 9px}.lookup form button{padding:8px 11px}.field .coverage-grid article{padding:15px}.site-header nav{flex-wrap:wrap}}
+.well article:target{background:#fff3cd;border-inline-start:4px solid #985a00;padding-inline:12px}

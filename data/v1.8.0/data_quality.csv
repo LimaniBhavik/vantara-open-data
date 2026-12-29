@@ -1,0 +1,7 @@
+schema_version,metric,count,denominator,unit
+1.0,photo_references,884,887,inventory profiles
+1.0,linked_names,869,887,inventory profiles
+1.0,gbif_accepted_matches,56,887,inventory profiles
+1.0,reachable_links,68,79,evidence URLs
+1.0,mapped_accounts,28,35,rescue accounts
+1.0,exact_rehab_stays,0,35,rescue accounts

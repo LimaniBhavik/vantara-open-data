@@ -11,7 +11,7 @@ def finder(preview):
     return f"""<section class="finder" data-mode="{mode}"><div class="kicker">887 profiles · 1,381 annual records</div><h2>Species profiles</h2>
     <input type="search" aria-label="Find species" placeholder="Search by common or scientific name">
     <output aria-live="polite">Loading profiles…</output><div class="tiles" tabindex="0"></div>
-    {link}<p>883 reference photos · 4 illustration-only profiles. <a href="/data/v1.7.0/photo_index.csv" download>Download image sources ↓</a> · <a href="/subjects.html">Browse care subjects and groups</a></p></section>"""
+    {link}<p>884 reference photos · 3 illustration-only profiles. <a href="/data/v1.8.0/photo_index.csv" download>Download image sources ↓</a> · <a href="/subjects.html">Browse care subjects and groups</a></p></section>"""
 
 
 def atlas(files, records):
@@ -24,12 +24,13 @@ def atlas(files, records):
     assert len(groups)==887
     pages={}
     def page(title, body):
-        return (f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        return (f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Vantara Open Data</title><link href="/atlas.css" rel="stylesheet"><script defer src="/atlas.js"></script>
-<body class="field"><main><nav class="directory" aria-label="Main navigation"><a href="/"><img src="/assets/tiger.svg" alt="">Vantara Open Data</a><a href="/species">Species</a><a href="/#inventory">Charts</a><a href="/#countries">Map</a><a href="/#updates">Updates</a><a href="/#sources">Sources</a><a href="/#download">Download ↓</a></nav>
-{body}<footer>Independent project · v1.7 · Sources credited beside each entry. Thanks to <a href="https://vantara.in/en">Vantara</a>, GZRRC, <a href="https://cza.nic.in/">CZA</a> and the cited researchers. <a href="/data/v1.7.0/LICENSE.md">Credits &amp; licensing</a></footer></main></body></html>''').encode()
+</head><body class="field"><main><nav class="directory" aria-label="Main navigation"><a href="/"><img src="/assets/tiger.svg" alt="">Vantara Open Data</a><a href="/species">Species</a><a href="/#inventory">Charts</a><a href="/#countries">Map</a><a href="/#updates">Updates</a><a href="/#sources">Sources</a><a href="/#download">Download ↓</a></nav>
+{body}<footer>Independent project · v1.8 · Sources credited beside each entry. Thanks to <a href="https://vantara.in/en">Vantara</a>, GZRRC, <a href="https://cza.nic.in/">CZA</a> and the cited researchers. <a href="/data/v1.8.0/LICENSE.md">Credits &amp; licensing</a></footer></main></body></html>''').encode()
     credits={r['series_id']:r for r in data['photo_index']}
     assert len(credits)==len(data['photo_index'])==887 and credits.keys()==groups.keys()
+    master={r['series_id']:r for r in data['species_master']}
     subjects=evidence(data)
     pages.update(subject_pages(subjects,page))
     cards=[]
@@ -68,6 +69,11 @@ def atlas(files, records):
             motion+='<p><a href="https://www.gbif.org/occurrence/1320062788">Smithsonian specimen USNM 6769 and photo record ↗</a></p>'
         cards.append([slug,last['species'],last['scientific_name'],last['closing'],icon,photo,credit['photo_taxon']])
         body=f'<header><div><small>GZRRC / FIELD RECORD · {icon}</small><h1>{name}</h1><i id="taxon">{sci}</i></div>{portrait}</header><section class="motion-panel"><h2>{name} in motion</h2>{motion}</section>'
+        info=master[slug]
+        authority=info['taxon_link']
+        badge=e(info['photo_scope'])
+        taxlink=f'<a href="{e(authority)}">Reference taxon ↗</a>' if authority else 'Taxon link pending'
+        body+=f'<section class="tax-summary"><strong>Photo scope · {badge}</strong> {taxlink} <a href="/quality">How we check records</a></section>'
         body+='<section><h2>Closing inventory</h2><p>Each bar shows the count at year end. Missing years have no record.</p>'
         peak=max(1,max(int(x['closing']) for x in rows))
         for x in rows:
@@ -80,4 +86,6 @@ def atlas(files, records):
     cards.sort(key=lambda c:(c[5] is None,-int(c[3])))
     pages['profiles.json']=json.dumps(cards,ensure_ascii=False).encode()
     pages['species.html']=page('Species atlas',finder(False))
+    from discovery import discover
+    pages.update(discover(data, subjects, page))
     return pages

@@ -74,7 +74,7 @@ def entry(row,table,scope=''):
     note=''
     if table=='rescues' and not row['duration_days']:note='Complete rehabilitation duration unknown.'
     if table=='transfers':note='Country of origin does not establish where a rescue happened.'
-    return f'<article><small>{e(scope)}</small><b>{e(heading)}</b><dl>{"".join(fields)}</dl>{note}<small><a href="{e(source)}">{e(rid)} ↗ {e(locator)}</a></small></article>'
+    return f'<article id="{e(table)}-{e(rid)}"><small>{e(scope)}</small><b>{e(heading)}</b><dl>{"".join(fields)}</dl>{note}<small><a href="{e(source)}">{e(rid)} ↗ {e(locator)}</a></small></article>'
 
 def panels(subjects,labels,only=False):
     blocks=[]

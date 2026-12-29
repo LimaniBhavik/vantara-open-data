@@ -1,0 +1,49 @@
+from pathlib import Path
+import csv, json, unittest
+from collections import Counter
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT/'data/v1.8.0'
+
+
+def rows(name):
+    with (DATA/(name+'.csv')).open() as f:
+        return list(csv.DictReader(f))
+
+
+class EvidenceCoverage(unittest.TestCase):
+    def test_master_identity(self):
+        series = Counter(r['series_id'] for r in rows('species_year'))
+        self.assertEqual(len(series),887)
+        self.assertEqual(len(rows('species_master')),887)
+        for row in rows('species_master'):
+            self.assertEqual(series.pop(row['series_id']), int(row['year_count']))
+
+    def test_registry(self):
+        refs = rows('source_registry')
+        self.assertEqual(len(refs),len({r['source_key'] for r in refs}))
+        urls = {r['source_url'] for r in refs}
+        self.assertEqual(len(urls),len(refs))
+        for f in DATA.glob('*.csv'):
+            data=rows(f.stem)
+            self.assertEqual(len(data),len({tuple(r.values()) for r in data}))
+            for r in data:
+                if r.get('source_url'):
+                    self.assertIn(r['source_url'].split('#')[0],urls)
+        self.assertTrue(all(urlsplit(url).scheme=='https' for url in urls))
+
+    def test_semantic_review(self):
+        counts=Counter(r['reference_name'].casefold() for r in rows('species_master'))
+        self.assertEqual({k:v for k,v in counts.items() if v>1},
+                         {r['reference_name']:int(r['series_count']) for r in rows('name_review')})
+
+    def test_scope(self):
+        by_id={r['series_id']:r for r in rows('species_master')}
+        self.assertEqual(by_id['cerastes-hoofieni']['photo_scope'],'parent species')
+        for k in ('oedura-sp','trimeresurus-sp'):
+            self.assertEqual(by_id[k]['photo_scope'],'genus')
+        counts={r['metric']:int(r['count']) for r in rows('data_quality')}
+        self.assertEqual(counts['photo_references'],sum(bool(r['photo_source']) for r in rows('photo_index')))
+        self.assertEqual(counts['exact_rehab_stays'],0)
+        self.assertEqual(counts['reachable_links'],sum(r['link_check']=='200' for r in rows('source_registry')))

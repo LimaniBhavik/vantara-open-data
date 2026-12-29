@@ -129,7 +129,7 @@ def explorer(payload, old, records, index):
                 and (r["component"]=="fast") == (not r["food"] and not r["portion"]),
                 "Incorrect feeding rotation")
     periods = index(tables["care_intervals"], "record_id")
-    require(len(periods) == 29 and len(tables["care"]) == 104, "Missing care evidence")
+    require(len(periods) == 30 and len(tables["care"]) == 109, "Missing care evidence")
     for key, row in periods.items():
         parent = evidence[key]
         require(row["source_url"] == parent["source_url"] and

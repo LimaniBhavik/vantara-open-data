@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Cite the specific release and the original sources for the records you use."
+title: "Vantara Open Data"
+type: dataset
+authors:
+  - family-names: Limani
+    given-names: Bhavik
+version: "1.8.0"
+date-released: 2026-12-29
+repository-code: "https://github.com/LimaniBhavik/vantara-open-data"
+url: "https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/19"
