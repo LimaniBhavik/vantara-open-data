@@ -371,3 +371,78 @@ for(const photo of document.querySelectorAll('figure img[referrerpolicy]')){
   observer.observe(motion)
  }
 })()
+
+;(() => {
+ const panel=document.querySelector('.geography')
+ if(!panel)return
+ const [role,animal,period]=panel.querySelectorAll('.geo-controls select,.geo-controls input')
+ const rows=[...panel.querySelectorAll('article')]
+ const roles=['rescue_country','transfer_from','return_country','country_of_origin']
+ const places=[...panel.querySelectorAll('[data-place]')]
+ const country=places.find(a=>a.pathname===location.pathname.replace(/\.html$/,''))?.dataset.place
+ for(const value of [...new Set(rows.map(a=>a.dataset.period))].sort())period.add(new Option(value,value))
+ const status=panel.querySelector('output')
+ function filter(){
+  const counts=new Map(), routes=new Set()
+  let total=0
+  for(const row of rows){
+   const d=row.dataset
+   const keys=role.value && role.value!=='unknown'?[role.value]:roles
+   const codes=new Set(keys.map(k=>d[k]).filter(Boolean))
+   const match=role.value==='unknown'?(!d.rescue_country&&d.id.startsWith('RES')):!role.value||(country?codes.has(country):codes.size>0)
+   row.hidden=!(match&&(!period.value||period.value===d.period)&&
+    (row.querySelector('h3').textContent+' '+d.id).toLowerCase().includes(animal.value.toLowerCase().trim()))
+   if(row.hidden)continue
+   total++
+   for(const key of keys){
+    if(!d[key]||d[key]==='IND'||key==='rescue_country')continue
+    routes.add(key+':'+d[key])
+   }
+   for(const code of codes)counts.set(code,(counts.get(code)||0)+1)
+  }
+  const svg=panel.querySelector('.earth')
+  svg.querySelectorAll('path').forEach(el=>el.remove())
+  const point=code=>svg.querySelector('[data-point='+code+'] circle')
+  const origin=point('IND')
+  for(const route of routes){
+   const [kind,code]=route.split(':')
+   const target=point(code)
+   const x=origin.cx.baseVal.value,y=origin.cy.baseVal.value
+   const u=target.cx.baseVal.value,v=target.cy.baseVal.value
+   const arc=document.createElementNS(svg.namespaceURI,'path')
+   arc.setAttribute('d','M'+x+' '+y+' Q'+(x+u)/2+' '+Math.max(1,Math.min(y,v)-Math.abs(x-u)*.18)+' '+u+' '+v)
+   arc.setAttribute('class',kind)
+   svg.insertBefore(arc,svg.querySelector('a'))
+  }
+  for(const a of places){
+   const n=counts.get(a.dataset.place)||0
+   a.querySelector('b').textContent=n
+   a.hidden=!n
+   const dot=panel.querySelector('[data-point='+a.dataset.place+']')
+   dot.style.display=n?'':'none'
+   dot.querySelector('circle').setAttribute('r',Math.min(5,1.9+Math.sqrt(n)*.55))
+  }
+  status.textContent=total+' matching records'
+  panel.querySelector('button').disabled=!total
+  panel.querySelector('.accounts').scrollTop=0
+ }
+ panel.oninput=filter
+ filter()
+ panel.querySelector('button').onclick=async function(){
+  this.disabled=true
+  try{
+   const data=await fetch('/assets/explorer.json').then(r=>r.json())
+   const ids=new Set(rows.filter(r=>!r.hidden).map(r=>r.dataset.id))
+   const results=[...data.rescues,...data.transfers].filter(r=>ids.has(r.record_id))
+   const columns=[...new Set(results.flatMap(Object.keys))]
+   const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"'
+   const csv=[columns.join(','),...results.map(r=>columns.map(k=>quote(r[k])).join(','))].join('\r\n')
+   const link=document.createElement('a')
+   link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}))
+   link.download='vantara-'+(country||'world')+'-v2.2.0.csv'
+   link.click()
+   setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+  }catch{status.textContent='Download failed. Please retry.'}
+  finally{this.disabled=false}
+ }
+})()
