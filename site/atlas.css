@@ -142,3 +142,33 @@ a.atlas-link{color:#fff;display:flex;margin:18px auto;width:min(92%,1110px);font
  .field .tiles[data-view=list] a{padding:7px}
 }
 @media(min-width:1900px){.atlas-tools output,.field .finder input[type=search]{font-size:clamp(20px,1vw,30px)}}
+
+/* Research controls and comparison cards */
+.collection{margin-block:18px;overflow-wrap:anywhere}
+.refine,.atlas-tile>div,.collection details div>div,.compare-box>div{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.refine label{flex:1 1 155px;min-width:0;font-size:.9rem;font-weight:600}
+.collection :is(input,select){font:inherit;box-sizing:border-box;min-height:44px;background:white;border:1px solid #719385;border-radius:12px;color:#123e31;padding:8px;max-width:100%}
+.refine select{display:block;width:100%;margin-top:5px}
+.collection summary{cursor:pointer;padding-block:12px;font-weight:600}
+.collection details div>div{align-items:center;justify-content:space-between;margin-block:8px}
+.collection details input{margin:4px 8px 4px 0}
+.collection p{font-size:.95rem;line-height:1.55}
+.compare-box{background:#123e31;color:#f7fff7;border-radius:18px;padding:clamp(12px,2vw,24px)}
+.compare-box p:last-child{margin:0;color:inherit}
+.compare-box h3{font:2rem Georgia;margin:0 0 12px}
+.field .compare-box button[aria-pressed=true]{background:#cef1b1;color:#123e31}
+.compare-box .comparisons{margin-top:16px;align-items:stretch;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.field .comparisons article{display:flex;flex-direction:column;align-items:stretch;min-width:0;margin:0;gap:5px;background:#fff;color:#163931;padding:14px;border-radius:14px;line-height:1.4}
+.comparisons article>a:first-child{font:600 1.25rem Georgia}
+.comparisons article>b{margin-top:10px;border-top:1px solid #cddcd2;padding-top:10px}
+.comparisons article strong{font-size:1.25rem;margin:12px 0}
+.comparisons article small{font-size:.88rem}
+.history-line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:.9rem}
+.history-line progress{width:100%;min-width:0;accent-color:#186448}
+.field .atlas-tile{display:flex;flex-direction:column;min-width:0;gap:8px}
+.field .atlas-tile>a{flex:1;min-width:0;box-sizing:border-box}
+.field .atlas-tile button{padding:4px 8px;max-width:100%;overflow-wrap:anywhere}
+.atlas-tile>div button:last-child{flex:1}
+.field .tiles[data-view=list] .atlas-tile{border-bottom:1px solid #a8c4b8;padding-bottom:12px}
+.tiles[data-view=list] .atlas-tile>div{align-self:end}
+@media(max-width:700px){.compare-box .comparisons{grid-template-columns:1fr}}

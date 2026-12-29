@@ -47,6 +47,125 @@ if(root){
   b.type='button';b.textContent=label;b.onclick=action;parent.append(b)
   return b
  }
+ const selected=new Set((params.get('compare')||'').split(',').filter(Boolean).slice(0,3))
+ let favourites=new Set(), saved=[]
+ try{
+  favourites=new Set(JSON.parse(localStorage.getItem('atlas.stars')||'[]'))
+  saved=JSON.parse(localStorage.getItem('atlas.views')||'[]')
+ }catch{}
+ const make=(tag,parent,text)=>{
+  const el=document.createElement(tag)
+  if(text!==undefined)el.textContent=text
+  parent.append(el)
+  return el
+ }
+ const tools=document.createElement('div')
+ tools.className='collection'
+ const filters=make('div',tools)
+ filters.className='refine'
+ const notice=make('p',tools)
+ notice.setAttribute('role','status')
+ const remember=(key,value)=>{
+  try{localStorage.setItem(key,JSON.stringify(value));return true}
+  catch{notice.textContent='Storage unavailable. Changes last until reload.';return false}
+ }
+ const dropdown=(title,key,items)=>{
+  const label=make('label',filters,title)
+  const field=make('select',label)
+  for(const [value,name] of items)field.add(new Option(name,value))
+  field.value=params.get(key)||''
+  if(field.selectedIndex<0)field.selectedIndex=0
+  field.onchange=()=>{
+   if(field.value)params.set(key,field.value)
+   else params.delete(key)
+   page=1;render()
+  }
+  return field
+ }
+ const years=['2020-21','2021-22','2022-23','2023-24','2024-25']
+ const group=dropdown('Report group','group',[['','All groups'],['Mammalia','Mammals'],['Aves','Birds'],['Reptilia','Reptiles'],['Amphibia','Amphibians'],['Arthropoda','Arthropods'],['Mollusca','Molluscs']])
+ const year=dropdown('Inventory year','year',[['','Latest available'],...years.map(y=>[y,y])])
+ const categories={feeding:'Diet',enclosures:'Enclosure',care_intervals:'Care interval',rescues:'Rescue country'}
+ const evidence=dropdown('Linked evidence','evidence',[['','All profiles'],...Object.entries(categories)])
+ const scope=dropdown('Photo scope','scope',[['','Any scope'],['exact name','Exact name'],['related name','Related name'],['parent species','Parent species'],['genus','Genus'],['unresolved','Illustration only']])
+ const favourite=button('★ Favourites',()=>{
+  if(params.has('stars'))params.delete('stars')
+  else params.set('stars','1')
+  page=1;render()
+ },filters)
+ button('Reset filters',()=>{
+  for(const k of ['group','year','evidence','scope','stars'])params.delete(k)
+  for(const f of [group,year,evidence,scope])f.value=''
+  input.value='';page=1;render()
+ },filters)
+ const library=make('details',tools)
+ make('summary',library,'Saved research views')
+ make('p',library,'Favourites and views stay in this browser. Save up to 12 views including the current comparison.')
+ const title=make('input',library)
+ title.placeholder='View name'
+ title.setAttribute('aria-label','View name')
+ title.maxLength=60
+ button('Save view',()=>{
+  if(!title.value.trim()||saved.length>=12){notice.textContent='Enter a name and keep up to 12 views.';return}
+  saved.push([title.value.trim(),params.toString()])
+  remember('atlas.views',saved);title.value='';showViews()
+ },library)
+ const links=make('div',library)
+ function showViews(){
+  links.replaceChildren()
+  saved.forEach(([name,query],i)=>{
+   const line=make('div',links)
+   make('a',line,name).href='/species?'+new URLSearchParams(query)
+   button('Delete',()=>{saved.splice(i,1);remember('atlas.views',saved);showViews()},line).setAttribute('aria-label','Delete '+name)
+  })
+ }
+ showViews()
+ const comparison=make('div',tools)
+ comparison.className='compare-box'
+ let focusYear=years[4]
+ function drawComparison(){
+  comparison.replaceChildren()
+  const set=[...selected].map(id=>all.find(r=>r[0]===id)).filter(Boolean)
+  if(!set.length){make('p',comparison,'Choose Compare on up to three profiles to view inventory history and care evidence together.');return}
+  make('h3',comparison,'Compare profiles')
+  make('p',comparison,'Closing counts share a scale. A missing year is unknown. Each care example links to the first matching record. Group examples may apply to several species.')
+  const tabs=make('div',comparison)
+  for(const y of years){
+   const tab=button(y,()=>{focusYear=y;drawComparison();comparison.querySelector('[aria-pressed=true]').focus({preventScroll:true})},tabs)
+   tab.setAttribute('aria-pressed',String(y===focusYear))
+  }
+  const cards=make('div',comparison)
+  cards.className='comparisons'
+  cards.setAttribute('aria-live','polite')
+  const max=Math.max(1,...set.flatMap(r=>Object.values(r[8])))
+  for(const [id,name,latin,,,,,category,history,records] of set){
+   const col=make('article',cards)
+   const href='/species/'+id
+   make('a',col,name).href=href
+   make('i',col,latin+' · '+category)
+   make('strong',col,focusYear+' · '+(history[focusYear]??'No record'))
+   for(const y of years){
+    const line=make('div',col)
+    line.className='history-line'
+    make('small',line,y)
+    const bar=make('progress',line)
+    bar.max=max;bar.value=history[y]??0
+    if(history[y]===undefined)bar.style.visibility='hidden'
+    bar.setAttribute('aria-label',name+' '+y)
+    make('b',line,history[y]??'—')
+   }
+   for(const [key,label] of Object.entries(categories)){
+    const item=records[key]
+    make('b',col,label)
+    if(!item){make('small',col,'No linked record');continue}
+    const [n,context,value,record]=item
+    make('small',col,context+' · '+n+' linked')
+    make('a',col,value+' ↗').href=href+'#'+key+'-'+record
+   }
+   button('Remove',()=>{selected.delete(id);render();status.tabIndex=-1;status.focus()},col)
+  }
+ }
+ if(!preview)toolbar.before(tools)
  const view=mode=>{
   grid.dataset.view=mode
   for(const b of toolbar.querySelectorAll('button')) b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
@@ -71,7 +190,16 @@ if(root){
  }
  const render=()=>{
   const words=input.value.toLowerCase().trim().split(/\s+/)
-  const found=all.filter(r=>words.every(w=>(r[1]+' '+r[2]+' '+(r[6]||'')).toLowerCase().includes(w)))
+  if(!preview){
+   favourite.setAttribute('aria-pressed',String(params.has('stars')))
+   if(selected.size)params.set('compare',[...selected].join(','))
+   else params.delete('compare')
+   drawComparison()
+  }
+  const found=all.filter(r=>(preview||(
+   (!group.value||group.value===r[7])&&(!year.value||year.value in r[8])&&
+   (!scope.value||scope.value===r[10])&&(!evidence.value||r[9][evidence.value])&&
+   (!params.has('stars')||favourites.has(r[0]))))&&words.every(w=>(r[1]+' '+r[2]+' '+(r[6]||'')).toLowerCase().includes(w)))
   const pages=Math.max(1,Math.ceil(found.length/size))
   page=preview?1:Math.min(page,pages)
   const start=(page-1)*size
@@ -96,7 +224,8 @@ if(root){
    button('Next ›',()=>go(page+1),pager).disabled=page===pages
   }
   grid.replaceChildren()
-  for(const [slug,name,latin,count,icon,photo,matched] of found.slice(start,start+size)){
+  for(const [slug,name,latin,count,icon,photo,matched,category,historyByYear] of found.slice(start,start+size)){
+   const latest=(!preview&&year.value)||Object.keys(historyByYear).sort().pop()
    const a=document.createElement('a')
    a.href='/species/'+slug
    const visual=document.createElement('div')
@@ -114,7 +243,7 @@ if(root){
     visual.append(image)
    }
    a.append(visual)
-   for(const [tag,value] of [['b',name],['i',matched&&matched!==latin?latin+' · '+matched:latin],['span',count+' · 2024–25 closing'],['small',photo?photo[4]+' · '+photo[5]:'Original illustration']]){
+   for(const [tag,value] of [['b',name],['i',matched&&matched!==latin?latin+' · '+matched:latin],['span',historyByYear[latest]+' · '+latest.replace('-','–')+' closing · '+category],['small',photo?photo[4]+' · '+photo[5]:'Original illustration']]){
     const el=document.createElement(tag);el.textContent=value;a.append(el)
    }
    if(!preview){
@@ -123,7 +252,39 @@ if(root){
     a.append(link)
     a.style.setProperty('--animal',JSON.stringify(icon))
    }
-   grid.append(a)
+   if(preview)grid.append(a)
+   else{
+    const tile=make('div',grid)
+    tile.className='atlas-tile'
+    tile.append(a)
+    const controls=make('div',tile)
+    const star=button('☆',()=>{
+     if(favourites.has(slug))favourites.delete(slug)
+     else favourites.add(slug)
+     remember('atlas.stars',[...favourites])
+     if(params.has('stars')){render();favourite.focus()}else updateStar()
+    },controls)
+    function updateStar(){
+     star.textContent=favourites.has(slug)?'★':'☆'
+     star.setAttribute('aria-pressed',String(favourites.has(slug)))
+     star.setAttribute('aria-label','Favourite '+name)
+    }
+    updateStar()
+    const compare=button('Compare',()=>{
+     if(selected.has(slug))selected.delete(slug)
+     else if(selected.size<3)selected.add(slug)
+     else {notice.textContent='Remove a profile before adding another.';notice.scrollIntoView({block:'nearest'});return}
+     notice.textContent=''
+     if(selected.size)params.set('compare',[...selected].join(','))
+     else params.delete('compare')
+     history.replaceState(null,'','?'+params)
+     compare.setAttribute('aria-pressed',String(selected.has(slug)))
+     drawComparison()
+     comparison.scrollIntoView({block:'nearest'})
+    },controls)
+    compare.setAttribute('aria-pressed',String(selected.has(slug)))
+    compare.setAttribute('aria-label','Compare '+name)
+   }
   }
   if(preview)root.querySelector('.see-all').href='/species?q='+encodeURIComponent(input.value)
  }
@@ -131,7 +292,9 @@ if(root){
  const io=new IntersectionObserver(([entry])=>{
   if(!entry.isIntersecting)return
   io.disconnect()
-  fetch('/profiles.json').then(r=>r.json()).then(rows=>{all=rows;render()}).catch(()=>status.textContent='Directory unavailable. Reload to retry.')
+  fetch('/profiles.json').then(r=>r.json()).then(rows=>{all=rows
+   for(const slug of selected)if(!all.some(r=>r[0]===slug))selected.delete(slug)
+   render()}).catch(()=>status.textContent='Directory unavailable. Reload to retry.')
  },{rootMargin:'500px'})
  io.observe(root)
 }

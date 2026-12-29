@@ -88,7 +88,7 @@ def panels(subjects,labels,only=False):
         blocks.append(f'<section class="evidence-panel"><h2>{title} <small>{len(items)} records</small></h2><div class="well" tabindex="0">{content}</div></section>')
     return ''.join(blocks)
 
-def inventory_evidence(subjects,slug,last,rows):
+def inventory_evidence(subjects,slug,last,rows,summary):
     labels={}
     for label in subjects:
         if label.casefold()==last['species'].casefold():labels[label]='Reported label · '
@@ -108,6 +108,15 @@ def inventory_evidence(subjects,slug,last,rows):
     for label,block in selected.items():
         if 'transfers' in block:
             block['transfers']=[r for r in block['transfers'] if r['scientific_name']==last['scientific_name'] or labels[label].startswith('Group context')]
+    for table, field in [('feeding','foods'), ('enclosures','reported_measurement'), ('care_intervals','amount'), ('rescues','rescue_country')]:
+        matches = [(label, row) for label in labels for row in selected[label].get(table, [])]
+        if not matches:
+            continue
+        label, first = matches[0]
+        value = first[field] or 'Unspecified'
+        if table == 'care_intervals':
+            value = f"{first['time_type'].replace('_',' ')} · {first['precision']} {value} {first['unit']}"
+        summary[table] = [len(matches), labels[label]+label, value, first['record_id']]
     result+=panels(selected,labels,True)
     if not labels:result+='<section><h2>Care &amp; rescue evidence</h2>No linked case, menu, enclosure, study or transfer record in this release. Missing records do not imply zero care.</section>'
     return result

@@ -4,7 +4,7 @@ from collections import Counter
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT/'data/v2.0.0'
+DATA = ROOT/'data/v2.1.0'
 
 
 def rows(name):
@@ -63,3 +63,20 @@ class EvidenceCoverage(unittest.TestCase):
                 self.assertEqual(len(data), len({r['record_id'] for r in data}), f.name)
         annual = rows('species_year')
         self.assertEqual(len(annual), len({(r['year'],r['series_id']) for r in annual}))
+
+    def test_atlas_reporting_years(self):
+        history = {}
+        for row in rows('species_year'):
+            history.setdefault(row['series_id'], {})[row['year']] = row
+        groups = Counter()
+        for item in rows('species_master'):
+            series = history[item['series_id']]
+            latest = series[max(series)]
+            self.assertEqual(item['last_year'], max(series))
+            self.assertEqual(item['latest_record'], latest['record_id'])
+            self.assertEqual(item['latest_closing'], latest['closing'])
+            group = item['report_group']
+            self.assertIn(group if group in latest['locator'] else {'Mammalia':'Mammals','Reptilia':'Reptiles'}[group], latest['locator'])
+            groups[group] += 1
+        self.assertEqual(sum(groups.values()),887)
+        self.assertEqual(sum('2024-25' not in items for items in history.values()),6)
