@@ -39,17 +39,17 @@ ARTICLE_ROOT = "https://www.frontiersin.org/journals/veterinary-science/articles
 
 def read_release(version, hashes):
     expected_files = FILES | {UPLOAD_ONLY}
-    if version in ("1.8.0","1.9.0","2.0.0","2.1.0","2.2.0"):
+    if version in ("1.8.0","1.9.0","2.0.0","2.1.0","2.2.0","2.3.0"):
         expected_files |= {"species_master.csv","name_review.csv","data_quality.csv","source_registry.csv"}
-    if version in ("1.3.0","1.4.0","1.5.0","1.6.0","1.7.0","1.8.0","1.9.0","2.0.0","2.1.0","2.2.0"):expected_files.add("photo_index.csv")
-    if version in ("0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0","1.0.0","1.1.0","1.2.0","1.2.1","1.3.0","1.4.0","1.5.0","1.6.0","1.7.0","1.8.0","1.9.0","2.0.0","2.1.0","2.2.0"):
+    if version in ("1.3.0","1.4.0","1.5.0","1.6.0","1.7.0","1.8.0","1.9.0","2.0.0","2.1.0","2.2.0","2.3.0"):expected_files.add("photo_index.csv")
+    if version in ("0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0","1.0.0","1.1.0","1.2.0","1.2.1","1.3.0","1.4.0","1.5.0","1.6.0","1.7.0","1.8.0","1.9.0","2.0.0","2.1.0","2.2.0","2.3.0"):
         expected_files |= ADDITIONS
-    if version in ("0.5.0","0.6.0", "0.7.0", "0.8.0", "0.9.0","1.0.0","1.1.0","1.2.0","1.2.1","1.3.0","1.4.0","1.5.0","1.6.0","1.7.0","1.8.0","1.9.0","2.0.0","2.1.0","2.2.0"): expected_files |= {"feeding.csv","enclosures.csv"}
-    if version in ("0.4.0","0.5.0","0.6.0", "0.7.0", "0.8.0", "0.9.0","1.0.0","1.1.0","1.2.0","1.2.1","1.3.0","1.4.0","1.5.0","1.6.0","1.7.0","1.8.0","1.9.0","2.0.0","2.1.0","2.2.0"):
+    if version in ("0.5.0","0.6.0", "0.7.0", "0.8.0", "0.9.0","1.0.0","1.1.0","1.2.0","1.2.1","1.3.0","1.4.0","1.5.0","1.6.0","1.7.0","1.8.0","1.9.0","2.0.0","2.1.0","2.2.0","2.3.0"): expected_files |= {"feeding.csv","enclosures.csv"}
+    if version in ("0.4.0","0.5.0","0.6.0", "0.7.0", "0.8.0", "0.9.0","1.0.0","1.1.0","1.2.0","1.2.1","1.3.0","1.4.0","1.5.0","1.6.0","1.7.0","1.8.0","1.9.0","2.0.0","2.1.0","2.2.0","2.3.0"):
         expected_files |= {"country_labels.csv", "care_intervals.csv"}
-    if version in ("0.9.0","1.0.0","1.1.0","1.2.0","1.2.1","1.3.0","1.4.0","1.5.0","1.6.0","1.7.0","1.8.0","1.9.0","2.0.0","2.1.0","2.2.0"): expected_files |= {"weekday_feeding.csv","institutions.csv"}
-    if version in ("0.8.0","0.9.0","1.0.0","1.1.0","1.2.0","1.2.1","1.3.0","1.4.0","1.5.0","1.6.0","1.7.0","1.8.0","1.9.0","2.0.0","2.1.0","2.2.0"): expected_files.add("feeding_matches.csv")
-    if version not in ("0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0","1.0.0","1.1.0","1.2.0","1.2.1","1.3.0","1.4.0","1.5.0","1.6.0","1.7.0","1.8.0","1.9.0","2.0.0","2.1.0","2.2.0") or set(hashes) != expected_files:
+    if version in ("0.9.0","1.0.0","1.1.0","1.2.0","1.2.1","1.3.0","1.4.0","1.5.0","1.6.0","1.7.0","1.8.0","1.9.0","2.0.0","2.1.0","2.2.0","2.3.0"): expected_files |= {"weekday_feeding.csv","institutions.csv"}
+    if version in ("0.8.0","0.9.0","1.0.0","1.1.0","1.2.0","1.2.1","1.3.0","1.4.0","1.5.0","1.6.0","1.7.0","1.8.0","1.9.0","2.0.0","2.1.0","2.2.0","2.3.0"): expected_files.add("feeding_matches.csv")
+    if version not in ("0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0","1.0.0","1.1.0","1.2.0","1.2.1","1.3.0","1.4.0","1.5.0","1.6.0","1.7.0","1.8.0","1.9.0","2.0.0","2.1.0","2.2.0","2.3.0") or set(hashes) != expected_files:
         raise ValueError("Unexpected release or file list")
     folder = ROOT / "data" / ("v" + version)
     payload = {}
@@ -242,7 +242,7 @@ def outputs(preview=False):
     v02.pop(UPLOAD_ONLY)
     v03 = read_release("0.3.0", config["v03_files"])
     v03.pop(UPLOAD_ONLY)
-    if (not preview and not config["kaggle_published"]) or config["kaggle_url"] != "https://www.kaggle.com/datasets/" + meta["id"] + "/versions/23":
+    if (not preview and not config["kaggle_published"]) or config["kaggle_url"] != "https://www.kaggle.com/datasets/" + meta["id"] + "/versions/24":
         raise ValueError("Verify Kaggle release before building")
     sources, obs = validate(current, previous)
     v04 = read_release("0.4.0",config["v04_files"])
@@ -283,6 +283,8 @@ def outputs(preview=False):
     v21.pop(UPLOAD_ONLY)
     v22 = read_release("2.1.0",config["v22_files"])
     v22.pop(UPLOAD_ONLY)
+    v23 = read_release("2.2.0",config["v23_files"])
+    v23.pop(UPLOAD_ONLY)
     charts = explorer(current, v08, records, index)
     result = {"index.html": render(config, sources, obs, charts), "assets/explorer.json": charts}
     result["organizations.html"] = organisations(config,current)
@@ -295,7 +297,7 @@ def outputs(preview=False):
         if key.endswith('.html'):
             from discovery import enhance
             result[key]=enhance(key,result[key]).replace(b'</nav>',menu+b'</nav>',1)
-    for asset in ('atlas.js','atlas.css','discovery.js','discovery.css'):
+    for asset in ('studio.js','atlas.js','atlas.css','discovery.js','discovery.css'):
         result[asset]=(SITE/asset).read_bytes()
     for name in STATIC:
         path = SITE / name
@@ -325,6 +327,7 @@ def outputs(preview=False):
         ("1.9.0", v20, "open-data", "2026-12-29"),
         ("2.0.0", v21, "open-data", "2026-12-29"),
         ("2.1.0", v22, "open-data", "2026-12-29"),
+        ("2.2.0", v23, "open-data", "2026-12-29"),
         (version, current, "open-data", config["prepared_on"]),
     ):
         result.update({f"data/v{release}/{key}": value for key, value in files.items()})
