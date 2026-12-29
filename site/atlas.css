@@ -227,3 +227,12 @@ a.atlas-link{color:#fff;display:flex;margin:18px auto;width:min(92%,1110px);font
 .field .shelf article[hidden]{display:none}
 .shelf summary{cursor:pointer;padding:12px 0}
 .shelf details{margin:12px 0}
+#developer pre,#schema{max-height:50vh;overflow:auto}
+#developer pre{background:#103d33;color:#f4f9e8;border-radius:14px;padding:18px;font:15px/1.55 monospace}
+#developer .studio-row{align-items:end}
+#file-link{padding:12px}
+#developer summary{cursor:pointer;padding:14px 0}
+#schema table{border-collapse:collapse;text-align:left}
+#schema :is(td,th){padding:10px;vertical-align:top;border-bottom:1px solid #96b5a6}
+#schema td:first-child{font-family:monospace}
+#developer code{overflow-wrap:anywhere}

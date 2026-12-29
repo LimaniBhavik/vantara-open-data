@@ -17,8 +17,8 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = Path("data/v2.5.0")
-ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v2.5.0.zip")
+DATA = Path("data/v2.6.0")
+ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v2.6.0.zip")
 V04_DATA = Path("data/v0.4.0")
 V04_ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.4.0.zip")
 V03_DATA = Path("data/v0.3.0")
@@ -51,6 +51,7 @@ RELEASES = (
     (Path("data/v2.2.0"), Path("downloads/vantara-gzrrc-open-data-v2.2.0.zip"), "v23_files", {"species_master.csv","name_review.csv","data_quality.csv","source_registry.csv"} | STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (Path("data/v2.3.0"), Path("downloads/vantara-gzrrc-open-data-v2.3.0.zip"), "v24_files", {"species_master.csv","name_review.csv","data_quality.csv","source_registry.csv"} | STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (Path("data/v2.4.0"), Path("downloads/vantara-gzrrc-open-data-v2.4.0.zip"), "v25_files", {"species_master.csv","name_review.csv","data_quality.csv","source_registry.csv"} | STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
+    (Path("data/v2.5.0"), Path("downloads/vantara-gzrrc-open-data-v2.5.0.zip"), "v26_files", {"species_master.csv","name_review.csv","data_quality.csv","source_registry.csv"} | STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (DATA, ARCHIVE, "files", {"species_master.csv","name_review.csv","data_quality.csv","source_registry.csv"} | STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (Path("data/v0.8.0"), Path("downloads/vantara-gzrrc-open-data-v0.8.0.zip"), "v08_files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv"}),
     (Path("data/v0.7.0"), Path("downloads/vantara-gzrrc-open-data-v0.7.0.zip"), "v07_files", STUDY_FILES | NEW_TABLES),
@@ -88,6 +89,8 @@ OUTPUTS.add(Path("countries.html"))
 OUTPUTS.update(map(Path, ["studio.js","studio.html"]))
 OUTPUTS.update(map(Path, ["care.js","care.html"]))
 OUTPUTS.update(map(Path, ["library.js","library.html"]))
+OUTPUTS.update(map(Path, ["developers.js","developers.html","api/v2.6.0/manifest.json"]))
+OUTPUTS.update(Path("api/v2.6.0") / (f.stem+"."+ext) for f in (ROOT/DATA).glob("*.csv") for ext in ("csv","json","parquet"))
 with (ROOT/DATA/"country_labels.csv").open() as stream:
     OUTPUTS.update(Path("countries/"+r["iso3"].lower()+".html") for r in csv.DictReader(stream))
 OUTPUTS.add(Path('subjects.html'))
@@ -183,11 +186,28 @@ class SiteTests(unittest.TestCase):
         self.publication["files"][name] = hashlib.sha256(path.read_bytes()).hexdigest()
         (self.root / "publication.json").write_text(json.dumps(self.publication))
 
+    def test_platform_files(self):
+        self.build()
+        directory = self.dist / 'api/v2.6.0'
+        manifest = json.loads((directory/'manifest.json').read_text())
+        self.assertEqual(set(manifest['tables']), {f.stem for f in (ROOT/DATA).glob('*.csv')})
+        for slug, table in manifest['tables'].items():
+            with (ROOT/DATA/(slug+'.csv')).open(newline='') as stream:
+                rows = list(csv.DictReader(stream))
+            self.assertEqual(rows, json.loads((directory/(slug+'.json')).read_text()))
+            self.assertEqual(len({r[table['key']] for r in rows}), table['rows'])
+            self.assertEqual(set(table['formats']), {'csv','json','parquet'})
+            for ext, info in table['formats'].items():
+                raw = (directory/(slug+'.'+ext)).read_bytes()
+                self.assertEqual(len(raw),info['bytes'])
+                self.assertEqual(hashlib.sha256(raw).hexdigest(),info['sha256'])
+                self.assertTrue(info['url'].endswith('/api/v2.6.0/'+slug+'.'+ext))
+
     def test_public_download_matches_reviewed_files(self):
         self.build()
         self.build("--check")
         self.assertEqual({p.relative_to(self.dist) for p in self.dist.rglob("*") if p.is_file()}, OUTPUTS)
-        self.assertEqual(self.publication["version"], "2.5.0")
+        self.assertEqual(self.publication["version"], "2.6.0")
         results = json.loads((self.dist / "search-index.json").read_text())
         self.assertEqual(sum("CARE131" in r[2] for r in results), 1)
         for _, _, _, url in results:

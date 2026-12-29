@@ -51,6 +51,6 @@ def geography(data, page):
             <small>{rid} · {esc(r.get('event_date') or period)}</small><h3>{esc(r['species'])} · {esc(subject)}</h3>
             <div class="journey">{route}</div><p>{esc(r.get('context',''))}</p>
             <a href="{esc(r['source_url'])}">{esc(r['locator'])} ↗</a></article>'''
-        body+='</div><p><a href="/data/v2.5.0/country_labels.csv">Map credits and coordinates</a> · <a href="/data/v2.5.0/README.md">Counting method</a></p></section>'
+        body+='</div><p><a href="/data/v2.6.0/country_labels.csv">Map credits and coordinates</a> · <a href="/data/v2.6.0/README.md">Counting method</a></p></section>'
         pages[(path(country)[1:] if country else 'countries')+'.html']=page(title,body)
     return pages

@@ -1,0 +1,16 @@
+<header><div><small>OPEN DATA · V2.6.0</small><h1>Developer platform</h1><p>Explore 19 tables. Read versioned files over HTTPS without an account or API key.</p><a href="/api/v2.6.0/manifest.json">Manifest, joins and SHA-256 checksums ↗</a></div></header>
+<section id="developer">
+<div class="studio-row"><label>Dataset<select id="resource"></select></label><label>Format<select id="format"><option>JSON</option><option>CSV</option><option>Parquet</option></select></label></div>
+<p id="about-data"></p><output id="stats" aria-live="polite">Loading schema…</output>
+<pre id="request" tabindex="0"></pre>
+<div class="studio-row"><a id="file-link" download>Download file ↓</a><button id="copy-url">Copy URL</button><button id="try">Preview rows</button><button id="verify">Verify SHA-256</button></div>
+<output id="result" role="status"></output>
+<pre id="sample" hidden tabindex="0"></pre>
+<details><summary>Checksums and changes since v2.5.0</summary><p id="changes"></p><code id="sha"></code></details>
+<h2>Integration examples</h2>
+<div class="studio-row"><label>Language<select id="lang"><option>Python</option><option>JavaScript</option><option>R</option></select></label><button id="copy-code">Copy example</button></div>
+<pre id="code" tabindex="0"></pre>
+<h2>Field dictionary</h2><p>CSV, JSON and Parquet preserve the source text, including empty strings. Types below describe how to interpret the values. Check units before converting. Filter locally after downloading the table.</p>
+<div id="schema" tabindex="0"></div>
+<h2>Attribution</h2><p id="origins"></p><p>Cite Vantara Open Data v2.6.0, the table, record ID and original source. Check the <a href="/data/v2.6.0/LICENSE.md">reuse terms</a> for third-party material. See the <a href="/data/v2.6.0/DATA_DICTIONARY.md">data dictionary</a> and <a href="/quality">coverage checks</a>.</p>
+</section><script defer src="/developers.js"></script>
