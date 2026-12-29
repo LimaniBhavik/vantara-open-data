@@ -439,7 +439,7 @@ for(const photo of document.querySelectorAll('figure img[referrerpolicy]')){
    const csv=[columns.join(','),...results.map(r=>columns.map(k=>quote(r[k])).join(','))].join('\r\n')
    const link=document.createElement('a')
    link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}))
-   link.download='vantara-'+(country||'world')+'-v2.3.0.csv'
+   link.download='vantara-'+(country||'world')+'-v2.4.0.csv'
    link.click()
    setTimeout(()=>URL.revokeObjectURL(link.href),5000)
   }catch{status.textContent='Download failed. Please retry.'}

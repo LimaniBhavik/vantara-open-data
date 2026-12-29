@@ -1,0 +1,12 @@
+<header><div><small>WILDLIFE CARE · V2.4</small><h1>Nutrition, recovery &amp; space</h1><p>Compare historical reports side by side. Each label keeps its original scope, from individual species to groups. These records are not veterinary recommendations.</p></div></header>
+<section id="care-lab">
+<div class="places"><a href="/care?first=Leopard&amp;second=Sloth+bear&amp;topic=weekday_feeding">Weekly menus</a><a href="/care?first=Sumatran+orangutan&amp;second=Elephant&amp;topic=care_intervals">Recovery milestones</a><a href="/care?first=Leopard&amp;second=Asiatic+lion&amp;topic=enclosures&amp;units=m%C2%B2">Big cat spaces</a></div>
+<div class="studio-row"><label>First label<select id="first"></select></label><label>Compare with<select id="second"></select></label>
+<label>Area unit<select id="units"><option>ft²</option><option>m²</option><option>acres</option></select></label></div>
+<div class="studio-row"><label>Evidence<select id="topic"><option value="">All evidence</option></select></label>
+<label>Space status<select id="space"><option value="">Reported and planned</option><option value="reported">Reported only</option><option value="planned">Planned only</option></select></label></div>
+<p id="care-status" role="status">Loading records…</p>
+<div class="studio-row"><button id="save-care" disabled>Download report ↓</button><button id="print-care">Print / PDF</button></div>
+<p>Bars count records within each section. Some sources cover the same animals or events. A missing record means the evidence is unknown. Exact admission-to-discharge stays remain unverified.</p>
+<div id="care-grid"></div>
+</section><script src="/care.js" defer></script>

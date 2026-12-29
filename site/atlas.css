@@ -205,3 +205,17 @@ a.atlas-link{color:#fff;display:flex;margin:18px auto;width:min(92%,1110px);font
 #values :is(th,td){padding:10px;text-align:right;white-space:nowrap;border-bottom:1px solid #a4bfb0}
 #values th:first-child{text-align:left}
 #studio summary{cursor:pointer;font-weight:600;padding:12px 0}
+#care-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#care-grid.solo{grid-template-columns:minmax(0,1fr)}
+.field #care-grid article{display:block;min-width:0;padding:16px;margin:0;background:#eff5eb;border:1px solid #b6cdbb;border-radius:18px}
+#care-grid h3{margin:0 0 8px}
+#care-grid progress{width:100%;accent-color:#146345}
+.care-list{max-height:48vh;overflow:auto;padding:4px}
+.care-list>div{border-top:1px solid #9db6aa;padding:16px 0}
+.care-list p{margin:6px 0}
+.care-list a,.care-list small{display:block;margin-top:8px;font-size:.9rem}
+@media(max-width:680px){#care-grid{grid-template-columns:minmax(0,1fr)}#care-grid h2{display:none}}
+@media print{#care-lab .studio-row,.directory,.crumbs{display:none!important}#care-grid{display:block}.care-list{max-height:none;overflow:visible}.care-list>div{break-inside:avoid}.care-list a:after{content:" " attr(href)}}
+.care-list .milestone{border-left:3px solid #638f71;padding-left:14px}
+.care-list .milestone b{display:block;margin-top:12px}
+#care-grid .care-list progress{display:block;accent-color:#a25413;margin-bottom:9px}

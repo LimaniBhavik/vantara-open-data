@@ -4,7 +4,7 @@ from collections import Counter
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT/'data/v2.3.0'
+DATA = ROOT/'data/v2.4.0'
 
 
 def rows(name):
@@ -89,3 +89,11 @@ class EvidenceCoverage(unittest.TestCase):
             linked = [r for r in rows(table) if r[key]]
             self.assertEqual(len({r['record_id'] for r in linked}), count)
             self.assertTrue(all(r[key] in countries for r in linked))
+
+    def test_explorer_joins(self):
+        feed={r['record_id'] for r in rows('feeding')}
+        rescues={r['record_id'] for r in rows('rescues')}
+        self.assertTrue(all(r['feeding_id'] in feed for r in rows('weekday_feeding')))
+        self.assertTrue(all(not r['rescue_id'] or r['rescue_id'] in rescues for r in rows('care_intervals')))
+        self.assertEqual(Counter(r['status'] for r in rows('enclosures')),{'reported':60,'planned':11})
+        self.assertEqual(len({r['species'] for r in rows('weekday_feeding')}),6)
