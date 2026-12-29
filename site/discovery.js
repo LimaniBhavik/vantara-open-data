@@ -141,3 +141,28 @@
     }
   }
 })()
+
+;(() => {
+  const guide = document.querySelector('#stories')
+  if (!guide) return
+  const controls = [...guide.querySelectorAll('.story-nav a')]
+  const panels = controls.map(link => document.getElementById(link.hash.slice(1)))
+  function select(index) {
+    controls.forEach((link, i) => {
+      if (i === index) link.setAttribute('aria-current', 'true')
+      else link.removeAttribute('aria-current')
+      panels[i].hidden = i !== index
+    })
+  }
+  function restore() {
+    select(Math.max(0, controls.findIndex(link => link.hash === location.hash)))
+  }
+  controls.forEach((link, i) => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    select(i)
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash)
+  }))
+  window.addEventListener('popstate', restore)
+  restore()
+})()

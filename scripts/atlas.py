@@ -11,7 +11,7 @@ def finder(preview):
     return f"""<section class="finder" data-mode="{mode}"><div class="kicker">887 profiles · 1,381 annual records</div><h2>Species profiles</h2>
     <input type="search" aria-label="Find species" placeholder="Search by common or scientific name">
     <output aria-live="polite">Loading profiles…</output><div class="tiles" tabindex="0"></div>
-    {link}<p>884 reference photos · 3 illustration-only profiles. <a href="/data/v1.9.0/photo_index.csv" download>Download image sources ↓</a> · <a href="/subjects.html">Browse care subjects and groups</a></p></section>"""
+    {link}<p>884 reference photos · 3 illustration-only profiles. <a href="/data/v2.0.0/photo_index.csv" download>Download image sources ↓</a> · <a href="/subjects.html">Browse care subjects and groups</a></p></section>"""
 
 
 def atlas(files, records):
@@ -27,7 +27,7 @@ def atlas(files, records):
         return (f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Vantara Open Data</title><link href="/atlas.css" rel="stylesheet"><script defer src="/atlas.js"></script>
 </head><body class="field"><main><nav class="directory" aria-label="Main navigation"><a href="/"><img src="/assets/tiger.svg" alt="">Vantara Open Data</a><a href="/species">Species</a><a href="/#inventory">Charts</a><a href="/#countries">Map</a><a href="/#updates">Updates</a><a href="/#sources">Sources</a><a href="/#download">Download ↓</a></nav>
-{body}<footer>Independent project · v1.9 · Sources credited beside each entry. Thanks to <a href="https://vantara.in/en">Vantara</a>, GZRRC, <a href="https://cza.nic.in/">CZA</a> and the cited researchers. <a href="/data/v1.9.0/LICENSE.md">Credits &amp; licensing</a></footer></main></body></html>''').encode()
+{body}<footer>Independent project · v2.0 · Sources credited beside each entry. Thanks to <a href="https://vantara.in/en">Vantara</a>, GZRRC, <a href="https://cza.nic.in/">CZA</a> and the cited researchers. <a href="/data/v2.0.0/LICENSE.md">Credits &amp; licensing</a></footer></main></body></html>''').encode()
     credits={r['series_id']:r for r in data['photo_index']}
     assert len(credits)==len(data['photo_index'])==887 and credits.keys()==groups.keys()
     master={r['series_id']:r for r in data['species_master']}
@@ -65,6 +65,8 @@ def atlas(files, records):
         motion=f'<div class="motion">{art}<small>Stylised illustration</small><button type="button" aria-pressed="false">Play movement</button></div>'
         if photo:portrait='<figure>'+portrait+'</figure>'
         else:motion+='<small>Reference photograph unavailable</small>'
+        if slug=='pelusios-upembae':
+            motion+='<p><a href="https://turtles.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?cat=CTAB_MEDIA&amp;epi=11&amp;id=7912">View museum specimen photographs at Naturalis ↗</a></p>'
         if slug=='abronia-aurita':
             motion+='<p><a href="https://www.gbif.org/occurrence/1320062788">Smithsonian specimen USNM 6769 and photo record ↗</a></p>'
         cards.append([slug,last['species'],last['scientific_name'],last['closing'],icon,photo,credit['photo_taxon']])

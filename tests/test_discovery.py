@@ -4,7 +4,7 @@ from collections import Counter
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT/'data/v1.9.0'
+DATA = ROOT/'data/v2.0.0'
 
 
 def rows(name):
