@@ -97,7 +97,7 @@
   })
   if(!nums.length)text(430,240,'No comparable values for this selection',18,'#123e31','middle')
   text(24,417,note,14)
-  text(24,444,'Vantara Open Data v2.4.0 · '+(dataset.value==='inventory'?'species_year':dataset.value)+'.csv · Gaps are unknown · vantara-open-data.pages.dev/studio',13)
+  text(24,444,'Vantara Open Data v2.5.0 · '+(dataset.value==='inventory'?'species_year':dataset.value)+'.csv · Gaps are unknown · vantara-open-data.pages.dev/studio',13)
   $('values').replaceChildren()
   const table=node($('values'),'table','')
   const head=node(table,'tr','')
@@ -112,11 +112,11 @@
    const a=node($('proof'),'a',r.key+' · '+r.period+' · '+r.amount+' · '+r.record_id+' · '+r.locator+' ↗')
    a.href=r.source_url
   })
-  filtered=filtered.map(r=>({...r,release:'2.4.0',measure:metric.value,chart_value:series[selected.indexOf(r.key)][periods.indexOf(r.period)],chart_url:location.href}))
+  filtered=filtered.map(r=>({...r,release:'2.5.0',measure:metric.value,chart_value:series[selected.indexOf(r.key)][periods.indexOf(r.period)],chart_url:location.href}))
  }
  function save(blob,type){
   const a=document.createElement('a')
-  a.href=URL.createObjectURL(blob);a.download='vantara-'+dataset.value+'-2.4.0.'+type;a.click()
+  a.href=URL.createObjectURL(blob);a.download='vantara-'+dataset.value+'-2.5.0.'+type;a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }
  $('actions').onclick=async e=>{

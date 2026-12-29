@@ -1,0 +1,80 @@
+source_key,domain,source_url,source_group,tables,link_check,checked_on
+REF-a2e17969994cc7,api.sci.gov.in,https://api.sci.gov.in/supremecourt/2025/44109/44109_2025_11_36_64221_Order_15-Sep-2025.pdf,external,institutions,200,2026-12-29
+REF-b47effbaddb019,api.sci.gov.in,https://api.sci.gov.in/supremecourt/2026/32519/32519_2026_11_1502_77301_Judgement_18-Dec-2026.pdf,external,institutions,200,2026-12-29
+REF-f6c7e4fc1f1729,apnews.com,https://apnews.com/article/10e16dc6d7854a882b9716805ca1ee70,external,care | care_intervals,403,2026-12-29
+REF-d5fa5d1d453f1c,archive.arunachaltimes.in,https://archive.arunachaltimes.in/index.php/2025/01/25/pccf-issues-clarification-on-elephant-transportation-to-gujarat/,external,rescues,200,2026-12-29
+REF-a6b7f7a32621fa,beta.reliancefoundation.org,https://beta.reliancefoundation.org/sites/default/files/2026-01/RF_Annual%20Report_%202024-2025_020126_Final_low_0.pdf,primary institution,rescues,ConnectionError,2026-12-29
+REF-497e83a558cce9,cms.vantara.in,https://cms.vantara.in/uploads/AR_GZRRC_2020_2021_4eded303fb.pdf,primary institution,annual_reports | feeding,200,2026-12-29
+REF-d9d5ec816dd536,cms.vantara.in,https://cms.vantara.in/uploads/AR_GZRRC_2021_2022_800a859433.pdf,primary institution,annual_reports | feeding | institutions | rescues | weekday_feeding,200,2026-12-29
+REF-16afddefe605b0,cms.vantara.in,https://cms.vantara.in/uploads/AR_GZRRC_2022_2023_649b8a7099.pdf,primary institution,enclosures | feeding | feeding_matches,200,2026-12-29
+REF-a169b5d4a34646,cms.vantara.in,https://cms.vantara.in/uploads/AR_GZRRC_2023_2024_294664e9d5.pdf,primary institution,enclosures,200,2026-12-29
+REF-cb33356b1d0737,cms.vantara.in,https://cms.vantara.in/uploads/Coffee_Table_Book_Oct_26_ed7e045946.pdf,primary institution,care | care_intervals | feeding | rescues,200,2026-12-29
+REF-f1e79f37705cdc,cms.vantara.in,https://cms.vantara.in/uploads/FINAL_MADAGASCAR_SIGNS_MOU_WITH_VANTARA_c0326f6180.pdf,primary institution,institutions,200,2026-12-29
+REF-7973ab99444617,cms.vantara.in,https://cms.vantara.in/uploads/FINAL_PR_20_BLACKBUCKS_REWILDED_IN_BANNI_GRASSLANDS_fb695a7ce9.pdf,primary institution,care,200,2026-12-29
+REF-c7027615b2d149,cms.vantara.in,https://cms.vantara.in/uploads/FINAL_PR_Vantara_to_Reintroduce_41_Spix_s_Macaws_into_Wild_7_11_25_804dc60689.pdf,primary institution,care | care_intervals,200,2026-12-29
+REF-751dfbb48a3d8b,cms.vantara.in,https://cms.vantara.in/uploads/GZRRC_ANNUAL_REPORT_2025_Low_Res_121b814ce7.pdf,primary institution,annual_reports | care | feeding | institutions | rescues,200,2026-12-29
+REF-5a6468764d2c52,cms.vantara.in,https://cms.vantara.in/uploads/Impact_of_Food_Enrichment_and_Feeding_Time_on_Leopards_739e98c696.pdf,primary institution,care | care_intervals | enclosures | feeding,200,2026-12-29
+REF-3847b36770dd72,cms.vantara.in,https://cms.vantara.in/uploads/Innovation_in_Zoo_Designing_76bb56e9c5.pdf,primary institution,care | enclosures | feeding,200,2026-12-29
+REF-70d9b3787ef974,cms.vantara.in,https://cms.vantara.in/uploads/International_Journal_of_Zoology_2026_Allwin_Immobilisation_and_Socialisation_Strategies_in_African_Wild_Dogs_Lycaon_2fd088628d.pdf,primary institution,care | care_intervals | enclosures | feeding,200,2026-12-29
+REF-bab95e21945a41,cms.vantara.in,https://cms.vantara.in/uploads/Media_Statement_Letter_to_CITES_MA_India_and_Voluntary_Commitments_cfb4a786f5.pdf,primary institution,institutions,200,2026-12-29
+REF-e03527e49bfe95,cms.vantara.in,https://cms.vantara.in/uploads/Positive_Reinforcement_Training_Improves_Behaviour_and_Welfare_of_Captive_Indian_Leopards_Panthera_pardus_fusca_6d4281c414.pdf,primary institution,care | care_intervals | enclosures | feeding | rescues,200,2026-12-29
+REF-98487438c0862f,cms.vantara.in,https://cms.vantara.in/uploads/TIMES_OF_VANTARA_Apr_Jun_26_11mb_1da384ab38.pdf,primary institution,care | enclosures | feeding,200,2026-12-29
+REF-6eecb602ef808e,cms.vantara.in,https://cms.vantara.in/uploads/Vet_Record_Case_Reports_2026_Tambe_Pyometra_260806_122404_f31dae1648.pdf,primary institution,care | care_intervals,200,2026-12-29
+REF-720569423b5144,cms.vantara.in,https://cms.vantara.in/uploads/vru70194_LR_b88e8738ed.pdf,primary institution,care | care_intervals,200,2026-12-29
+REF-54895d592300bd,creativecommons.org,https://creativecommons.org/licenses/by/4.0/,external,sources,200,2026-12-29
+REF-0a13de3e5938c4,crossmark.crossref.org,https://crossmark.crossref.org/dialog/?doi=10.3389%2Ffvets.2026.1747860&domain=www.frontiersin.org&uri_scheme=https%3A,external,sources,200,2026-12-29
+REF-daf2e431f463bb,crossmark.crossref.org,https://crossmark.crossref.org/dialog/?doi=10.3389%2Ffvets.2026.1885581&domain=www.frontiersin.org&uri_scheme=https%3A,external,sources,200,2026-12-29
+REF-76a7f65734637f,crossmark.crossref.org,https://crossmark.crossref.org/dialog/?doi=10.3389%2Ffvets.2026.1914647&domain=www.frontiersin.org&uri_scheme=https%3A,external,sources,200,2026-12-29
+REF-b3b0080275f7d4,crossmark.crossref.org,https://crossmark.crossref.org/dialog/?doi=10.3389%2Ffvets.2026.1947331&domain=www.frontiersin.org&uri_scheme=https%3A,external,sources,200,2026-12-29
+REF-b0a1248143dfd8,crossmark.crossref.org,https://crossmark.crossref.org/dialog/?doi=10.3389%2Ffvets.2026.1976942&domain=www.frontiersin.org&uri_scheme=https%3A,external,sources,200,2026-12-29
+REF-66ddbac92a91ac,cza.nic.in,https://cza.nic.in/uploads/documents/inventory/inventory2425.pdf,primary institution,annual_reports,ConnectTimeout,2026-12-29
+REF-59b072948b5508,cza.nic.in,https://cza.nic.in/uploads/documents/reports/english/AR_greenszoojam_2223.pdf,primary institution,annual_reports,ConnectTimeout,2026-12-29
+REF-a398c715825ef9,cza.nic.in,https://cza.nic.in/uploads/documents/zoos/plan/english/MP_greens.pdf,primary institution,enclosures,ConnectTimeout,2026-12-29
+REF-748b17936da961,cza.nic.in,https://cza.nic.in/uploads/documents/zoos/zoo-status/english/518.pdf,primary institution,institutions,ConnectTimeout,2026-12-29
+REF-7668929505405f,economictimes.indiatimes.com,https://economictimes.indiatimes.com/news/company/corporate-trends/anant-ambanis-vantara-aids-timely-rescue-of-an-ailing-elephant-and-her-calf-team-travels-3500kms-from-jamnagar-to-tripura/articleshow/110134082.cms,external,care | care_intervals,200,2026-12-29
+REF-f11b7f2f70529b,indianexpress.com,https://indianexpress.com/article/cities/ahmedabad/ambanis-jamnagar-zoo-gets-buffaloes-and-goats-which-were-rescued-near-indo-nepal-border-9719793/,external,rescues,200,2026-12-29
+REF-b606cf007feef4,indianexpress.com,https://indianexpress.com/article/cities/ahmedabad/vantara-over-2k-rescued-animals-find-a-state-of-the-art-home-9182743/,external,rescues,200,2026-12-29
+REF-7317062a9fed0e,indianexpress.com,https://indianexpress.com/article/cities/mumbai/vantara-over-2k-rescued-animals-find-a-state-of-the-art-home-9182743/,external,rescues,200,2026-12-29
+REF-55fd681d22ed77,indianexpress.com,https://indianexpress.com/article/cities/pune/after-13-months-at-vantara-madhuri-the-elephant-gets-grand-welcome-in-kolhapur-10874509/,external,care | care_intervals | rescues,200,2026-12-29
+REF-2f52a601a109d2,indianexpress.com,https://indianexpress.com/article/cities/pune/madhuris-nandani-satellite-rehab-centre-likely-in-six-eight-months-vantara-ceo-10876154/,external,enclosures | feeding,200,2026-12-29
+REF-9a0d34a1c8273e,indianexpress.com,https://indianexpress.com/article/india/tripura-vantara-gujarat-ailing-elephant-9309657/,external,rescues,200,2026-12-29
+REF-6ceabbc53f576f,jknewstoday.com,https://jknewstoday.com/wp-content/uploads/2024/02/26022024-MR-Reliance-Foundation-announces-Vantara-.pdf,external,rescues,200,2026-12-29
+REF-a45f6f76a7955e,orangutanprotection.com,https://orangutanprotection.com/2026/10/a-great-love-for-rocky/,external,rescues,200,2026-12-29
+REF-63fc36e64a3f2c,politica.expansion.mx,https://politica.expansion.mx/estados/2023/03/11/asociacion-mexicana-envia-200-tigres-a-la-india-para-evitar-extincion,external,rescues,200,2026-12-29
+REF-ba09323a843df1,pulitzercenter.org,https://pulitzercenter.org/stories/costs-reliances-wildlife-ambitions,external,rescues,200,2026-12-29
+REF-44e91f0785f76f,raw.githubusercontent.com,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson,external,country_labels,200,2026-12-29
+REF-c2eb27fe0e2307,raw.githubusercontent.com,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_admin_0_countries.geojson,external,country_labels,200,2026-12-29
+REF-7c29fdc75b6ef7,theprint.in,https://theprint.in/india/euthanasia-bound-maya-gets-second-chance-at-life/3092471/,external,rescues,200,2026-12-29
+REF-415d4bd9f2eb32,timesofindia.indiatimes.com,https://timesofindia.indiatimes.com/india/rescued-from-assam-ailing-elephant-maniki-begins-a-new-chapter-at-anant-ambanis-vantara/articleshow/132027782.cms,external,rescues,403,2026-12-29
+REF-bb35171ba552d3,vantara.in,https://vantara.in/en,primary institution,institutions,200,2026-12-29
+REF-85d614345d963c,vantara.in,https://vantara.in/en/about-us,primary institution,institutions | rescues,200,2026-12-29
+REF-3472c6099f289a,vantara.in,https://vantara.in/en/resources,primary institution,institutions,200,2026-12-29
+REF-1629d524f892ad,wapfsa.org,https://wapfsa.org/wp-content/uploads/2025/02/AR_gzzrjamnagar_2324.pdf,external,annual_reports | care | enclosures | feeding | transfers,200,2026-12-29
+REF-3822df4600b619,web.archive.org,https://web.archive.org/web/20260510145452id_/https://cza.nic.in/uploads/documents/inventory/inventory2425.pdf,external,annual_reports,200,2026-12-29
+REF-bd787710bdd098,www.deccanchronicle.com,https://www.deccanchronicle.com/lifestyle/environment/the-gentle-giants-of-vantara-the-stories-of-gauri-bahadur-madhuri-joymotis-rescue-rehabilitation-1982113,external,rescues,200,2026-12-29
+REF-b7c2d01cd18640,www.freepressjournal.in,https://www.freepressjournal.in/indore/after-nine-years-in-ujjains-mahakal-processions-elephant-shyamu-moves-to-vantara-in-gujarat-for-treatment,external,rescues,200,2026-12-29
+REF-230f9eb36655e8,www.frontiersin.org,https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2026.1747860/full,publication,observations | sources,200,2026-12-29
+REF-593653d392531e,www.frontiersin.org,https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2026.1857325/full,publication,care | care_intervals | feeding,200,2026-12-29
+REF-7e222e7a0ef7c7,www.frontiersin.org,https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2026.1885581/full,publication,care | care_intervals | enclosures | feeding | observations | sources,200,2026-12-29
+REF-61f5a729d9256e,www.frontiersin.org,https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2026.1914647/full,publication,observations | sources,200,2026-12-29
+REF-92b5f865ea8be8,www.frontiersin.org,https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2026.1947331/full,publication,care | care_intervals | enclosures | feeding | observations | sources,200,2026-12-29
+REF-38641c62210230,www.frontiersin.org,https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2026.1976942/full,publication,observations | sources,200,2026-12-29
+REF-c9a82f03c1d5d6,www.gzrrc.in,https://www.gzrrc.in/,primary institution,institutions,200,2026-12-29
+REF-a71a90a0304013,www.kehutanan.go.id,https://www.kehutanan.go.id/news/kemenhut-pulangkan-orangutan-sumatera-korban-perdagangan-ilegal-dari-india-rocky-kini-bernama-heera,external,care | care_intervals,200,2026-12-29
+REF-5c8cbfa73cbd90,www.kehutanan.go.id,https://www.kehutanan.go.id/news/menhut-raja-antoni-pimpin-pelepasliaran-20-kura-kura-rote-satwa-endemik-terlangka-di-dunia,external,care | care_intervals,200,2026-12-29
+REF-059930aaacabca,www.livemint.com,https://www.livemint.com/news/india/at-ambanis-jamnagar-rescue-centre-elephants-dine-like-royalty-with-ragi-laddu-apples-sneak-peek-into-their-menu-11710648939408.html,external,feeding,200,2026-12-29
+REF-b65a2f6d592586,www.moneycontrol.com,https://www.moneycontrol.com/news/india/a-fight-for-survival-7-week-old-elephant-calf-raja-airlifted-to-vantara-for-treatment-14085761.html/amp,external,care | care_intervals,200,2026-12-29
+REF-b11042690642f4,www.moneycontrol.com,https://www.moneycontrol.com/news/india/second-chance-bahrain-s-abandoned-animals-find-hope-through-vantara-s-rescue-operation-12956064.html,external,rescues,200,2026-12-29
+REF-5dc0fd6719e7e4,www.nenow.in,https://www.nenow.in/top-news/transfer-of-seized-animals-from-assam-zoo-to-anant-ambanis-vantara-raises-questions.html,external,care | care_intervals | rescues,ConnectionError,2026-12-29
+REF-0eadd127220995,www.onmanorama.com,https://www.onmanorama.com/news/kerala/2025/08/25/vanathara-treatment-puthupally-sadhu.html,external,care | care_intervals | rescues,200,2026-12-29
+REF-b56c153c620fe7,www.petaindia.com,https://www.petaindia.com/blog/after-killing-of-mahout-iskcon-mayapur-elephants-sent-to-vantara-for-rehabilitation-following-peta-india-campaign/,external,rescues,403,2026-12-29
+REF-dfb3cfd883f0e9,www.petaindia.com,https://www.petaindia.com/blog/victory-abused-amer-fort-elephant-malti-sent-to-a-sanctuary-for-rehabilitation-following-vigorous-peta-india-campaign/,external,rescues,403,2026-12-29
+REF-f638e45ad891a9,www.pib.gov.in,https://www.pib.gov.in/PressReleasePage.aspx?PRID=2108074&reg=48&lang=2,primary institution,institutions,403,2026-12-29
+REF-5cd8e3628c2932,www.ptinews.com,https://www.ptinews.com/detail/national/Injured-two-month-old-elephant-calf-airlifted-from-Assam-to-Gujarat-for-treatment/4279084,external,rescues,200,2026-12-29
+REF-97d8b2e089ceb6,www.reliancefoundation.org,https://www.reliancefoundation.org/insights/mohini-the-loneliest-elephant-rescued-and-finds-a-new-family-in-jamnagar,primary institution,care | rescues,200,2026-12-29
+REF-e2490df69a2269,www.reliancefoundation.org,https://www.reliancefoundation.org/insights/stories/chintu-the-little-otter-who-learned-to-swim,primary institution,care | feeding,200,2026-12-29
+REF-b0591ceda57dfc,www.reliancefoundation.org,https://www.reliancefoundation.org/insights/stories/scarred-but-unbroken-vaibhavs-transformation-from-cage-to-care,primary institution,care | rescues,200,2026-12-29
+REF-bc57eb12d66641,www.ril.com,https://www.ril.com/about/corporate-social-responsibility/reliance-foundation,external,institutions,200,2026-12-29
+REF-dc1746a12092d5,www.rktewt.in,https://www.rktewt.in/,external,institutions,200,2026-12-29
+REF-8e535b107d5b53,www.teraz.sk,https://www.teraz.sk/regiony/selmy-z-ranca-v-ziline-brodne-previez/745161-clanok.html,external,rescues,200,2026-12-29
+REF-d55b13f59d06aa,www.tribuneindia.com,https://www.tribuneindia.com/news/india/vantara-unveils-edutainment-videos-to-make-a-difference-in-wildlife-preservation/,external,rescues,200,2026-12-29

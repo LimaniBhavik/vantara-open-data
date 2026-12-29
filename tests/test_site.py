@@ -17,8 +17,8 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = Path("data/v2.4.0")
-ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v2.4.0.zip")
+DATA = Path("data/v2.5.0")
+ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v2.5.0.zip")
 V04_DATA = Path("data/v0.4.0")
 V04_ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.4.0.zip")
 V03_DATA = Path("data/v0.3.0")
@@ -50,6 +50,7 @@ RELEASES = (
     (Path("data/v2.1.0"), Path("downloads/vantara-gzrrc-open-data-v2.1.0.zip"), "v22_files", {"species_master.csv","name_review.csv","data_quality.csv","source_registry.csv"} | STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (Path("data/v2.2.0"), Path("downloads/vantara-gzrrc-open-data-v2.2.0.zip"), "v23_files", {"species_master.csv","name_review.csv","data_quality.csv","source_registry.csv"} | STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (Path("data/v2.3.0"), Path("downloads/vantara-gzrrc-open-data-v2.3.0.zip"), "v24_files", {"species_master.csv","name_review.csv","data_quality.csv","source_registry.csv"} | STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
+    (Path("data/v2.4.0"), Path("downloads/vantara-gzrrc-open-data-v2.4.0.zip"), "v25_files", {"species_master.csv","name_review.csv","data_quality.csv","source_registry.csv"} | STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (DATA, ARCHIVE, "files", {"species_master.csv","name_review.csv","data_quality.csv","source_registry.csv"} | STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (Path("data/v0.8.0"), Path("downloads/vantara-gzrrc-open-data-v0.8.0.zip"), "v08_files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv"}),
     (Path("data/v0.7.0"), Path("downloads/vantara-gzrrc-open-data-v0.7.0.zip"), "v07_files", STUDY_FILES | NEW_TABLES),
@@ -86,6 +87,7 @@ OUTPUTS.update(subject_outputs())
 OUTPUTS.add(Path("countries.html"))
 OUTPUTS.update(map(Path, ["studio.js","studio.html"]))
 OUTPUTS.update(map(Path, ["care.js","care.html"]))
+OUTPUTS.update(map(Path, ["library.js","library.html"]))
 with (ROOT/DATA/"country_labels.csv").open() as stream:
     OUTPUTS.update(Path("countries/"+r["iso3"].lower()+".html") for r in csv.DictReader(stream))
 OUTPUTS.add(Path('subjects.html'))
@@ -185,7 +187,7 @@ class SiteTests(unittest.TestCase):
         self.build()
         self.build("--check")
         self.assertEqual({p.relative_to(self.dist) for p in self.dist.rglob("*") if p.is_file()}, OUTPUTS)
-        self.assertEqual(self.publication["version"], "2.4.0")
+        self.assertEqual(self.publication["version"], "2.5.0")
         results = json.loads((self.dist / "search-index.json").read_text())
         self.assertEqual(sum("CARE131" in r[2] for r in results), 1)
         for _, _, _, url in results:
