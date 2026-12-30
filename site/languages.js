@@ -1,6 +1,7 @@
 // Translate interface strings locally. Preserve source names, code and stored field values.
 ;(() => {
-  const entries = `Home|मुखपृष्ठ|મુખ્ય પૃષ્ઠ
+  const entries = `Wildlife Knowledge Hub|वन्यजीव ज्ञान केंद्र|વન્યજીવ જ્ઞાન કેન્દ્ર
+Home|मुखपृष्ठ|મુખ્ય પૃષ્ઠ
 Search|खोजें|શોધો
 Explore all|सभी देखें|બધું જુઓ
 Reading settings|पढ़ने की सेटिंग|વાંચન સેટિંગ્સ
@@ -140,6 +141,13 @@ Global Wildlife Intelligence · v3.1|वैश्विक वन्यजीव
     location.assign(url.href)
   }
   try {localStorage.setItem('vod-lang',lang)} catch {}
+  const profile=location.pathname.match(/^\/(species|countries)\/([a-z0-9-]+)(?:\.html)?$/)
+  if(profile){
+    const hub=document.createElement('a')
+    hub.href=profile[1]==='species'?'/hub?q='+profile[2]+'#species':'/hub?country='+profile[2].toUpperCase()
+    hub.textContent='Wildlife Knowledge Hub'
+    document.querySelector('.crumbs')?.append(' · ',hub)
+  }
   if(lang==='en') return
   document.documentElement.lang=lang
   const translate=text=>dictionary.get(text.trim())?.[langs.indexOf(lang)]

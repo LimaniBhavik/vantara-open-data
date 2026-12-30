@@ -1,0 +1,15 @@
+header a{color:#d4f398}
+#place{max-width:24em}
+#metrics,#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:.8em;margin:1em 0}
+#metrics button{text-align:left}
+#metrics strong{font-size:1.8em;display:block}
+#cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,23em),1fr))}
+#cards article{background:#f3f6ee;border-radius:1em;padding:1.1em;border:1px solid #d9e4d6}
+#cards article p{margin:.5em 0}
+#cards article i{display:block}
+#evidence{max-height:24em;overflow:auto}
+#evidence a{display:block;border-top:1px solid #cadbd3;padding:.7em 0}
+#count,#total{font-weight:bold}
+button:disabled{opacity:.5;cursor:default}
+.tools label{flex:1 1 15em}
+@media print{#evidence{max-height:none}#cards article{break-inside:avoid}}

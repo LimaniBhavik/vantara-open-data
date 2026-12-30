@@ -136,3 +136,26 @@ class DashboardTest(unittest.TestCase):
         for version, metrics in history.items():
             self.assertTrue((ROOT/'dist/data'/version/'data_quality.csv').is_file())
             self.assertTrue(all(0 <= n <= total for n,total in metrics.values()))
+
+
+class KnowledgeTest(unittest.TestCase):
+    def test_taxon_snapshot(self):
+        snapshot = json.loads((ROOT/'site/knowledge.json').read_text())
+        master = {r['series_id']: r for r in rows('species_master')}
+        self.assertEqual(len(snapshot), len({r['id'] for r in snapshot.values()}))
+        for key, record in snapshot.items():
+            self.assertEqual(master[key]['inventory_name'], record['scientific'])
+            self.assertTrue(master[key]['taxon_link'].endswith('/'+record['id']))
+            if 'code' in record:
+                self.assertTrue(record['iucn'].isdigit())
+                self.assertIn(record['edition'], (ROOT/'site/hub.js').read_text())
+        self.assertEqual([sum(k in r for r in snapshot.values()) for k in ['hi','gu','map','code']], [415,39,394,644])
+
+    def test_translated_library(self):
+        summaries = json.loads((ROOT/'site/summaries.json').read_text())
+        expected = {r['source_id'] for t in ['annual_reports','sources'] for r in rows(t)}
+        self.assertEqual(set(summaries), expected)
+        for texts in summaries.values():
+            self.assertEqual(len(set(texts)), 3)
+            self.assertRegex(texts[1], '[ऀ-ॿ]')
+            self.assertRegex(texts[2], '[઀-૿]')

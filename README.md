@@ -1,5 +1,11 @@
 # Vantara Open Data
 
+[Wildlife Knowledge Hub v3.2](https://vantara-open-data.pages.dev/hub) connects country evidence, regional names and published range maps. [Research library](https://vantara-open-data.pages.dev/library) summaries are available in English, Hindi and Gujarati.
+
+The [reference snapshot](site/knowledge.json) is separate from the v2.8.0 observations. On 30 December 2026 we checked 675 linked Wikidata entities. We required the taxon name (P225) to match the inventory name exactly. Regional labels retain the Wikidata spelling. They can vary locally. Map links use a single unqualified P181 statement and point to Commons for the original scope, date and license. Maps are not redistributed.
+
+Conservation codes use one unqualified P141 statement with a cited edition (P248), taxon ID (P627) and reference retrieval date (P813). Preferred statements take precedence over normal statements and deprecated statements are excluded. The reference retrieval date is not an assessment date. Consult the current IUCN Red List before using historical categories. Missing metadata implies no conclusion about a species.
+
 Global Wildlife Intelligence v3.1 · [English](https://vantara-open-data.pages.dev/global?lang=en) · [हिन्दी](https://vantara-open-data.pages.dev/global?lang=hi) · [ગુજરાતી](https://vantara-open-data.pages.dev/global?lang=gu)
 
 Compare year-end counts or changes from the preceding year. Filter rescue accounts independently using the country map. Choose a title and sections for your report. Shared navigation and key controls support English, Hindi and Gujarati. Research text and original records may remain in English. Download the current view as a standalone HTML report or print to PDF. The workspace reads the v2.8.0 API and preserves original names, record identifiers and source references.

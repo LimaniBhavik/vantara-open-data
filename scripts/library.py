@@ -14,6 +14,7 @@ TOPICS = {
 
 def library(data):
     meta = json.loads((Path(__file__).parents[1]/'site/bibliography.json').read_text())
+    summaries = json.loads((Path(__file__).parents[1]/'site/summaries.json').read_text())
     cards = []
     for r in data['sources']:
         key = r['source_id']
@@ -49,10 +50,11 @@ def library(data):
     <div class="shelf" tabindex="0" role="region" aria-label="Research results">'''
     for c in sorted(cards,key=lambda x:x['date'],reverse=True):
         k=c['key']
+        description = ''.join(f'<p class="summary32" lang="{lang}">{e(text)}</p>' for lang,text in zip(('en','hi','gu'),summaries[k]))
         citation={f:c[f] for f in ('key','date','title','authors','publisher','doi','url','group')}
         html+=f'''<article data-ref="{e(json.dumps(citation,ensure_ascii=False))}" data-tags="{e(c['tags'])}">
         <small>{k} · {c["group"]} · {c["date"]}</small>
-        <h2>{e(c["title"])}</h2><p>{e(" | ".join(c["authors"]))}</p><b>{e(c["note"])}</b>
+        <h2>{e(c["title"])}</h2><p>{e(" | ".join(c["authors"]))}</p><b>{e(c["note"])}</b>{description}
         <p><a href="{e(c['url'])}">Open source ↗</a> · {e(c['publisher'])}</p>{c['detail']}
         <div class="studio-row"><button data-format="bib">BibTeX</button><button data-format="ris">RIS</button></div></article>'''
     return html+'''</div><p>Journal metadata checked against <a href="https://www.crossref.org/">Crossref</a>. Filings use descriptive titles and reporting periods. Publication years are omitted when unknown.</p></section><script src="/library.js" defer></script>'''

@@ -118,3 +118,5 @@ html.still,html.still *,html.still *::before,html.still *::after{scroll-behavior
 html:is(:lang(hi),:lang(gu)) :is(h1,h2,h3,button,summary){line-height:1.45;letter-spacing:normal}
 html:is(:lang(hi),:lang(gu)) nav{flex-wrap:wrap}
 @media(max-width:420px){html:is(:lang(hi),:lang(gu)) #hero-title{font-size:clamp(2rem,10vw,2.5rem);overflow-wrap:anywhere}}
+.summary32{display:none}
+html[lang=en] .summary32[lang=en],html[lang=hi] .summary32[lang=hi],html[lang=gu] .summary32[lang=gu]{display:block}

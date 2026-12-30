@@ -1,5 +1,6 @@
 'use strict'
 const labels = {
+  hub:'Wildlife Knowledge Hub|वन्यजीव ज्ञान केंद्र|વન્યજીવ જ્ઞાન કેન્દ્ર',
   title:'Global Wildlife Intelligence|वैश्विक वन्यजीव विश्लेषण|વૈશ્વિક વન્યજીવ વિશ્લેષણ',
   report:'Report sections|रिपोर्ट के भाग|અહેવાલના વિભાગો',
   both:'Both sections|दोनों भाग|બંને વિભાગો',

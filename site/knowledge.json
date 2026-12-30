@@ -1,0 +1,6098 @@
+{
+ "abronia-lythrochila": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2821960",
+  "iucn": "63680",
+  "map": "Abronia lythrochila distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Abronia lythrochila"
+ },
+ "abronia-martindelcampoi": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q2821961",
+  "iucn": "63681",
+  "map": "Abronia martindelcampoi distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Abronia martindelcampoi"
+ },
+ "abronia-taeniata": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "id": "Q2708393",
+  "iucn": "63691",
+  "map": "Abronia taeniata distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Abronia taeniata"
+ },
+ "acanthophis-antarcticus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1454860",
+  "iucn": "42492756",
+  "map": "Common Death Adder.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Acanthophis antarcticus"
+ },
+ "acanthophis-rugosus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2822573",
+  "iucn": "177483",
+  "retrieved": "2023-01-03",
+  "scientific": "Acanthophis rugosus"
+ },
+ "acanthophis-wellsi": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2822572",
+  "iucn": "42492807",
+  "retrieved": "2023-01-03",
+  "scientific": "Acanthophis wellsi"
+ },
+ "acinonyx-jubatus": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "gu": "ચિત્તો",
+  "hi": "चीता",
+  "id": "Q23907",
+  "iucn": "219",
+  "map": "Acinonyx jubatus subspecies range IUCN 2015 (cropped).png",
+  "rangeSource": "https://www.catsg.org/living-species-cheetah",
+  "rangeText": {
+   "en": "Parts of Africa and a remnant Asiatic population in Iran.",
+   "gu": "આફ્રિકાના કેટલાક ભાગો અને ઈરાનમાં બચેલી એશિયાઈ વસ્તી.",
+   "hi": "अफ्रीका के कुछ भाग और ईरान में बची एशियाई आबादी।"
+  },
+  "retrieved": "2023-01-02",
+  "scientific": "Acinonyx jubatus"
+ },
+ "acinonyx-jubatus-soemmeringii": {
+  "id": "Q20720735",
+  "map": "Acinonyx jubatus subspecies range.png",
+  "scientific": "Acinonyx jubatus soemmeringii"
+ },
+ "acrantophis-dumerili": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "बोआ ड्यूमेरिली",
+  "id": "Q911147",
+  "iucn": "282",
+  "retrieved": "2023-01-02",
+  "scientific": "Acrantophis dumerili"
+ },
+ "acryllium-vulturinum": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "वल्चरीन गिनीफाउल",
+  "id": "Q390270",
+  "iucn": "22679572",
+  "retrieved": "2021-12-27",
+  "scientific": "Acryllium vulturinum"
+ },
+ "actophilornis-africanus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "अफ़्रीकी जैकाना",
+  "id": "Q132201",
+  "iucn": "22693528",
+  "map": "Actophilornis africana map.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Actophilornis africanus"
+ },
+ "addax-nasomaculatus": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "hi": "एडैक्स नासोमैकुलेटस",
+  "id": "Q190154",
+  "iucn": "512",
+  "map": "Addax nasomaculatus distribution (IUCN 2015).png",
+  "retrieved": "2023-01-02",
+  "scientific": "Addax nasomaculatus"
+ },
+ "aepyceros-melampus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "इंपाला",
+  "id": "Q132576",
+  "iucn": "550",
+  "map": "Aepyceros melampus.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Aepyceros melampus"
+ },
+ "agapornis-lilianae": {
+  "code": "NT",
+  "edition": "Q110235407",
+  "id": "Q1144584",
+  "iucn": "22685356",
+  "map": "Lillians lovebird distribution.gif",
+  "retrieved": "2021-12-27",
+  "scientific": "Agapornis lilianae"
+ },
+ "agapornis-nigrigenis": {
+  "code": "VU",
+  "edition": "Q110235407",
+  "hi": "काले-गाल वाला लवबर्ड",
+  "id": "Q728092",
+  "iucn": "22685360",
+  "map": "Black-cheeked Lovebird.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Agapornis nigrigenis"
+ },
+ "agapornis-taranta": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "ब्लैक-विंग्ड लवबर्ड",
+  "id": "Q549160",
+  "iucn": "22685334",
+  "retrieved": "2021-12-27",
+  "scientific": "Agapornis taranta"
+ },
+ "agkistrodon-contortrix": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1248772",
+  "iucn": "64297",
+  "map": "Agkistrodon contortrix range.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Agkistrodon contortrix"
+ },
+ "ailuronyx-trachygaster": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "id": "Q2827982",
+  "iucn": "61430",
+  "map": "Ailuronyx trachygaster distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Ailuronyx trachygaster"
+ },
+ "ailurops-ursinus": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "id": "Q209755",
+  "iucn": "40637",
+  "map": "Sulawesi Bear Cuscus area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Ailurops ursinus"
+ },
+ "ailurus-fulgens": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "gu": "રાતો પાંડા",
+  "hi": "लाल पांडा",
+  "id": "Q41960",
+  "iucn": "714",
+  "retrieved": "2023-01-02",
+  "scientific": "Ailurus fulgens"
+ },
+ "alligator-mississippiensis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "अमेरिकी एलीगेटर",
+  "id": "Q193327",
+  "iucn": "46583",
+  "map": "Rangemapx.gif",
+  "retrieved": "2023-01-02",
+  "scientific": "Alligator mississippiensis"
+ },
+ "amazona-aestiva": {
+  "code": "NT",
+  "edition": "Q110235407",
+  "id": "Q525897",
+  "iucn": "22686332",
+  "map": "Amazona aestiva map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Amazona aestiva"
+ },
+ "amazona-auropalliata": {
+  "code": "CR",
+  "edition": "Q110235407",
+  "id": "Q1259586",
+  "iucn": "22686342",
+  "retrieved": "2021-12-27",
+  "scientific": "Amazona auropalliata"
+ },
+ "amazona-brasiliensis": {
+  "code": "NT",
+  "edition": "Q110235407",
+  "hi": "लाल-पूँछ अमेज़न",
+  "id": "Q906508",
+  "iucn": "22686296",
+  "map": "Amazona brasiliensis map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Amazona brasiliensis"
+ },
+ "amazona-farinosa": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "दक्षिणी मीली अमेज़न",
+  "id": "Q927429",
+  "iucn": "45430572",
+  "map": "Amazona farinosa map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Amazona farinosa"
+ },
+ "amazona-festiva": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "फेस्टिव एमेज़ॉन",
+  "id": "Q882404",
+  "iucn": "22727626",
+  "map": "Amazona festiva map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Amazona festiva"
+ },
+ "amazona-ochrocephala": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "येलो-क्राउंड एमेज़न",
+  "id": "Q852737",
+  "iucn": "22686346",
+  "map": "Amazona ochrocephala map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Amazona ochrocephala"
+ },
+ "ambystoma-tigrinum": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "बाघ सैलामैंडर",
+  "id": "Q113224",
+  "iucn": "83293207",
+  "retrieved": "2023-01-03",
+  "scientific": "Ambystoma tigrinum"
+ },
+ "ammotragus-lervia": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "बार्बरी भेड़",
+  "id": "Q322141",
+  "iucn": "1151",
+  "map": "Mapa Ammotragus lervia.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Ammotragus lervia"
+ },
+ "anas-platyrhynchos": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "नीलसर",
+  "id": "Q25348",
+  "iucn": "22680186",
+  "map": "AnasPlatyrhynchosIUCN2019 2.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Anas platyrhynchos"
+ },
+ "andigena-nigrirostris": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "काली चोंच वाला पर्वतीय टूकन",
+  "id": "Q175388",
+  "iucn": "22682066",
+  "map": "Andigena nigrirostris map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Andigena nigrirostris"
+ },
+ "anhima-cornuta": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "सींगदार स्क्रीमर",
+  "id": "Q732753",
+  "iucn": "22679723",
+  "map": "Horned Screamer Range.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Anhima cornuta"
+ },
+ "anodorhynchus-hyacinthinus": {
+  "code": "VU",
+  "edition": "Q110235407",
+  "hi": "हायसिंथ मकाऊ",
+  "id": "Q463154",
+  "iucn": "22685516",
+  "map": "Anodorhynchus hyacinthinus map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Anodorhynchus hyacinthinus"
+ },
+ "anodorhynchus-leari": {
+  "code": "EN",
+  "edition": "Q110235407",
+  "hi": "लियर्स मकाउ",
+  "id": "Q838955",
+  "iucn": "22685521",
+  "map": "Anodorhynchus leari map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Anodorhynchus leari"
+ },
+ "anolis-equestris": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "नाइट एनोल",
+  "id": "Q536711",
+  "iucn": "203882",
+  "retrieved": "2023-01-03",
+  "scientific": "Anolis equestris"
+ },
+ "anthracoceros-albirostris": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "ओरिएंटल पाइड हॉर्नबिल",
+  "id": "Q640999",
+  "iucn": "22682437",
+  "retrieved": "2021-12-27",
+  "scientific": "Anthracoceros albirostris"
+ },
+ "anthropoides-paradiseus": {
+  "code": "VU",
+  "edition": "Q110235407",
+  "hi": "नीला सारस",
+  "id": "Q756674",
+  "iucn": "22692109",
+  "map": "Blue crane IUCN distribution range.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Anthropoides paradiseus"
+ },
+ "anthropoides-virgo": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "gu": "કરકરો",
+  "hi": "कुरजां",
+  "id": "Q191683",
+  "iucn": "22692081",
+  "map": "AnthropoidesVirgoIUCNver2019 1.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Anthropoides virgo"
+ },
+ "antidorcas-marsupialis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "स्प्रिंगबोक",
+  "id": "Q213084",
+  "iucn": "1676",
+  "map": "Springbok Distribution.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Antidorcas marsupialis"
+ },
+ "antigone-antigone": {
+  "gu": "સારસ",
+  "hi": "सारस क्रेन",
+  "id": "Q28114126",
+  "map": "SarusMap.svg",
+  "scientific": "Antigone antigone"
+ },
+ "antilope-cervicapra": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "काला हिरन",
+  "id": "Q183339",
+  "iucn": "1681",
+  "map": "Antilope cervicapra map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Antilope cervicapra"
+ },
+ "aonyx-cinerea": {
+  "hi": "पूर्वी छोटे-पंजे वाला ऊदबिलाव",
+  "id": "Q244277",
+  "map": "Oriental Small-clawed Otter area.png",
+  "scientific": "Aonyx cinerea"
+ },
+ "aotus-azarae": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1365852",
+  "iucn": "41539",
+  "map": "Azara's Night Monkey area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Aotus azarae"
+ },
+ "aotus-nancymaae": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "id": "Q1209751",
+  "iucn": "41540",
+  "map": "Nancy Ma's Night Monkey area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Aotus nancymaae"
+ },
+ "apodora-papuana": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q44611402",
+  "iucn": "13300623",
+  "retrieved": "2023-01-03",
+  "scientific": "Apodora papuana"
+ },
+ "aquila-chrysaetos": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "सुनहरा उक़ाब",
+  "id": "Q41181",
+  "iucn": "22696060",
+  "map": "Cypron-Range Aquila chrysaetos.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Aquila chrysaetos"
+ },
+ "ara-ararauna": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "नीला-पीला मकाउ",
+  "id": "Q205477",
+  "iucn": "22685539",
+  "map": "Distribution Ara ararauna.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Ara ararauna"
+ },
+ "ara-chloropterus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "लाल-और-हरा मकाओ",
+  "id": "Q739089",
+  "iucn": "22685566",
+  "map": "Distribution Ara chloropterus.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Ara chloropterus"
+ },
+ "ara-macao": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "लाल मकाऊ",
+  "id": "Q243761",
+  "iucn": "22685563",
+  "map": "Distribution Ara macao.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Ara macao"
+ },
+ "ara-militaris": {
+  "code": "VU",
+  "edition": "Q110235407",
+  "hi": "मिलिटरी मकाउ",
+  "id": "Q838924",
+  "iucn": "22685548",
+  "map": "Ara militaris distribution.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Ara militaris"
+ },
+ "arabitragus-jayakari": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q24263188",
+  "iucn": "9918",
+  "map": "Arabitragus jayakari.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Arabitragus jayakari"
+ },
+ "arctictis-binturong": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "बिन्तुरोंग",
+  "id": "Q213141",
+  "iucn": "41690",
+  "map": "Binturong area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Arctictis binturong"
+ },
+ "arctocephalus-pusillus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "ब्राउन फ़र सील",
+  "id": "Q466597",
+  "iucn": "2060",
+  "map": "Arctocephalus pusillus distribution.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Arctocephalus pusillus"
+ },
+ "aspidelaps-lubricus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1285063",
+  "iucn": "110167993",
+  "map": "Aspidelaps range.png",
+  "retrieved": "2023-01-04",
+  "scientific": "Aspidelaps lubricus"
+ },
+ "aspidites-melanocephalus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "काले सिर वाला अजगर",
+  "id": "Q265773",
+  "iucn": "13300710",
+  "map": "Black-headed Python.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Aspidites melanocephalus"
+ },
+ "astrochelys-radiata": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "hi": "रेडिएटेड कछुआ",
+  "id": "Q630954",
+  "iucn": "9014",
+  "retrieved": "2023-01-02",
+  "scientific": "Astrochelys radiata"
+ },
+ "ateles-belzebuth": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q929479",
+  "iucn": "2276",
+  "map": "White-fronted Spider Monkey area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Ateles belzebuth"
+ },
+ "ateles-hybridus": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "id": "Q790630",
+  "iucn": "39961",
+  "map": "Brown Spider Monkey area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Ateles hybridus"
+ },
+ "ateles-paniscus": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "id": "Q781191",
+  "iucn": "2283",
+  "map": "Red-faced Spider Monkey area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Ateles paniscus"
+ },
+ "atheris-squamigera": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1551929",
+  "iucn": "13300876",
+  "retrieved": "2023-01-03",
+  "scientific": "Atheris squamigera"
+ },
+ "atilax-paludinosus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "मार्श मंगूज़",
+  "id": "Q855597",
+  "iucn": "41590",
+  "map": "Atilax paludinosus range map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Atilax paludinosus"
+ },
+ "aulacorhynchus-derbianus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1199958",
+  "iucn": "22727086",
+  "map": "Aulacorhynchus derbianus map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Aulacorhynchus derbianus"
+ },
+ "axis-axis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "चीतल",
+  "id": "Q232054",
+  "iucn": "41783",
+  "map": "Chital range map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Axis axis"
+ },
+ "axis-porcinus": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "पाढ़ा",
+  "id": "Q372169",
+  "iucn": "41784",
+  "map": "Axis porcinus range map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Axis porcinus"
+ },
+ "balaeniceps-rex": {
+  "code": "VU",
+  "edition": "Q110235407",
+  "gu": "શૂબિલ",
+  "hi": "शोबिल",
+  "id": "Q18700",
+  "iucn": "22697583",
+  "map": "Balaeniceps rex distribution.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Balaeniceps rex"
+ },
+ "balearica-regulorum": {
+  "code": "EN",
+  "edition": "Q110235407",
+  "hi": "भूरा मुकुटधारी सारस",
+  "id": "Q335992",
+  "iucn": "22692046",
+  "retrieved": "2021-12-27",
+  "scientific": "Balearica regulorum"
+ },
+ "barisia-imbricata": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2884545",
+  "iucn": "63693",
+  "retrieved": "2023-01-03",
+  "scientific": "Barisia imbricata"
+ },
+ "basilornis-celebensis": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q3315372",
+  "iucn": "22710958",
+  "retrieved": "2021-12-27",
+  "scientific": "Basilornis celebensis"
+ },
+ "batagur-baska": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "hi": "उत्तरी नदी कछुआ",
+  "id": "Q810705",
+  "iucn": "97358453",
+  "retrieved": "2023-01-03",
+  "scientific": "Batagur baska"
+ },
+ "batagur-kachuga": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "hi": "लाल-मुकुट वाला छत-पृष्ठ कछुआ",
+  "id": "Q306355",
+  "iucn": "10949",
+  "retrieved": "2023-01-02",
+  "scientific": "Batagur kachuga"
+ },
+ "bavayia-robusta": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "id": "Q5085427",
+  "iucn": "176167",
+  "retrieved": "2023-01-03",
+  "scientific": "Bavayia robusta"
+ },
+ "bison-bison": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "अमेरिकी भैंस",
+  "id": "Q82728",
+  "iucn": "2815",
+  "map": "Bison bison map.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Bison bison"
+ },
+ "bitis-arietans": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "पफ़ एडर",
+  "id": "Q369667",
+  "iucn": "197461",
+  "map": "Bitis-arietans-range-map.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Bitis arietans"
+ },
+ "bitis-armata": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "id": "Q2904901",
+  "iucn": "22473777",
+  "retrieved": "2023-01-03",
+  "scientific": "Bitis armata"
+ },
+ "bitis-caudalis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1498639",
+  "iucn": "22475165",
+  "retrieved": "2023-01-03",
+  "scientific": "Bitis caudalis"
+ },
+ "bitis-gabonica": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "id": "Q371183",
+  "iucn": "13300893",
+  "map": "Bitis-gabonica-range-map.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Bitis gabonica"
+ },
+ "bitis-inornata": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2711724",
+  "iucn": "2817",
+  "retrieved": "2023-01-02",
+  "scientific": "Bitis inornata"
+ },
+ "bitis-nasicornis": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "id": "Q2187394",
+  "iucn": "13300910",
+  "map": "Bitis nasicornis distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Bitis nasicornis"
+ },
+ "bitis-parviocula": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q257576",
+  "iucn": "22473680",
+  "map": "Bitis parviocula distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Bitis parviocula"
+ },
+ "bitis-rhinoceros": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2904907",
+  "iucn": "13300925",
+  "retrieved": "2023-01-03",
+  "scientific": "Bitis rhinoceros"
+ },
+ "bitis-rubida": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1017602",
+  "iucn": "22475225",
+  "retrieved": "2023-01-03",
+  "scientific": "Bitis rubida"
+ },
+ "bitis-schneideri": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q509622",
+  "iucn": "2818",
+  "retrieved": "2023-01-02",
+  "scientific": "Bitis schneideri"
+ },
+ "bos-gaurus": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "गौर",
+  "id": "Q174296",
+  "iucn": "2891",
+  "map": "Gaur map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Bos gaurus"
+ },
+ "boselaphus-tragocamelus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "नीलगाय",
+  "id": "Q200444",
+  "iucn": "2893",
+  "map": "Boselaphus tragocamelus map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Boselaphus tragocamelus"
+ },
+ "bothriechis-schlegelii": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "बोथ्रीकिस श्लेगेली",
+  "id": "Q905234",
+  "iucn": "197463",
+  "retrieved": "2023-01-03",
+  "scientific": "Bothriechis schlegelii"
+ },
+ "bothrops-alternatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1840955",
+  "iucn": "15203857",
+  "retrieved": "2023-01-03",
+  "scientific": "Bothrops alternatus"
+ },
+ "bothrops-chloromelas": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2911674",
+  "iucn": "15203603",
+  "retrieved": "2023-01-03",
+  "scientific": "Bothrops chloromelas"
+ },
+ "bothrops-taeniatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q58206875",
+  "iucn": "15203757",
+  "retrieved": "2023-01-03",
+  "scientific": "Bothrops taeniatus"
+ },
+ "brachylophus-bulabula": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q2923312",
+  "iucn": "174471",
+  "map": "Brachylophus bulabula distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Brachylophus bulabula"
+ },
+ "brachylophus-fasciatus": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "फ़िजी धारीदार इगुआना",
+  "id": "Q978690",
+  "iucn": "19243030",
+  "map": "Brachylophus fasciatus distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Brachylophus fasciatus"
+ },
+ "brachylophus-vitiensis": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "hi": "फ़िजी क्रेस्टेड इगुआना",
+  "id": "Q586433",
+  "iucn": "2965",
+  "map": "Brachylophus vitiensis distribution.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Brachylophus vitiensis"
+ },
+ "brachytarsomys-albicauda": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "सफ़ेद-पूँछ अंत्संगी",
+  "id": "Q512856",
+  "iucn": "2991",
+  "map": "Brachytarsomys albicauda range map.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Brachytarsomys albicauda"
+ },
+ "buceros-bicornis": {
+  "code": "VU",
+  "edition": "Q110235407",
+  "id": "Q232768",
+  "iucn": "22682453",
+  "map": "BucerosBicornisMap.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Buceros bicornis"
+ },
+ "buceros-rhinoceros": {
+  "code": "VU",
+  "edition": "Q110235407",
+  "hi": "गैंडा हॉर्नबिल",
+  "id": "Q751036",
+  "iucn": "22682450",
+  "retrieved": "2021-12-27",
+  "scientific": "Buceros rhinoceros"
+ },
+ "bucorvus-abyssinicus": {
+  "code": "VU",
+  "edition": "Q110235407",
+  "hi": "एबिसिनियन ग्राउंड हॉर्नबिल",
+  "id": "Q480086",
+  "iucn": "22682632",
+  "map": "Bucorvus abyssinicus distribution map.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Bucorvus abyssinicus"
+ },
+ "bucorvus-leadbeateri": {
+  "code": "VU",
+  "edition": "Q110235407",
+  "hi": "सदर्न ग्राउंड हॉर्नबिल",
+  "id": "Q685074",
+  "iucn": "22682638",
+  "map": "Bucorvus leadbeateri distribution map.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Bucorvus leadbeateri"
+ },
+ "budorcas-taxicolor-taxicolor": {
+  "hi": "मिश्मी टेकिन",
+  "id": "Q869140",
+  "scientific": "Budorcas taxicolor taxicolor"
+ },
+ "bungarus-caeruleus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "gu": "કાળોતરો",
+  "hi": "करैत",
+  "id": "Q2910062",
+  "iucn": "172702",
+  "retrieved": "2023-01-03",
+  "scientific": "Bungarus caeruleus"
+ },
+ "bycanistes-brevis": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "चाँदी-गाल वाला धनेश",
+  "id": "Q933174",
+  "iucn": "22682570",
+  "retrieved": "2021-12-27",
+  "scientific": "Bycanistes brevis"
+ },
+ "bycanistes-fistulator": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "पाइपिंग धनेश",
+  "id": "Q746019",
+  "iucn": "22725962",
+  "retrieved": "2021-12-27",
+  "scientific": "Bycanistes fistulator"
+ },
+ "bycanistes-subcylindricus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1083466",
+  "iucn": "22682577",
+  "retrieved": "2021-12-27",
+  "scientific": "Bycanistes subcylindricus"
+ },
+ "cacajao-melanocephalus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1141864",
+  "iucn": "160875418",
+  "map": "Black-headed Uakari area.png",
+  "retrieved": "2023-01-04",
+  "scientific": "Cacajao melanocephalus"
+ },
+ "cacatua-galerita": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "सल्फर-क्रेस्टेड कॉकाटू",
+  "id": "Q207107",
+  "iucn": "22684781",
+  "map": "Bird range sulphur-crested cockatoo.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Cacatua galerita"
+ },
+ "caiman-crocodilus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "कैमन क्रोकोडिलस",
+  "id": "Q272582",
+  "iucn": "46584",
+  "map": "Caiman crocodylus Distribution.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Caiman crocodilus"
+ },
+ "caiman-yacare": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "याकारे कैमन",
+  "id": "Q756678",
+  "iucn": "46586",
+  "map": "Caiman yacare Distribution.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Caiman yacare"
+ },
+ "callithrix-geoffroyi": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "सफ़ेद-सिर वाला मार्मोसेट",
+  "id": "Q934635",
+  "iucn": "3572",
+  "map": "White-headed Marmoset area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Callithrix geoffroyi"
+ },
+ "callithrix-jacchus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "सामान्य मार्मोसेट",
+  "id": "Q838947",
+  "iucn": "41518",
+  "map": "Callithrix jacchus distribution.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Callithrix jacchus"
+ },
+ "callosciurus-notatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "केला गिलहरी",
+  "id": "Q860705",
+  "iucn": "3600",
+  "retrieved": "2023-01-02",
+  "scientific": "Callosciurus notatus"
+ },
+ "caloenas-nicobarica": {
+  "code": "NT",
+  "edition": "Q110235407",
+  "hi": "निकोबार कबूतर",
+  "id": "Q605804",
+  "iucn": "22690974",
+  "retrieved": "2021-12-27",
+  "scientific": "Caloenas nicobarica"
+ },
+ "calumma-parsonii": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "पार्सन्स गिरगिट",
+  "id": "Q664973",
+  "iucn": "172896",
+  "map": "Calumma parsonii distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Calumma parsonii"
+ },
+ "calyptorhynchus-banksii": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "रेड-टेल्ड ब्लैक कॉकाटू",
+  "id": "Q638242",
+  "iucn": "22684744",
+  "map": "Red-tailed Black Cockatoo.JPG",
+  "retrieved": "2021-12-27",
+  "scientific": "Calyptorhynchus banksii"
+ },
+ "canis-lupus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "भेड़िया",
+  "id": "Q18498",
+  "iucn": "3746",
+  "retrieved": "2023-01-04",
+  "scientific": "Canis lupus"
+ },
+ "canis-lupus-arabs": {
+  "hi": "अरब वृक",
+  "id": "Q624310",
+  "map": "Present distribution of the gray wolf subspecies - Arabian wolf (Canis lupus arabs).jpg",
+  "scientific": "Canis lupus arabs"
+ },
+ "capra-nubiana": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "नूबियन आइबेक्स",
+  "id": "Q328516",
+  "iucn": "3796",
+  "retrieved": "2023-01-02",
+  "scientific": "Capra nubiana"
+ },
+ "caracal-caracal": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "gu": "હેણોતરો",
+  "hi": "स्याहगोश",
+  "id": "Q30847",
+  "iucn": "3847",
+  "map": "Caracal distribution.png",
+  "rangeSource": "https://www.catsg.org/living-species-caracal",
+  "rangeText": {
+   "en": "Parts of Africa and Asia, including India.",
+   "gu": "આફ્રિકા અને એશિયાના અમુક ભાગો, જેમાં ભારતનો સમાવેશ થાય છે.",
+   "hi": "अफ्रीका और एशिया के कुछ भाग, जिनमें भारत शामिल है।"
+  },
+  "retrieved": "2023-01-02",
+  "scientific": "Caracal caracal"
+ },
+ "cardinalis-phoeniceus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "सिंदूरी कार्डिनल",
+  "id": "Q854674",
+  "iucn": "22723822",
+  "map": "Cardinalis phoeniceus map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Cardinalis phoeniceus"
+ },
+ "carettochelys-insculpta": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "कैरेटोकेलिस इंस्कल्पटा",
+  "id": "Q457742",
+  "iucn": "3898",
+  "retrieved": "2023-01-02",
+  "scientific": "Carettochelys insculpta"
+ },
+ "cariama-cristata": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "लाल टाँग वाला सेरीमा",
+  "id": "Q903662",
+  "iucn": "22692205",
+  "map": "Cariama cristata map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Cariama cristata"
+ },
+ "castor-canadensis": {
+  "hi": "कनाडाई बीवर",
+  "id": "Q81056",
+  "scientific": "Castor canadensis"
+ },
+ "casuarius-casuarius": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "दक्षिणी कैसोवरी",
+  "id": "Q375790",
+  "iucn": "22678108",
+  "retrieved": "2021-12-27",
+  "scientific": "Casuarius casuarius"
+ },
+ "casuarius-unappendiculatus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "उत्तरी कैसोवेरी",
+  "id": "Q843182",
+  "iucn": "22678114",
+  "map": "Casuarius unappendiculatus Distribution.jpg",
+  "retrieved": "2021-12-27",
+  "scientific": "Casuarius unappendiculatus"
+ },
+ "cathartes-aura": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "टर्की गृद्ध",
+  "id": "Q245181",
+  "iucn": "22697627",
+  "retrieved": "2021-12-27",
+  "scientific": "Cathartes aura"
+ },
+ "cathartes-melambrotus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "बड़ा पीले सिर वाला गिद्ध",
+  "id": "Q250490",
+  "iucn": "22697633",
+  "map": "Cathartes melambrotus map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Cathartes melambrotus"
+ },
+ "cebus-capucinus": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "सफ़ेद सिर वाला कैपुचिन",
+  "id": "Q585189",
+  "iucn": "81257277",
+  "map": "Cebus capucinus Range Map cropped 2.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Cebus capucinus"
+ },
+ "cebus-olivaceus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "वेज-कैप्ड कैपुचिन",
+  "id": "Q169682",
+  "iucn": "81384371",
+  "map": "Cebus olivaceus distribution.svg",
+  "retrieved": "2023-01-03",
+  "scientific": "Cebus olivaceus"
+ },
+ "cerastes-gasperettii": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "अरबी सींग वाला वाइपर",
+  "id": "Q32814",
+  "iucn": "164599",
+  "map": "Cerastes gasperettii distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Cerastes gasperettii"
+ },
+ "ceratogymna-atrata": {
+  "code": "NT",
+  "edition": "Q136547248",
+  "hi": "काले-टोपी वाला वाटल्ड हॉर्नबिल",
+  "id": "Q998706",
+  "iucn": "22682621",
+  "retrieved": "2025-11-12",
+  "scientific": "Ceratogymna atrata"
+ },
+ "ceratopipra-erythrocephala": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q27075189",
+  "iucn": "22700997",
+  "map": "Ceratopipra erythrocephala map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Ceratopipra erythrocephala"
+ },
+ "ceratotherium-simum-simum": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "id": "Q5762455",
+  "iucn": "39317",
+  "retrieved": "2023-01-02",
+  "scientific": "Ceratotherium simum simum"
+ },
+ "cercocebus-chrysogaster": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "सुनहरे पेट वाला मंगाबे",
+  "id": "Q576469",
+  "iucn": "4207",
+  "map": "Golden-bellied Mangabey area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Cercocebus chrysogaster"
+ },
+ "cercopithecus-ascanius": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "लाल पूँछ वाला बंदर",
+  "id": "Q899825",
+  "iucn": "4212",
+  "map": "Cercopithecus ascanius distribution.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Cercopithecus ascanius"
+ },
+ "cercopithecus-erythrogaster": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q1150237",
+  "iucn": "4217",
+  "map": "White-throated Guenon area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Cercopithecus erythrogaster"
+ },
+ "cercopithecus-hamlyni": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "id": "Q1077117",
+  "iucn": "4219",
+  "map": "Cercopithecus hamlyni distribution.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Cercopithecus hamlyni"
+ },
+ "cercopithecus-neglectus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "डी ब्राज़ाज़ का बंदर",
+  "id": "Q301031",
+  "iucn": "4223",
+  "map": "Cercopithecus neglectus distribution.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Cercopithecus neglectus"
+ },
+ "cercopithecus-petaurista": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "छोटा चित्तीदार नाक वाला बंदर",
+  "id": "Q591207",
+  "iucn": "4225",
+  "map": "Cercopithecus petaurista distribution.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Cercopithecus petaurista"
+ },
+ "cercopithecus-wolfi": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "id": "Q1074505",
+  "iucn": "92466239",
+  "retrieved": "2023-01-03",
+  "scientific": "Cercopithecus wolfi"
+ },
+ "cervus-nippon": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "सिका हिरण",
+  "id": "Q190516",
+  "iucn": "41788",
+  "map": "Range Cervus nippon.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Cervus nippon"
+ },
+ "chalcopsitta-cardinalis": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "कार्डिनल लोरी",
+  "id": "Q664917",
+  "iucn": "22684499",
+  "retrieved": "2021-12-27",
+  "scientific": "Chalcopsitta cardinalis"
+ },
+ "chamaeleo-calyptratus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1124882",
+  "iucn": "176306",
+  "map": "Chamaeleo calyptratus distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Chamaeleo calyptratus"
+ },
+ "chauna-torquata": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "दक्षिणी स्क्रीमर",
+  "id": "Q602961",
+  "iucn": "22679729",
+  "map": "Southern Screamer.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Chauna torquata"
+ },
+ "chelodina-parkeri": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "पार्कर का साँप-गर्दन कछुआ",
+  "id": "Q305900",
+  "iucn": "4608",
+  "retrieved": "2023-01-02",
+  "scientific": "Chelodina parkeri"
+ },
+ "chelydra-serpentina": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "सामान्य स्नैपिंग कछुआ",
+  "id": "Q289435",
+  "iucn": "163424",
+  "map": "Common snapping turtle range map.jpg",
+  "retrieved": "2023-01-03",
+  "scientific": "Chelydra serpentina"
+ },
+ "cheracebus-torquatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q56121464",
+  "iucn": "210891841",
+  "map": "Rio Purus Titi area.png",
+  "retrieved": "2023-01-04",
+  "scientific": "Cheracebus torquatus"
+ },
+ "chiropotes-chiropotes": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "काइरोपोट्स काइरोपोट्स",
+  "id": "Q168013",
+  "iucn": "43891",
+  "map": "Red-backed Bearded Saki area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Chiropotes chiropotes"
+ },
+ "chiropotes-satanas": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q1140251",
+  "iucn": "39956",
+  "map": "Black Bearded Saki area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Chiropotes satanas"
+ },
+ "chiroxiphia-pareola": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "नीली-पीठ वाला मानाकिन",
+  "id": "Q74381",
+  "iucn": "22701077",
+  "map": "Chiroxiphia pareola map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Chiroxiphia pareola"
+ },
+ "chloris-chloris": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q27075785",
+  "iucn": "22720330",
+  "map": "Carduelis chloris distribution map.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Chloris chloris"
+ },
+ "chlorocebus-pygerythrus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q8985570",
+  "iucn": "136271",
+  "map": "Vervet Monkey area.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Chlorocebus pygerythrus"
+ },
+ "chlorocebus-sabaeus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "हरा बंदर",
+  "id": "Q857996",
+  "iucn": "136265",
+  "map": "Chlorocebus sabaeus distribution.svg",
+  "retrieved": "2023-01-03",
+  "scientific": "Chlorocebus sabaeus"
+ },
+ "chloropsis-aurifrons": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "सुनहरे माथे वाली पत्तीचिड़िया",
+  "id": "Q199963",
+  "iucn": "22734342",
+  "retrieved": "2021-12-27",
+  "scientific": "Chloropsis aurifrons"
+ },
+ "choeropsis-liberiensis": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q22110899",
+  "iucn": "10032",
+  "map": "Pygmy hippopotamus range updated.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Choeropsis liberiensis"
+ },
+ "choloepus-didactylus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "लिनियस का दो-उंगली वाला स्लॉथ",
+  "id": "Q752691",
+  "iucn": "4777",
+  "map": "Linné's Two-toed Sloth area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Choloepus didactylus"
+ },
+ "chondrodactylus-angulifer": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2964426",
+  "iucn": "178743",
+  "map": "Chondrodactylus angulifer distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Chondrodactylus angulifer"
+ },
+ "chrysolophus-amherstiae": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "लेडी एमहर्स्ट का तीतर",
+  "id": "Q385750",
+  "iucn": "22679358",
+  "retrieved": "2021-12-27",
+  "scientific": "Chrysolophus amherstiae"
+ },
+ "chrysolophus-pictus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "सुनहरा तीतर",
+  "id": "Q335113",
+  "iucn": "22679355",
+  "retrieved": "2021-12-27",
+  "scientific": "Chrysolophus pictus"
+ },
+ "ciconia-ciconia": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "gu": "ઉજળી ઢોંક",
+  "hi": "श्वेत राजबक",
+  "id": "Q25352",
+  "iucn": "22697691",
+  "retrieved": "2021-12-27",
+  "scientific": "Ciconia ciconia"
+ },
+ "civettictis-civetta": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "अफ्रीकी कस्तूरी बिलाव",
+  "id": "Q241256",
+  "iucn": "41695",
+  "retrieved": "2023-01-02",
+  "scientific": "Civettictis civetta"
+ },
+ "claravis-pretiosa": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "नीला भूमि कबूतर",
+  "id": "Q766613",
+  "iucn": "22690809",
+  "map": "Claravis pretiosa map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Claravis pretiosa"
+ },
+ "clemmys-guttata": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "चित्तीदार कछुआ",
+  "id": "Q845189",
+  "iucn": "4968",
+  "map": "Spotted turtle distribution 1.TIF",
+  "retrieved": "2023-01-02",
+  "scientific": "Clemmys guttata"
+ },
+ "coelognathus-erythrurus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q5091659",
+  "iucn": "183194",
+  "retrieved": "2023-01-03",
+  "scientific": "Coelognathus erythrurus"
+ },
+ "coelognathus-radiatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1005850",
+  "iucn": "191907",
+  "retrieved": "2023-01-03",
+  "scientific": "Coelognathus radiatus"
+ },
+ "coendou-prehensilis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "ब्राज़ीलियाई साही",
+  "id": "Q688610",
+  "iucn": "101228458",
+  "retrieved": "2023-01-03",
+  "scientific": "Coendou prehensilis"
+ },
+ "coleonyx-variegatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1815083",
+  "iucn": "64039",
+  "retrieved": "2023-01-03",
+  "scientific": "Coleonyx variegatus"
+ },
+ "colobus-guereza": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "मैंटल्ड ग्वेरेज़ा",
+  "id": "Q628239",
+  "iucn": "5143",
+  "map": "Colobus guereza map.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Colobus guereza"
+ },
+ "columba-punicea": {
+  "code": "VU",
+  "edition": "Q110235407",
+  "hi": "हल्की-टोपी वाला कबूतर",
+  "id": "Q934505",
+  "iucn": "22690191",
+  "retrieved": "2021-12-27",
+  "scientific": "Columba punicea"
+ },
+ "columbina-inca": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "इंका कबूतर",
+  "id": "Q680708",
+  "iucn": "22690762",
+  "map": "Columbina inca map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Columbina inca"
+ },
+ "conolophus-subcristatus": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "गैलापागोस भूमि इगुआना",
+  "id": "Q301062",
+  "iucn": "5240",
+  "retrieved": "2023-01-02",
+  "scientific": "Conolophus subcristatus"
+ },
+ "coragyps-atratus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "काला गिद्ध",
+  "id": "Q213366",
+  "iucn": "22697624",
+  "map": "Coragyps atratus map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Coragyps atratus"
+ },
+ "corallus-batesii": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2996997",
+  "iucn": "203207",
+  "retrieved": "2023-01-03",
+  "scientific": "Corallus batesii"
+ },
+ "corallus-caninus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "एमरल्ड ट्री बोआ",
+  "id": "Q620592",
+  "iucn": "203208",
+  "retrieved": "2023-01-03",
+  "scientific": "Corallus caninus"
+ },
+ "corallus-hortulanus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "कोरालस हॉर्टुलैनस",
+  "id": "Q591493",
+  "iucn": "203210",
+  "retrieved": "2023-01-03",
+  "scientific": "Corallus hortulanus"
+ },
+ "corallus-ruschenbergerii": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1937985",
+  "iucn": "203211",
+  "retrieved": "2023-01-03",
+  "scientific": "Corallus ruschenbergerii"
+ },
+ "corucia-zebrata": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "सोलोमन द्वीप स्किंक",
+  "id": "Q591268",
+  "iucn": "196593",
+  "map": "LocationSolomonIslands.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Corucia zebrata"
+ },
+ "corvus-albus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "चितकबरा कौआ",
+  "id": "Q949603",
+  "iucn": "22735894",
+  "map": "Corvus albus updated map.jpg",
+  "retrieved": "2021-12-27",
+  "scientific": "Corvus albus"
+ },
+ "corythaeola-cristata": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "ग्रेट ब्लू टुराको",
+  "id": "Q847182",
+  "iucn": "22688425",
+  "retrieved": "2021-12-27",
+  "scientific": "Corythaeola cristata"
+ },
+ "cossypha-albicapillus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q2998367",
+  "iucn": "22709853",
+  "retrieved": "2021-12-27",
+  "scientific": "Cossypha albicapillus"
+ },
+ "cracticus-cassicus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q2941279",
+  "iucn": "22706276",
+  "retrieved": "2021-12-27",
+  "scientific": "Cracticus cassicus"
+ },
+ "crax-alector": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "काला कुरासो",
+  "id": "Q998275",
+  "iucn": "22678534",
+  "map": "Crax alector map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Crax alector"
+ },
+ "crax-rubra": {
+  "code": "VU",
+  "edition": "Q110235407",
+  "hi": "बड़ा कुरासो",
+  "id": "Q572638",
+  "iucn": "22678521",
+  "map": "Crax rubra map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Crax rubra"
+ },
+ "crocodylus-intermedius": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "hi": "ओरिनोको मगरमच्छ",
+  "id": "Q272395",
+  "iucn": "5661",
+  "map": "Crocodylus intermedius Distribution.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Crocodylus intermedius"
+ },
+ "crocodylus-moreletii": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "मोरेले का मगरमच्छ",
+  "id": "Q723708",
+  "iucn": "5663",
+  "map": "Crocodylus moreletti Distribution.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Crocodylus moreletii"
+ },
+ "crocodylus-niloticus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "नील मगरमच्छ",
+  "id": "Q168745",
+  "iucn": "45433088",
+  "map": "Crocodylus niloticus Distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Crocodylus niloticus"
+ },
+ "crocodylus-palustris": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "gu": "મગર",
+  "hi": "मगर",
+  "id": "Q81207",
+  "iucn": "5667",
+  "map": "Crocodylus palustris Distribution.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Crocodylus palustris"
+ },
+ "crocodylus-porosus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "खारे पानी के मगरमच्छ",
+  "id": "Q182599",
+  "iucn": "5668",
+  "retrieved": "2023-01-02",
+  "scientific": "Crocodylus porosus"
+ },
+ "crocodylus-rhombifer": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "hi": "क्यूबाई मगरमच्छ",
+  "id": "Q242102",
+  "iucn": "5670",
+  "map": "Crocodylus rhombifer Distribution.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Crocodylus rhombifer"
+ },
+ "crocuta-crocuta": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "धब्बेदार लकड़बग्घा",
+  "id": "Q178089",
+  "iucn": "5674",
+  "map": "Crocuta crocuta map.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Crocuta crocuta"
+ },
+ "crotalus-adamanteus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "पूर्वी डायमंडबैक रैटलस्नेक",
+  "id": "Q744532",
+  "iucn": "64308",
+  "map": "C. adamanteus map.jpg",
+  "retrieved": "2023-01-03",
+  "scientific": "Crotalus adamanteus"
+ },
+ "crotalus-atrox": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "पश्चिमी डायमंडबैक रैटलस्नेक",
+  "id": "Q222287",
+  "iucn": "64311",
+  "map": "Crotalus atrox distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Crotalus atrox"
+ },
+ "crotalus-cerastes": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1366532",
+  "iucn": "64315",
+  "map": "Crotalus cerastes distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Crotalus cerastes"
+ },
+ "crotalus-enyo": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "क्रोटालस एन्यो",
+  "id": "Q804073",
+  "iucn": "64316",
+  "map": "Crotalus enyo distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Crotalus enyo"
+ },
+ "crotalus-horridus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1417249",
+  "iucn": "64318",
+  "map": "Crotalus horridus distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Crotalus horridus"
+ },
+ "crotalus-molossus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2254464",
+  "iucn": "64324",
+  "map": "Crotalus molossus distribution (RDB).png",
+  "retrieved": "2023-01-03",
+  "scientific": "Crotalus molossus"
+ },
+ "crotalus-polystictus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q839892",
+  "iucn": "64327",
+  "map": "Crotalus polystictus distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Crotalus polystictus"
+ },
+ "crotalus-pricei": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1810831",
+  "iucn": "64328",
+  "map": "Crotalus pricei distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Crotalus pricei"
+ },
+ "crotalus-tigris": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q617863",
+  "iucn": "64335",
+  "map": "Crotalus tigris distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Crotalus tigris"
+ },
+ "crotalus-tzabcan": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q3003836",
+  "iucn": "197478",
+  "retrieved": "2023-01-03",
+  "scientific": "Crotalus tzabcan"
+ },
+ "crotalus-willardi": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1517877",
+  "iucn": "62253",
+  "map": "Crotalus willardi distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Crotalus willardi"
+ },
+ "cryptoprocta-ferox": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "फ़ोसा",
+  "id": "Q183330",
+  "iucn": "5760",
+  "map": "Cryptoprocta ferox range map.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Cryptoprocta ferox"
+ },
+ "cuniculus-paca": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "मैदानी पाका",
+  "id": "Q33936",
+  "iucn": "699",
+  "map": "Spotted (Lowland) paca Cuniculus paca distribution map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Cuniculus paca"
+ },
+ "cuon-alpinus": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "gu": "જંગલી કૂતરો",
+  "hi": "सोनकुत्ता",
+  "id": "Q132585",
+  "iucn": "5953",
+  "map": "Cuon alpinus range.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Cuon alpinus"
+ },
+ "cuora-mouhotii": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q2391815",
+  "iucn": "163414",
+  "retrieved": "2023-01-03",
+  "scientific": "Cuora mouhotii"
+ },
+ "cyanerpes-cyaneus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1071693",
+  "iucn": "22723012",
+  "map": "Cyanerpes cyaneus map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Cyanerpes cyaneus"
+ },
+ "cyanocorax-cyanopogon": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q2667854",
+  "iucn": "22705732",
+  "map": "Cyanocorax cyanopogon map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Cyanocorax cyanopogon"
+ },
+ "cyanocorax-violaceus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1588111",
+  "iucn": "22705711",
+  "map": "Cyanocorax violaceus map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Cyanocorax violaceus"
+ },
+ "cyanopsitta-spixii": {
+  "code": "EW",
+  "edition": "Q110235407",
+  "id": "Q743214",
+  "iucn": "22685533",
+  "map": "Cyanopsitta spixii map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Cyanopsitta spixii"
+ },
+ "cyclemys-dentata": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "id": "Q1965745",
+  "iucn": "195849722",
+  "map": "Cyclemys dentata distribution map.png",
+  "retrieved": "2023-01-04",
+  "scientific": "Cyclemys dentata"
+ },
+ "cyclura-cornuta": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "गैंडा इगुआना",
+  "id": "Q907252",
+  "iucn": "6042",
+  "retrieved": "2023-01-02",
+  "scientific": "Cyclura cornuta"
+ },
+ "cyclura-cychlura": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "id": "Q1285248",
+  "iucn": "6035",
+  "retrieved": "2023-01-02",
+  "scientific": "Cyclura cychlura"
+ },
+ "cyclura-nubila": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "id": "Q225094",
+  "iucn": "6030",
+  "retrieved": "2023-01-02",
+  "scientific": "Cyclura nubila"
+ },
+ "cyclura-rileyi": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q602268",
+  "iucn": "6033",
+  "retrieved": "2023-01-02",
+  "scientific": "Cyclura rileyi"
+ },
+ "cygnus-atratus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "काला हंस",
+  "id": "Q131044",
+  "iucn": "22679843",
+  "map": "Black Swan.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Cygnus atratus"
+ },
+ "cynomys-ludovicianus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "काली पूंछ वाला प्रेयरी डॉग",
+  "id": "Q247142",
+  "iucn": "6091",
+  "map": "Black-tailed Prairie Dog Cynomys ludovicianus distribution map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Cynomys ludovicianus"
+ },
+ "daboia-mauritanica": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "id": "Q222401",
+  "iucn": "61494",
+  "map": "Macrovipera mauritanica distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Daboia mauritanica"
+ },
+ "daboia-palaestinae": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1089236",
+  "iucn": "61495",
+  "map": "Daboia palaestinae distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Daboia palaestinae"
+ },
+ "daboia-russelii": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "gu": "ખડચિતળ",
+  "hi": "दबौया सांप",
+  "id": "Q330548",
+  "iucn": "172710",
+  "map": "South East Asia location-Daboia-russelii.svg",
+  "retrieved": "2023-01-03",
+  "scientific": "Daboia russelii"
+ },
+ "dactylopsila-trivirgata": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "धारीदार पॉसम",
+  "id": "Q210088",
+  "iucn": "6226",
+  "map": "Striped Possum.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Dactylopsila trivirgata"
+ },
+ "dama-dama": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "डामा डामा",
+  "id": "Q159857",
+  "iucn": "42188",
+  "retrieved": "2023-01-02",
+  "scientific": "Dama dama"
+ },
+ "damaliscus-lunatus-lunatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q12745017",
+  "iucn": "6240",
+  "retrieved": "2023-01-02",
+  "scientific": "Damaliscus lunatus lunatus"
+ },
+ "damaliscus-pygargus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "डैमलिस्कस पाइगार्गस",
+  "id": "Q1009881",
+  "iucn": "30208",
+  "retrieved": "2023-01-02",
+  "scientific": "Damaliscus pygargus"
+ },
+ "dasyprocta-leporina": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "लाल-रंप एगूटी",
+  "id": "Q775170",
+  "iucn": "89497102",
+  "map": "Dasyprocta leporina distribution map.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Dasyprocta leporina"
+ },
+ "dasypus-novemcinctus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "नौ-पट्टी वाला आर्मेडिलो",
+  "id": "Q649549",
+  "iucn": "6290",
+  "map": "Dasypus novemcinctus distribution map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Dasypus novemcinctus"
+ },
+ "dasypus-sabanicola": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "id": "Q1761916",
+  "iucn": "6292",
+  "map": "Llanos Long-nosed Armadillo area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Dasypus sabanicola"
+ },
+ "deinagkistrodon-acutus": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "चीनी मोकासिन",
+  "id": "Q716476",
+  "iucn": "190644",
+  "retrieved": "2023-01-03",
+  "scientific": "Deinagkistrodon acutus"
+ },
+ "dendroaspis-jamesoni": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1681355",
+  "iucn": "13265784",
+  "map": "Dendroaspis jamesoni distribution.svg",
+  "retrieved": "2023-01-03",
+  "scientific": "Dendroaspis jamesoni"
+ },
+ "dendroaspis-polylepis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q188690",
+  "iucn": "177584",
+  "map": "Africa land cover location mamba map with borders.jpg",
+  "retrieved": "2023-01-03",
+  "scientific": "Dendroaspis polylepis"
+ },
+ "didelphis-marsupialis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "सामान्य ओपोसम",
+  "id": "Q194663",
+  "iucn": "40501",
+  "map": "Black-eared Opossum area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Didelphis marsupialis"
+ },
+ "dinomys-branickii": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "पाकारना",
+  "id": "Q284417",
+  "iucn": "6608",
+  "map": "Dinomys branickii range map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Dinomys branickii"
+ },
+ "diopsittaca-nobilis": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "लाल-कंधे वाला मकाओ",
+  "id": "Q905913",
+  "iucn": "61958763",
+  "map": "Diopsittaca nobilis map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Diopsittaca nobilis"
+ },
+ "diplodactylus-furcosus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q3028955",
+  "iucn": "102673200",
+  "retrieved": "2023-01-03",
+  "scientific": "Diplodactylus furcosus"
+ },
+ "diplodactylus-galeatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q290658",
+  "iucn": "102673460",
+  "retrieved": "2023-01-03",
+  "scientific": "Diplodactylus galeatus"
+ },
+ "dispholidus-typus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "बूमस्लैंग",
+  "id": "Q893048",
+  "iucn": "190603",
+  "retrieved": "2023-01-03",
+  "scientific": "Dispholidus typus"
+ },
+ "dolichotis-salinicola": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "चाकोअन मारा",
+  "id": "Q195350",
+  "iucn": "6786",
+  "map": "Dolichotis salinicola distribution map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Dolichotis salinicola"
+ },
+ "dracaena-guianensis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "उत्तरी कैमन छिपकली",
+  "id": "Q959172",
+  "iucn": "44579645",
+  "retrieved": "2023-01-03",
+  "scientific": "Dracaena guianensis"
+ },
+ "drymarchon-corais": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q3014273",
+  "iucn": "62234",
+  "retrieved": "2023-01-03",
+  "scientific": "Drymarchon corais"
+ },
+ "drymarchon-couperi": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2710665",
+  "iucn": "63773",
+  "map": "Drymarchon couperi distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Drymarchon couperi"
+ },
+ "drymarchon-melanurus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2382534",
+  "iucn": "63774",
+  "retrieved": "2023-01-03",
+  "scientific": "Drymarchon melanurus"
+ },
+ "ducula-aenea": {
+  "code": "NT",
+  "edition": "Q110235407",
+  "hi": "हरा शाही कबूतर",
+  "id": "Q844860",
+  "iucn": "200094385",
+  "retrieved": "2021-12-27",
+  "scientific": "Ducula aenea"
+ },
+ "ducula-bicolor": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "चितकबरा इम्पीरियल कबूतर",
+  "id": "Q232603",
+  "iucn": "22691799",
+  "retrieved": "2021-12-27",
+  "scientific": "Ducula bicolor"
+ },
+ "ducula-pinon": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "पिनॉन्स इम्पीरियल कबूतर",
+  "id": "Q510339",
+  "iucn": "45448181",
+  "retrieved": "2021-12-27",
+  "scientific": "Ducula pinon"
+ },
+ "echis-borkini": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q3046991",
+  "iucn": "203726",
+  "map": "Echis borkini distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Echis borkini"
+ },
+ "echis-carinatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "अफई",
+  "id": "Q818485",
+  "iucn": "164694",
+  "retrieved": "2023-01-03",
+  "scientific": "Echis carinatus"
+ },
+ "echis-coloratus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q624097",
+  "iucn": "197482",
+  "retrieved": "2023-01-03",
+  "scientific": "Echis coloratus"
+ },
+ "eclectus-cornelia": {
+  "code": "EN",
+  "edition": "Q110235407",
+  "id": "Q81901777",
+  "iucn": "155072216",
+  "retrieved": "2021-12-27",
+  "scientific": "Eclectus cornelia"
+ },
+ "eclectus-riedeli": {
+  "code": "VU",
+  "edition": "Q110235407",
+  "id": "Q81901803",
+  "iucn": "155073764",
+  "retrieved": "2021-12-27",
+  "scientific": "Eclectus riedeli"
+ },
+ "egernia-hosmeri": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q3049143",
+  "iucn": "109470437",
+  "retrieved": "2023-01-04",
+  "scientific": "Egernia hosmeri"
+ },
+ "egernia-stokesii": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2036204",
+  "iucn": "62246",
+  "retrieved": "2023-01-03",
+  "scientific": "Egernia stokesii"
+ },
+ "eira-barbara": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "टायरा",
+  "id": "Q247774",
+  "iucn": "41644",
+  "map": "Tayra area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Eira barbara"
+ },
+ "elaphe-schrenckii": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q955444",
+  "iucn": "192165",
+  "retrieved": "2023-01-03",
+  "scientific": "Elaphe schrenckii"
+ },
+ "elaphurus-davidianus": {
+  "code": "EW",
+  "edition": "Q115962546",
+  "id": "Q207906",
+  "iucn": "7121",
+  "retrieved": "2023-01-02",
+  "scientific": "Elaphurus davidianus"
+ },
+ "eos-cyanogenia": {
+  "code": "NT",
+  "edition": "Q110235407",
+  "hi": "काले-पंख वाला लोरी",
+  "id": "Q863148",
+  "iucn": "22684519",
+  "retrieved": "2021-12-27",
+  "scientific": "Eos cyanogenia"
+ },
+ "ephippiorhynchus-senegalensis": {
+  "code": "NT",
+  "edition": "Q136547248",
+  "id": "Q1219291",
+  "iucn": "22697706",
+  "retrieved": "2025-11-12",
+  "scientific": "Ephippiorhynchus senegalensis"
+ },
+ "epicrates-cenchria": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "रेनबो बोआ",
+  "id": "Q281531",
+  "iucn": "15154721",
+  "retrieved": "2023-01-03",
+  "scientific": "Epicrates cenchria"
+ },
+ "erinaceus-europaeus": {
+  "hi": "यूरोपीय साही",
+  "id": "Q6145",
+  "map": "European Hedgehog area.png",
+  "scientific": "Erinaceus europaeus"
+ },
+ "erythrocebus-patas": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "पटास बंदर",
+  "id": "Q504496",
+  "iucn": "174391079",
+  "map": "Erythrocebus patas distribution.svg",
+  "retrieved": "2023-01-04",
+  "scientific": "Erythrocebus patas"
+ },
+ "eryx-whitakeri": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "id": "Q3018764",
+  "iucn": "172652",
+  "retrieved": "2023-01-03",
+  "scientific": "Eryx whitakeri"
+ },
+ "eublepharis-angramainyu": {
+  "code": "DD",
+  "edition": "Q115962546",
+  "hi": "ईरानी मोटी पूंछ वाला गेको",
+  "id": "Q770905",
+  "iucn": "164608",
+  "map": "Eublepharis angramainyu in Iran.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Eublepharis angramainyu"
+ },
+ "eublepharis-macularius": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "लेपर्ड गेको",
+  "id": "Q256860",
+  "iucn": "164745",
+  "map": "Eublepharis macularius distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Eublepharis macularius"
+ },
+ "eudocimus-ruber": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "लाल आइबिस",
+  "id": "Q467996",
+  "iucn": "22697415",
+  "map": "Eudocimus ruber map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Eudocimus ruber"
+ },
+ "eulemur-albifrons": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "id": "Q1150284",
+  "iucn": "8204",
+  "map": "Eulemur albifrons range map.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Eulemur albifrons"
+ },
+ "eulemur-collaris": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q913784",
+  "iucn": "8206",
+  "map": "Eulemur collaris range map.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Eulemur collaris"
+ },
+ "eulemur-fulvus": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "id": "Q790691",
+  "iucn": "8207",
+  "retrieved": "2023-01-02",
+  "scientific": "Eulemur fulvus"
+ },
+ "eulemur-macaco": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "यूलेमुर मैकाको",
+  "id": "Q55332",
+  "iucn": "8212",
+  "map": "Eulemur macaco range map.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Eulemur macaco"
+ },
+ "eunectes-murinus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "ग्रीन एनाकोंडा",
+  "id": "Q207347",
+  "iucn": "44580041",
+  "map": "Anaconda dist.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Eunectes murinus"
+ },
+ "eunectes-notaeus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "पीला एनाकोंडा",
+  "id": "Q756281",
+  "iucn": "44580058",
+  "retrieved": "2023-01-03",
+  "scientific": "Eunectes notaeus"
+ },
+ "euprepiophis-mandarinus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2569583",
+  "iucn": "192138",
+  "map": "Euprepiophis mandarinus distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Euprepiophis mandarinus"
+ },
+ "eupsittula-pertinax": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q27074965",
+  "iucn": "22685745",
+  "map": "Eupsittula pertinax map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Eupsittula pertinax"
+ },
+ "eurydactylodes-agricolae": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "id": "Q3060898",
+  "iucn": "176165",
+  "retrieved": "2023-01-03",
+  "scientific": "Eurydactylodes agricolae"
+ },
+ "eurydactylodes-vieillardi": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "id": "Q3060899",
+  "iucn": "176172",
+  "retrieved": "2023-01-03",
+  "scientific": "Eurydactylodes vieillardi"
+ },
+ "falco-rusticolus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "गिरफ़ाल्कन",
+  "id": "Q177688",
+  "iucn": "22696500",
+  "retrieved": "2021-12-27",
+  "scientific": "Falco rusticolus"
+ },
+ "felis-chaus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "gu": "જંગલી બિલાડી",
+  "hi": "जंगली बिल्ली",
+  "id": "Q42623",
+  "iucn": "8540",
+  "map": "Jungle Cat area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Felis chaus"
+ },
+ "felis-lybica": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "gu": "રણ બિલાડી",
+  "hi": "अफ्रीकी जंगली बिल्ली",
+  "id": "Q47482585",
+  "iucn": "131299383",
+  "map": "Felis lybica distribution.jpg",
+  "retrieved": "2023-01-04",
+  "scientific": "Felis lybica"
+ },
+ "felis-margarita": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "रेत बिल्ली",
+  "id": "Q175329",
+  "iucn": "8541",
+  "map": "Geographic range of sand cat.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Felis margarita"
+ },
+ "felis-nigripes": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "काला-पैर बिल्ली",
+  "id": "Q204814",
+  "iucn": "8542",
+  "retrieved": "2023-01-02",
+  "scientific": "Felis nigripes"
+ },
+ "felis-silvestris": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "यूरोपीय जंगली बिल्ली",
+  "id": "Q43576",
+  "iucn": "181049859",
+  "map": "Distribution of the European wildcat.png",
+  "retrieved": "2023-01-04",
+  "scientific": "Felis silvestris"
+ },
+ "fringilla-coelebs": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "यूरेशियाई चैफ़िंच",
+  "id": "Q25383",
+  "iucn": "22720030",
+  "map": "Rangemap-pinson.PNG",
+  "retrieved": "2021-12-27",
+  "scientific": "Fringilla coelebs"
+ },
+ "furcifer-pardalis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "पैंथर गिरगिट",
+  "id": "Q838578",
+  "iucn": "172955",
+  "map": "Furcifer pardalis distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Furcifer pardalis"
+ },
+ "galictis-vittata": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "ग्रेटर ग्रिसन",
+  "id": "Q283426",
+  "iucn": "41640",
+  "map": "Greater Grison area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Galictis vittata"
+ },
+ "gallicolumba-rufigula": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "दालचीनी ज़मीनी फ़ाख़्ता",
+  "id": "Q739963",
+  "iucn": "22691009",
+  "retrieved": "2021-12-27",
+  "scientific": "Gallicolumba rufigula"
+ },
+ "gallus-gallus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "लाल जंगली मुर्गा",
+  "id": "Q184774",
+  "iucn": "22679199",
+  "map": "Gallus gallus map.jpg",
+  "retrieved": "2021-12-27",
+  "scientific": "Gallus gallus"
+ },
+ "garrulax-bicolor": {
+  "code": "EN",
+  "edition": "Q110235407",
+  "id": "Q1923410",
+  "iucn": "22734448",
+  "retrieved": "2021-12-27",
+  "scientific": "Garrulax bicolor"
+ },
+ "garrulax-leucolophus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "गैरुलैक्स ल्यूकोलोफ़स",
+  "id": "Q862812",
+  "iucn": "22734757",
+  "retrieved": "2021-12-27",
+  "scientific": "Garrulax leucolophus"
+ },
+ "garrulax-palliatus": {
+  "code": "NT",
+  "edition": "Q110235407",
+  "id": "Q2667868",
+  "iucn": "22715589",
+  "retrieved": "2021-12-27",
+  "scientific": "Garrulax palliatus"
+ },
+ "gavialis-gangeticus": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "gu": "ઘડિયાલ",
+  "hi": "घड़ियाल, पशु",
+  "id": "Q17134",
+  "iucn": "8966",
+  "map": "Gavialis gangeticus Distribution.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Gavialis gangeticus"
+ },
+ "gazella-bennettii": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "gu": "ચીકારા",
+  "hi": "चिंकारा",
+  "id": "Q430619",
+  "iucn": "8978",
+  "map": "Range map of gazella bennettii.gif",
+  "retrieved": "2023-01-02",
+  "scientific": "Gazella bennettii"
+ },
+ "gazella-gazella": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "पहाड़ी गज़ेल",
+  "id": "Q754520",
+  "iucn": "8989",
+  "map": "Gazella gazella distribution.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Gazella gazella"
+ },
+ "gazella-marica": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "id": "Q27980450",
+  "iucn": "8977",
+  "map": "Gazella marica map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Gazella marica"
+ },
+ "gekko-gecko": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "टोके गेको",
+  "id": "Q331213",
+  "iucn": "195309",
+  "retrieved": "2023-01-03",
+  "scientific": "Gekko gecko"
+ },
+ "geochelone-elegans": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "gu": "ભારતીય તારક કાચબો",
+  "id": "Q846461",
+  "iucn": "39430",
+  "retrieved": "2023-01-02",
+  "scientific": "Geochelone elegans"
+ },
+ "geoemyda-spengleri": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q1074139",
+  "iucn": "39552",
+  "retrieved": "2023-01-02",
+  "scientific": "Geoemyda spengleri"
+ },
+ "geopelia-cuneata": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "डायमंड डव",
+  "id": "Q58904",
+  "iucn": "22690705",
+  "map": "Diamond Dove.jpg",
+  "retrieved": "2021-12-27",
+  "scientific": "Geopelia cuneata"
+ },
+ "geopelia-humeralis": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1267629",
+  "iucn": "22690724",
+  "map": "Bar-shouldered Dove.jpg",
+  "retrieved": "2021-12-27",
+  "scientific": "Geopelia humeralis"
+ },
+ "geopelia-striata": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "ज़ेब्रा डव",
+  "id": "Q288485",
+  "iucn": "22690708",
+  "retrieved": "2021-12-27",
+  "scientific": "Geopelia striata"
+ },
+ "geotrygon-montana": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "रडी क्वेल-डव",
+  "id": "Q173887",
+  "iucn": "22690966",
+  "map": "Geotrygon montana map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Geotrygon montana"
+ },
+ "giraffa-camelopardalis": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "gu": "ઉત્તરી જિરાફ",
+  "hi": "उत्तरी जिराफ",
+  "id": "Q15083",
+  "iucn": "9194",
+  "retrieved": "2023-01-02",
+  "scientific": "Giraffa camelopardalis"
+ },
+ "gonyosoma-prasinum": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q5081100",
+  "iucn": "192082",
+  "retrieved": "2023-01-03",
+  "scientific": "Gonyosoma prasinum"
+ },
+ "gorilla-beringei": {
+  "hi": "पूर्वी गोरिल्ला",
+  "id": "Q307157",
+  "map": "Eastern Gorilla area.png",
+  "scientific": "Gorilla beringei"
+ },
+ "gracupica-nigricollis": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q27075596",
+  "iucn": "22710903",
+  "map": "Distribution of black-collared starling (Gracupica nigricollis).png",
+  "retrieved": "2021-12-27",
+  "scientific": "Gracupica nigricollis"
+ },
+ "grus-canadensis": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "सैंडहिल सारस",
+  "id": "Q503804",
+  "iucn": "22692078",
+  "map": "Antigone canadensis map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Grus canadensis"
+ },
+ "grus-grus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "gu": "કુંજ",
+  "hi": "यूरेशियाई सारस",
+  "id": "Q4764",
+  "iucn": "22692146",
+  "map": "Verbreitungskarte des Kranichs.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Grus grus"
+ },
+ "grus-japonensis": {
+  "code": "VU",
+  "edition": "Q110235407",
+  "hi": "लाल-मुकुट सारस",
+  "id": "Q232906",
+  "iucn": "22692167",
+  "retrieved": "2021-12-27",
+  "scientific": "Grus japonensis"
+ },
+ "gymnoderus-foetidus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1300454",
+  "iucn": "22700916",
+  "map": "Gymnoderus foetidus map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Gymnoderus foetidus"
+ },
+ "gymnorhina-tibicen": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1140949",
+  "iucn": "22706288",
+  "retrieved": "2021-12-27",
+  "scientific": "Gymnorhina tibicen"
+ },
+ "gypohierax-angolensis": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "पाम-नट गिद्ध",
+  "id": "Q732523",
+  "iucn": "22695170",
+  "retrieved": "2021-12-27",
+  "scientific": "Gypohierax angolensis"
+ },
+ "gyps-coprotheres": {
+  "code": "VU",
+  "edition": "Q110235407",
+  "hi": "केप गिद्ध",
+  "id": "Q826525",
+  "iucn": "22695225",
+  "map": "Cape vulture (Gyps coprotheres) IUCN range 2021.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Gyps coprotheres"
+ },
+ "gyps-fulvus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "gu": "પહાડી ગીધ",
+  "hi": "ग्रिफ़ॉन गिद्ध",
+  "id": "Q177856",
+  "iucn": "22695219",
+  "map": "Gyps fulvus distribution map.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Gyps fulvus"
+ },
+ "halcyon-malimbica": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "नीली-छाती किलकिला",
+  "id": "Q247996",
+  "iucn": "22683269",
+  "retrieved": "2021-12-27",
+  "scientific": "Halcyon malimbica"
+ },
+ "haliaeetus-leucocephalus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q127216",
+  "iucn": "22695144",
+  "map": "Haliaeetus leucocephalus map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Haliaeetus leucocephalus"
+ },
+ "haliaeetus-pelagicus": {
+  "code": "VU",
+  "edition": "Q110235407",
+  "hi": "स्टेलर्स सी ईगल",
+  "id": "Q269896",
+  "iucn": "22695147",
+  "map": "Haliaeetus pelagicus distr.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Haliaeetus pelagicus"
+ },
+ "harpia-harpyja": {
+  "code": "VU",
+  "edition": "Q110235407",
+  "hi": "हार्पी ईगल",
+  "id": "Q53745",
+  "iucn": "22695998",
+  "map": "Harpy Eagle Range.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Harpia harpyja"
+ },
+ "helarctos-malayanus": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "हेलार्क्टोस मलायानस",
+  "id": "Q144923",
+  "iucn": "9760",
+  "retrieved": "2023-01-02",
+  "scientific": "Helarctos malayanus"
+ },
+ "heloderma-horridum": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q301084",
+  "iucn": "181152163",
+  "retrieved": "2023-01-04",
+  "scientific": "Heloderma horridum"
+ },
+ "heloderma-suspectum": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "गिला मॉन्स्टर",
+  "id": "Q207058",
+  "iucn": "9865",
+  "retrieved": "2023-01-02",
+  "scientific": "Heloderma suspectum"
+ },
+ "hemachatus-haemachatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "रिंकहाल्स",
+  "id": "Q169936",
+  "iucn": "177556",
+  "retrieved": "2023-01-03",
+  "scientific": "Hemachatus haemachatus"
+ },
+ "hemidactylus-prashadi": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q3013392",
+  "iucn": "172638",
+  "retrieved": "2023-01-03",
+  "scientific": "Hemidactylus prashadi"
+ },
+ "hemigalus-derbyanus": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "धारीदार ताड़ कस्तूरी बिलाव",
+  "id": "Q754393",
+  "iucn": "41689",
+  "map": "Banded Palm Civet area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Hemigalus derbyanus"
+ },
+ "hemitragus-jemlahicus": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "हिमालयी तहर",
+  "id": "Q728636",
+  "iucn": "9919",
+  "map": "Hemitragus jemlahicus range map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Hemitragus jemlahicus"
+ },
+ "heosemys-spinosa": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q2532001",
+  "iucn": "9942",
+  "retrieved": "2023-01-02",
+  "scientific": "Heosemys spinosa"
+ },
+ "heterodon-platirhinos": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2699564",
+  "iucn": "63820",
+  "retrieved": "2023-01-03",
+  "scientific": "Heterodon platirhinos"
+ },
+ "hippopotamus-amphibius": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "gu": "હિપોપોટેમસ",
+  "hi": "दरियाई घोड़ा",
+  "id": "Q34505",
+  "iucn": "10103",
+  "retrieved": "2023-01-02",
+  "scientific": "Hippopotamus amphibius"
+ },
+ "hippotragus-equinus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "रोआन एंटीलोप",
+  "id": "Q471785",
+  "iucn": "10167",
+  "map": "Roan Antelope Hippotragus equinus distribution map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Hippotragus equinus"
+ },
+ "hippotragus-niger": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "सेबल मृग",
+  "id": "Q239381",
+  "iucn": "10170",
+  "map": "Hippotragus niger distribution.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Hippotragus niger"
+ },
+ "hyaena-hyaena": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "gu": "ઝરખ",
+  "hi": "धारीदार लकड़बग्धा",
+  "id": "Q188657",
+  "iucn": "10274",
+  "map": "Striped Hyaena area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Hyaena hyaena"
+ },
+ "hydrochoerus-hydrochaeris": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "कैपिबारा",
+  "id": "Q131538",
+  "iucn": "10300",
+  "map": "Hydrochoerus hydrochaeris distribution map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Hydrochoerus hydrochaeris"
+ },
+ "hydrochoerus-isthmius": {
+  "code": "DD",
+  "edition": "Q115962546",
+  "id": "Q1040804",
+  "iucn": "136277",
+  "map": "Hydrochoerus isthmius distribution map.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Hydrochoerus isthmius"
+ },
+ "hydrodynastes-gigas": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q431664",
+  "iucn": "15179152",
+  "retrieved": "2023-01-03",
+  "scientific": "Hydrodynastes gigas"
+ },
+ "hydrosaurus-pustulatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "फ़िलीपीन सेलफिन छिपकली",
+  "id": "Q304708",
+  "iucn": "190349178",
+  "map": "Hydrosaurus pustulatus distribution.png",
+  "retrieved": "2023-01-04",
+  "scientific": "Hydrosaurus pustulatus"
+ },
+ "hylobates-albibarbis": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q1721268",
+  "iucn": "39879",
+  "map": "Bornean White-bearded Gibbon area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Hylobates albibarbis"
+ },
+ "hylobates-klossii": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "क्लॉस गिब्बन",
+  "id": "Q570704",
+  "iucn": "10547",
+  "map": "Kloss's Gibbon area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Hylobates klossii"
+ },
+ "hylobates-lar": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "लार गिबन",
+  "id": "Q208043",
+  "iucn": "10548",
+  "map": "Lar Gibbon area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Hylobates lar"
+ },
+ "hylobates-pileatus": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "पिलिएटेड गिबन",
+  "id": "Q301053",
+  "iucn": "10552",
+  "map": "Pileated Gibbon area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Hylobates pileatus"
+ },
+ "hypsipetes-thompsoni": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1303421",
+  "iucn": "22713253",
+  "retrieved": "2021-12-27",
+  "scientific": "Hypsipetes thompsoni"
+ },
+ "hystrix-africaeaustralis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "केप साही",
+  "id": "Q844420",
+  "iucn": "10748",
+  "map": "Hystrix africaeaustralis distribution map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Hystrix africaeaustralis"
+ },
+ "hystrix-brachyura": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "मलायन पोर्क्यूपाइन",
+  "id": "Q549826",
+  "iucn": "10749",
+  "map": "Hystrix brachyura distribution map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Hystrix brachyura"
+ },
+ "hystrix-cristata": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "कलगीदार साही",
+  "id": "Q262307",
+  "iucn": "10746",
+  "map": "Hystrix cristata distribution map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Hystrix cristata"
+ },
+ "hystrix-indica": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "सेही",
+  "id": "Q741524",
+  "iucn": "10751",
+  "map": "Hystrix indica distribution map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Hystrix indica"
+ },
+ "hystrix-javanica": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1080880",
+  "iucn": "10752",
+  "map": "Hystrix javanica distribution map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Hystrix javanica"
+ },
+ "iguana-delicatissima": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "hi": "छोटा ऐंटिलीयाई इगुआना",
+  "id": "Q368837",
+  "iucn": "10800",
+  "map": "Iguana delicatissima distribution.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Iguana delicatissima"
+ },
+ "indotestudo-travancorica": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "ट्रावनकोर कछुआ",
+  "id": "Q603152",
+  "iucn": "39548",
+  "retrieved": "2023-01-02",
+  "scientific": "Indotestudo travancorica"
+ },
+ "intellagama-lesueurii": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q24557484",
+  "iucn": "22566194",
+  "retrieved": "2023-01-03",
+  "scientific": "Intellagama lesueurii"
+ },
+ "irena-puella": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "एशियाई परी-ब्लूबर्ड",
+  "id": "Q605846",
+  "iucn": "103775156",
+  "map": "Irena puella map.PNG",
+  "retrieved": "2021-12-27",
+  "scientific": "Irena puella"
+ },
+ "jabiru-mycteria": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "जाबिरू",
+  "id": "Q17970",
+  "iucn": "22697710",
+  "map": "Jabiru mycteria map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Jabiru mycteria"
+ },
+ "kobus-leche": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "लेचवे",
+  "id": "Q273565",
+  "iucn": "11033",
+  "map": "Kobus leche range map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Kobus leche"
+ },
+ "lachesis-melanocephala": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "id": "Q674470",
+  "iucn": "203668",
+  "retrieved": "2023-01-03",
+  "scientific": "Lachesis melanocephala"
+ },
+ "lachesis-muta": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q53741",
+  "iucn": "62254",
+  "retrieved": "2023-01-03",
+  "scientific": "Lachesis muta"
+ },
+ "lachesis-stenophrys": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "id": "Q2709368",
+  "iucn": "203669",
+  "retrieved": "2023-01-03",
+  "scientific": "Lachesis stenophrys"
+ },
+ "lampropeltis-knoblochi": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q15237862",
+  "iucn": "68045211",
+  "retrieved": "2023-01-03",
+  "scientific": "Lampropeltis knoblochi"
+ },
+ "lampropeltis-mexicana": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1926265",
+  "iucn": "63830",
+  "retrieved": "2023-01-03",
+  "scientific": "Lampropeltis mexicana"
+ },
+ "lamprophis-aurora": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2704934",
+  "iucn": "174096",
+  "retrieved": "2023-01-03",
+  "scientific": "Lamprophis aurora"
+ },
+ "lamprotornis-purpureus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q2964580",
+  "iucn": "22710668",
+  "retrieved": "2021-12-27",
+  "scientific": "Lamprotornis purpureus"
+ },
+ "laniarius-barbarus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1028439",
+  "iucn": "22707575",
+  "retrieved": "2021-12-27",
+  "scientific": "Laniarius barbarus"
+ },
+ "lanthanotus-borneensis": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "लैंथानोटस बोर्नीएंसिस",
+  "id": "Q904780",
+  "iucn": "102342572",
+  "retrieved": "2023-01-03",
+  "scientific": "Lanthanotus borneensis"
+ },
+ "leiopython-albertisii": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2060927",
+  "iucn": "199628",
+  "retrieved": "2023-01-03",
+  "scientific": "Leiopython albertisii"
+ },
+ "lemur-catta": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "रिंग-टेल्ड लेमूर",
+  "id": "Q185385",
+  "iucn": "11496",
+  "map": "Lemur catta range map.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Lemur catta"
+ },
+ "leontopithecus-chrysomelas": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "सुनहरे-सिर वाला शेर टैमरिन",
+  "id": "Q775442",
+  "iucn": "40643",
+  "map": "Leontopithecus chrysomelas distribution.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Leontopithecus chrysomelas"
+ },
+ "leopardus-pardalis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "ऑसेलॉट",
+  "id": "Q33261",
+  "iucn": "11509",
+  "map": "Ocelot range.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Leopardus pardalis"
+ },
+ "leopardus-wiedii": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "मार्गे बिल्ली",
+  "id": "Q192421",
+  "iucn": "11511",
+  "map": "Margay distribution.jpg",
+  "retrieved": "2023-01-02",
+  "scientific": "Leopardus wiedii"
+ },
+ "leptailurus-serval": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "सर्वल",
+  "id": "Q42699",
+  "iucn": "11638",
+  "retrieved": "2023-01-02",
+  "scientific": "Leptailurus serval"
+ },
+ "leptoptilos-crumenifer": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "मरबू सारस",
+  "id": "Q512737",
+  "iucn": "22697716",
+  "map": "Leptoptilos crumeniferus distribution map.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Leptoptilos crumenifer"
+ },
+ "lepus-capensis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "लेपस कैपेंसिस",
+  "id": "Q748185",
+  "iucn": "41277",
+  "map": "Lepus capensis distribution.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Lepus capensis"
+ },
+ "liasis-olivaceus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1814729",
+  "iucn": "83776720",
+  "map": "Olive Python.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Liasis olivaceus"
+ },
+ "liolaemus-gununakuna": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q5089637",
+  "iucn": "56062677",
+  "retrieved": "2023-01-03",
+  "scientific": "Liolaemus gununakuna"
+ },
+ "liolaemus-kolengh": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q5075076",
+  "iucn": "56064151",
+  "retrieved": "2023-01-03",
+  "scientific": "Liolaemus kolengh"
+ },
+ "lophocebus-aterrimus": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "ब्लैक क्रेस्टेड मंगाबी",
+  "id": "Q179225",
+  "iucn": "12310",
+  "map": "Black Crested Mangabey area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Lophocebus aterrimus"
+ },
+ "lophura-nycthemera": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "सिल्वर फेज़ेंट",
+  "id": "Q546835",
+  "iucn": "22679220",
+  "retrieved": "2021-12-27",
+  "scientific": "Lophura nycthemera"
+ },
+ "lorius-hypoinochrous": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1268617",
+  "iucn": "22684597",
+  "retrieved": "2021-12-27",
+  "scientific": "Lorius hypoinochrous"
+ },
+ "lorius-lory": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "काली टोपी वाला लोरी",
+  "id": "Q569758",
+  "iucn": "22684594",
+  "retrieved": "2021-12-27",
+  "scientific": "Lorius lory"
+ },
+ "lucasium-damaeum": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2797047",
+  "iucn": "102675235",
+  "retrieved": "2023-01-03",
+  "scientific": "Lucasium damaeum"
+ },
+ "lupulella-mesomelas": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q125814326",
+  "iucn": "3755",
+  "map": "Lupulella mesomelas subspecies range.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Lupulella mesomelas"
+ },
+ "lutrogale-perspicillata": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "gu": "જળ માર્જર",
+  "hi": "चिकने बालों वाला ऊदबिलाव",
+  "id": "Q754737",
+  "iucn": "12427",
+  "map": "Smooth-coated Otter area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Lutrogale perspicillata"
+ },
+ "lycaon-pictus": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "अफ़्रीकी जंगली कुत्ता",
+  "id": "Q173651",
+  "iucn": "12436",
+  "map": "African Wild Dog Distrbution.jpg",
+  "retrieved": "2023-01-02",
+  "scientific": "Lycaon pictus"
+ },
+ "lygodactylus-williamsi": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "hi": "टर्क्वॉइज़ ड्वार्फ़ गेको",
+  "id": "Q137615",
+  "iucn": "14665363",
+  "map": "Lygodactylus williamsi distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Lygodactylus williamsi"
+ },
+ "lynx-lynx": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "यूरेशियाई लिंक्स",
+  "id": "Q43375",
+  "iucn": "12519",
+  "retrieved": "2023-01-02",
+  "scientific": "Lynx lynx"
+ },
+ "lynx-rufus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "बॉबकैट",
+  "id": "Q131907",
+  "iucn": "12521",
+  "map": "Lynx rufus map.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Lynx rufus"
+ },
+ "macaca-assamensis": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "असम मकाक",
+  "id": "Q738925",
+  "iucn": "12549",
+  "map": "Assam Macaque area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Macaca assamensis"
+ },
+ "macaca-fascicularis": {
+  "hi": "केकड़ा-भक्षी मकाक",
+  "id": "Q301676",
+  "map": "Crab-eating Macaque area.png",
+  "scientific": "Macaca fascicularis"
+ },
+ "macaca-fuscata": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q191781",
+  "iucn": "12552",
+  "map": "Japanese Macaque area.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Macaca fuscata"
+ },
+ "macaca-hecki": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "हेक का मैकाक",
+  "id": "Q773935",
+  "iucn": "12570",
+  "map": "Heck's Macaque area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Macaca hecki"
+ },
+ "macaca-mulatta": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "gu": "માંકડું",
+  "hi": "रीसस बंदर",
+  "id": "Q156606",
+  "iucn": "12554",
+  "map": "Rhesus Macaque area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Macaca mulatta"
+ },
+ "macaca-ochreata": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "id": "Q1074459",
+  "iucn": "39793",
+  "map": "Booted Macaque area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Macaca ochreata"
+ },
+ "macaca-sinica": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "टोक मकाक",
+  "id": "Q669594",
+  "iucn": "12560",
+  "map": "Toque Macaque area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Macaca sinica"
+ },
+ "macaca-sylvanus": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "मैकाका सिल्वानुस",
+  "id": "Q199962",
+  "iucn": "12561",
+  "map": "Macaca sylvanus range map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Macaca sylvanus"
+ },
+ "macaca-tonkeana": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "टोंकियन मकाक",
+  "id": "Q790684",
+  "iucn": "12563",
+  "retrieved": "2023-01-02",
+  "scientific": "Macaca tonkeana"
+ },
+ "macrochelys-temminckii": {
+  "code": "EN",
+  "edition": "Q136547248",
+  "hi": "एलिगेटर स्नैपिंग कछुआ",
+  "id": "Q457872",
+  "iucn": "232775771",
+  "retrieved": "2025-11-17",
+  "scientific": "Macrochelys temminckii"
+ },
+ "macropus-fuliginosus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "पश्चिमी धूसर कंगारू",
+  "id": "Q510022",
+  "iucn": "40563",
+  "map": "Western Grey Kangaroo Range.jpg",
+  "retrieved": "2023-01-02",
+  "scientific": "Macropus fuliginosus"
+ },
+ "macropygia-emiliana": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "रडी कोयल-कबूतर",
+  "id": "Q18825",
+  "iucn": "22690557",
+  "retrieved": "2021-12-27",
+  "scientific": "Macropygia emiliana"
+ },
+ "malacochersus-tornieri": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "hi": "पैनकेक कछुआ",
+  "id": "Q832357",
+  "iucn": "12696",
+  "retrieved": "2023-01-02",
+  "scientific": "Malacochersus tornieri"
+ },
+ "malayopython-reticulatus": {
+  "hi": "जालीदार अजगर",
+  "id": "Q216136",
+  "map": "Python reticulatus Area.PNG",
+  "scientific": "Malayopython reticulatus"
+ },
+ "mandrillus-sphinx": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "मैंड्रिल",
+  "id": "Q189868",
+  "iucn": "12754",
+  "map": "Mandrill area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Mandrillus sphinx"
+ },
+ "marmota-marmota": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "अल्पाइन मर्मट",
+  "id": "Q285884",
+  "iucn": "12835",
+  "map": "Mapa Marmota marmota.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Marmota marmota"
+ },
+ "mauremys-mutica": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "id": "Q1499307",
+  "iucn": "39613",
+  "retrieved": "2023-01-02",
+  "scientific": "Mauremys mutica"
+ },
+ "mauremys-reevesii": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "चीनी तालाब कछुआ",
+  "id": "Q495153",
+  "iucn": "170502",
+  "retrieved": "2023-01-03",
+  "scientific": "Mauremys reevesii"
+ },
+ "mauremys-sinensis": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "id": "Q1124688",
+  "iucn": "15026",
+  "retrieved": "2023-01-02",
+  "scientific": "Mauremys sinensis"
+ },
+ "mecistops-cataphractus": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "hi": "मेसिस्टॉप्स कैटाफ्रैक्टस",
+  "id": "Q268501",
+  "iucn": "5660",
+  "map": "Crocodylus cataphractus Distribution.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Mecistops cataphractus"
+ },
+ "melanochelys-trijuga": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2704304",
+  "iucn": "13039",
+  "retrieved": "2023-01-02",
+  "scientific": "Melanochelys trijuga"
+ },
+ "meles-leucurus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "एशियाई बिज्जू",
+  "id": "Q728454",
+  "iucn": "136385",
+  "map": "Asian Badger area.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Meles leucurus"
+ },
+ "meles-meles": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "यूरेशियाई बैजर",
+  "id": "Q27066",
+  "iucn": "29673",
+  "map": "European Badger area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Meles meles"
+ },
+ "mellivora-capensis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "gu": "ઘોરખોદિયું",
+  "hi": "बिज्जू",
+  "id": "Q173128",
+  "iucn": "41629",
+  "map": "Mellivora capensis distribution.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Mellivora capensis"
+ },
+ "melursus-ursinus": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "स्लोथ रीछ",
+  "id": "Q145016",
+  "iucn": "13143",
+  "map": "Sloth Bear area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Melursus ursinus"
+ },
+ "microlophus-albemarlensis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2302536",
+  "iucn": "177934",
+  "map": "Microlophus albemarlensis distribution.svg",
+  "retrieved": "2023-01-03",
+  "scientific": "Microlophus albemarlensis"
+ },
+ "mino-dumontii": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "पीले-चेहरे वाली मैना",
+  "id": "Q301670",
+  "iucn": "103878613",
+  "retrieved": "2021-12-27",
+  "scientific": "Mino dumontii"
+ },
+ "miopithecus-talapoin": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "अंगोला का टैलापोइन",
+  "id": "Q682347",
+  "iucn": "13572",
+  "map": "Angolan Talapoin area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Miopithecus talapoin"
+ },
+ "mniarogekko-jalu": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q3317506",
+  "iucn": "122899301",
+  "retrieved": "2023-01-04",
+  "scientific": "Mniarogekko jalu"
+ },
+ "momotus-momota": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "ब्लू-क्राउन्ड मोटमोट",
+  "id": "Q904932",
+  "iucn": "61634607",
+  "map": "Momotus momota dist.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Momotus momota"
+ },
+ "montivipera-raddei": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "आर्मेनियाई वाइपर",
+  "id": "Q683693",
+  "iucn": "22993",
+  "map": "Montivipera raddei distribution (IUCN).png",
+  "retrieved": "2023-01-02",
+  "scientific": "Montivipera raddei"
+ },
+ "morelia-amethistina": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "मोरेलिया अमेथिस्टिना",
+  "id": "Q186275",
+  "iucn": "177501",
+  "map": "Distribution of Morelia amtehistina-complex.jpg",
+  "retrieved": "2023-01-03",
+  "scientific": "Morelia amethistina"
+ },
+ "morelia-spilota": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "कार्पेट पाइथन",
+  "id": "Q575770",
+  "iucn": "62232",
+  "retrieved": "2023-01-03",
+  "scientific": "Morelia spilota"
+ },
+ "morphnus-guianensis": {
+  "code": "NT",
+  "edition": "Q110235407",
+  "hi": "कलगीदार उकाब",
+  "id": "Q620443",
+  "iucn": "22695991",
+  "map": "Morphnus guianensis map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Morphnus guianensis"
+ },
+ "mungos-mungo": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "धारीदार नेवला",
+  "id": "Q23121",
+  "iucn": "41621",
+  "map": "Banded Mongoose area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Mungos mungo"
+ },
+ "muntiacus-muntjak": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "भारतीय काकड़",
+  "id": "Q533451",
+  "iucn": "42190",
+  "map": "Muntiacus muntjak distribution map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Muntiacus muntjak"
+ },
+ "musophaga-violacea": {
+  "code": "NT",
+  "edition": "Q136547248",
+  "hi": "वायलेट तुराको",
+  "id": "Q667395",
+  "iucn": "22688387",
+  "retrieved": "2025-11-12",
+  "scientific": "Musophaga violacea"
+ },
+ "mycteria-leucocephala": {
+  "code": "LC",
+  "edition": "Q136547248",
+  "hi": "जांघिल",
+  "id": "Q631805",
+  "iucn": "22697658",
+  "map": "PaintedStorkMap.svg",
+  "retrieved": "2025-11-12",
+  "scientific": "Mycteria leucocephala"
+ },
+ "myrmecophaga-tridactyla": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "विशाल चींटीखोर",
+  "id": "Q203033",
+  "iucn": "14224",
+  "retrieved": "2023-01-02",
+  "scientific": "Myrmecophaga tridactyla"
+ },
+ "naemorhedus-goral": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "हिमालयाई घोरल",
+  "id": "Q494436",
+  "iucn": "14296",
+  "map": "Naemorhedus goral range map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Naemorhedus goral"
+ },
+ "naja-annulifera": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1497303",
+  "iucn": "110168579",
+  "map": "Snouted cobra range.svg",
+  "retrieved": "2023-01-04",
+  "scientific": "Naja annulifera"
+ },
+ "naja-arabica": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q3022864",
+  "iucn": "199850",
+  "map": "Geographic range of Naja arabica.svg",
+  "retrieved": "2023-01-03",
+  "scientific": "Naja arabica"
+ },
+ "naja-haje": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "मिस्री नाग",
+  "id": "Q244377",
+  "iucn": "184071",
+  "map": "Egyptian cobra range.svg",
+  "retrieved": "2023-01-03",
+  "scientific": "Naja haje"
+ },
+ "naja-kaouthia": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "मोनोकल्ड कोबरा",
+  "id": "Q41165",
+  "iucn": "177487",
+  "map": "South East Asia location-Naja-kaouthia.svg",
+  "retrieved": "2023-01-03",
+  "scientific": "Naja kaouthia"
+ },
+ "naja-mossambica": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "मोज़ाम्बिक स्पिटिंग कोबरा",
+  "id": "Q183062",
+  "iucn": "20878771",
+  "map": "Naja mossambica 1.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Naja mossambica"
+ },
+ "naja-nigricincta": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q3335274",
+  "iucn": "110168705",
+  "map": "Naja nigricincta distribution range.png",
+  "retrieved": "2023-01-04",
+  "scientific": "Naja nigricincta"
+ },
+ "naja-nigricollis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "नाजा निग्रिकॉलिस",
+  "id": "Q386619",
+  "iucn": "13265913",
+  "map": "Map-Africa snakes Naja-nigricollis.svg",
+  "retrieved": "2023-01-03",
+  "scientific": "Naja nigricollis"
+ },
+ "naja-nivea": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1130416",
+  "iucn": "110168750",
+  "map": "Naja nivea distribution.png",
+  "retrieved": "2023-01-04",
+  "scientific": "Naja nivea"
+ },
+ "naja-nubiae": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2711434",
+  "iucn": "184072",
+  "map": "Map-Africa snakes Naja-nubiae.svg",
+  "retrieved": "2023-01-03",
+  "scientific": "Naja nubiae"
+ },
+ "naja-pallida": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1469485",
+  "iucn": "20878782",
+  "retrieved": "2023-01-03",
+  "scientific": "Naja pallida"
+ },
+ "naja-samarensis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "सामर कोबरा",
+  "id": "Q650831",
+  "iucn": "169763",
+  "map": "Naja samarensis distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Naja samarensis"
+ },
+ "naja-savannula": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q61315064",
+  "iucn": "133836145",
+  "retrieved": "2023-01-04",
+  "scientific": "Naja savannula"
+ },
+ "nandinia-binotata": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "अफ़्रीकी ताड़ सिवेट",
+  "id": "Q513081",
+  "iucn": "41589",
+  "map": "African Palm Civet area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Nandinia binotata"
+ },
+ "nanger-dama": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "hi": "दामा गज़ेल",
+  "id": "Q725736",
+  "iucn": "8968",
+  "map": "Nanger dama distribution.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Nanger dama"
+ },
+ "nasua-nasua": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "दक्षिण अमेरिकी कोटी",
+  "id": "Q148462",
+  "iucn": "41684",
+  "map": "South American Coati area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Nasua nasua"
+ },
+ "neofelis-nebulosa": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "धूमिल तेन्दुआ",
+  "id": "Q36135",
+  "iucn": "14519",
+  "map": "Clouded Leopard area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Neofelis nebulosa"
+ },
+ "nephrurus-amyae": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2708416",
+  "iucn": "102663586",
+  "retrieved": "2023-01-03",
+  "scientific": "Nephrurus amyae"
+ },
+ "nephrurus-asper": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2708939",
+  "iucn": "102663732",
+  "retrieved": "2023-01-03",
+  "scientific": "Nephrurus asper"
+ },
+ "nilssonia-hurum": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q1893257",
+  "iucn": "39619",
+  "retrieved": "2023-01-02",
+  "scientific": "Nilssonia hurum"
+ },
+ "notechis-scutatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1520949",
+  "iucn": "169687",
+  "retrieved": "2023-01-03",
+  "scientific": "Notechis scutatus"
+ },
+ "nyctibius-grandis": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1262284",
+  "iucn": "22689636",
+  "map": "Nyctibius grandis map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Nyctibius grandis"
+ },
+ "nycticebus-bengalensis": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "बंगाल धीमा लोरिस",
+  "id": "Q817174",
+  "iucn": "39758",
+  "map": "Bengal Slow Loris area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Nycticebus bengalensis"
+ },
+ "oedura-monilis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q3349455",
+  "iucn": "181156980",
+  "retrieved": "2023-01-04",
+  "scientific": "Oedura monilis"
+ },
+ "okapia-johnstoni": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "ओकापी",
+  "id": "Q82037",
+  "iucn": "15188",
+  "map": "Okapi distribution.PNG",
+  "retrieved": "2023-01-02",
+  "scientific": "Okapia johnstoni"
+ },
+ "ophiophagus-hannah": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "gu": "નાગરાજ",
+  "hi": "नागराज",
+  "id": "Q48186",
+  "iucn": "177540",
+  "map": "Distribution O. hannah.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Ophiophagus hannah"
+ },
+ "oriolus-auratus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "अफ़्रीकी सुनहरा ओरिओल",
+  "id": "Q923010",
+  "iucn": "22706389",
+  "retrieved": "2021-12-27",
+  "scientific": "Oriolus auratus"
+ },
+ "oriolus-consanguineus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q31874644",
+  "iucn": "103692733",
+  "retrieved": "2021-12-27",
+  "scientific": "Oriolus consanguineus"
+ },
+ "orycteropus-afer": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "भू-शूकर",
+  "id": "Q46212",
+  "iucn": "41504",
+  "map": "Aardvark area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Orycteropus afer"
+ },
+ "oryx-beisa": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "पूर्वी अफ़्रीकी ओरिक्स",
+  "id": "Q792143",
+  "iucn": "15571",
+  "map": "East African oryx Oryx beisa distribution map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Oryx beisa"
+ },
+ "oryx-dammah": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "सिमिटर ओरिक्स",
+  "id": "Q369817",
+  "iucn": "15568",
+  "retrieved": "2023-01-02",
+  "scientific": "Oryx dammah"
+ },
+ "oryx-gazella": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "गेम्सबॉक",
+  "id": "Q207043",
+  "iucn": "15573",
+  "map": "Gemsbok Oryx gazella distribution map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Oryx gazella"
+ },
+ "oryx-leucoryx": {
+  "code": "NT",
+  "edition": "Q141773963",
+  "hi": "अरबी ओरिक्स",
+  "id": "Q237286",
+  "iucn": "15569",
+  "retrieved": "2026-12-02",
+  "scientific": "Oryx leucoryx"
+ },
+ "otocyon-megalotis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "ओटोसायोन मेगालोटिस",
+  "id": "Q200400",
+  "iucn": "15642",
+  "map": "Bat-eared Fox area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Otocyon megalotis"
+ },
+ "otolemur-crassicaudatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "भूरा बड़ा गैलागो",
+  "id": "Q756194",
+  "iucn": "15643",
+  "map": "Brown Greater Galago area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Otolemur crassicaudatus"
+ },
+ "ovis-canadensis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "बिगहॉर्न भेड़",
+  "id": "Q189466",
+  "iucn": "15735",
+  "map": "Bighorn Sheep Ovis canadensis distribution map topo 2.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Ovis canadensis"
+ },
+ "ovis-gmelini": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "मूफ़्लॉन",
+  "id": "Q190294",
+  "iucn": "54940218",
+  "map": "Ovis-gmelini-map.png",
+  "retrieved": "2023-06-28",
+  "scientific": "Ovis gmelini"
+ },
+ "ovophis-okinavensis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2607272",
+  "iucn": "96265023",
+  "retrieved": "2023-01-03",
+  "scientific": "Ovophis okinavensis"
+ },
+ "oxyuranus-microlepidotus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "अंतर्देशीय ताइपैन",
+  "id": "Q72934",
+  "iucn": "42493150",
+  "map": "Fierce Snake Range.jpg",
+  "retrieved": "2023-01-03",
+  "scientific": "Oxyuranus microlepidotus"
+ },
+ "oxyuranus-scutellatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2321476",
+  "iucn": "42493166",
+  "map": "Oxyuranus scutellatus range.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Oxyuranus scutellatus"
+ },
+ "pachydactylus-tigrinus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q3360127",
+  "iucn": "196949",
+  "retrieved": "2023-01-03",
+  "scientific": "Pachydactylus tigrinus"
+ },
+ "paleosuchus-trigonatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "चिकने माथे वाला कैमन",
+  "id": "Q473521",
+  "iucn": "46588",
+  "map": "Paleosuchus trigonatus Distribution.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Paleosuchus trigonatus"
+ },
+ "pan-paniscus": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "बोनोबो",
+  "id": "Q19537",
+  "iucn": "15932",
+  "map": "Bonobo distribution.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Pan paniscus"
+ },
+ "pan-troglodytes": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "वनमानुष",
+  "id": "Q4126704",
+  "iucn": "15933",
+  "retrieved": "2023-01-02",
+  "scientific": "Pan troglodytes"
+ },
+ "panthera-leo": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "gu": "સિંહ",
+  "hi": "सिंह",
+  "id": "Q140",
+  "iucn": "15951",
+  "retrieved": "2023-01-02",
+  "scientific": "Panthera leo"
+ },
+ "panthera-leo-persica": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q182347",
+  "iucn": "15952",
+  "map": "Map Guj Nat Parks Sanctuary.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Panthera leo persica"
+ },
+ "panthera-onca": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "जैगुआर",
+  "id": "Q35694",
+  "iucn": "15953",
+  "rangeSource": "https://www.catsg.org/living-species-jaguar",
+  "rangeText": {
+   "en": "The Americas, including the Amazon and Pantanal.",
+   "gu": "અમેરિકા ખંડના પ્રદેશો, જેમાં એમેઝોન અને પેન્ટાનલનો સમાવેશ થાય છે.",
+   "hi": "अमेरिका महाद्वीप के क्षेत्र, जिनमें अमेज़न और पैंटानल शामिल हैं।"
+  },
+  "retrieved": "2023-01-02",
+  "scientific": "Panthera onca"
+ },
+ "panthera-pardus": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "gu": "દિપડો",
+  "hi": "तेन्दुआ",
+  "id": "Q34706",
+  "iucn": "15954",
+  "map": "Wiki-Panthera pardus.png",
+  "rangeSource": "https://www.catsg.org/living-species-leopard",
+  "rangeText": {
+   "en": "Parts of Africa and Asia, including India.",
+   "gu": "આફ્રિકા અને એશિયાના અમુક ભાગો, જેમાં ભારતનો સમાવેશ થાય છે.",
+   "hi": "अफ्रीका और एशिया के कुछ भाग, जिनमें भारत शामिल है।"
+  },
+  "retrieved": "2023-01-02",
+  "scientific": "Panthera pardus"
+ },
+ "panthera-pardus-nimr": {
+  "hi": "अरबी तेंदुआ",
+  "id": "Q719949",
+  "map": "Distribution of Arabian leopard.png",
+  "scientific": "Panthera pardus nimr"
+ },
+ "panthera-uncia": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "हिम तेन्दुआ",
+  "id": "Q30197",
+  "iucn": "22732",
+  "map": "SnowLeopard distribution.jpg",
+  "retrieved": "2023-01-02",
+  "scientific": "Panthera uncia"
+ },
+ "pantherophis-guttatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "कॉर्न साँप",
+  "id": "Q754747",
+  "iucn": "63863",
+  "map": "Pantherophis guttatus map.svg",
+  "retrieved": "2023-01-03",
+  "scientific": "Pantherophis guttatus"
+ },
+ "pantherophis-obsoletus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "पैंथरोफ़िस ओब्सोलेटस",
+  "id": "Q998324",
+  "iucn": "90069553",
+  "retrieved": "2023-01-03",
+  "scientific": "Pantherophis obsoletus"
+ },
+ "papio-hamadryas": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "हैमाड्रायस बबून",
+  "id": "Q189484",
+  "iucn": "16019",
+  "map": "Hamadryas Baboon area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Papio hamadryas"
+ },
+ "paradoxurus-hermaphroditus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "gu": "તાડ બિલાડી",
+  "hi": "एशियाई ताड़ कस्तूरी बिलाव",
+  "id": "Q18764",
+  "iucn": "41693",
+  "map": "Asian Palm Civet area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Paradoxurus hermaphroditus"
+ },
+ "parahyaena-brunnea": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "भूरा लकड़बग्घा",
+  "id": "Q28157482",
+  "iucn": "10276",
+  "map": "Hyaena brunnea distribution.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Parahyaena brunnea"
+ },
+ "pardofelis-marmorata": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "कृष्णाश्मी बिल्ली",
+  "id": "Q80191",
+  "iucn": "16218",
+  "map": "Marbled Cat area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Pardofelis marmorata"
+ },
+ "paroaria-gularis": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q2668125",
+  "iucn": "22736352",
+  "map": "Paroaria gularis map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Paroaria gularis"
+ },
+ "patagioenas-squamosa": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "शल्की-गर्दन कबूतर",
+  "id": "Q577332",
+  "iucn": "22690241",
+  "map": "Patagioenas squamosa map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Patagioenas squamosa"
+ },
+ "pavo-cristatus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "gu": "ભારતીય મોર",
+  "hi": "भारतीय मोर",
+  "id": "Q61865",
+  "iucn": "22679435",
+  "map": "Indian Peacock Range.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Pavo cristatus"
+ },
+ "pelecanus-philippensis": {
+  "code": "NT",
+  "edition": "Q110235407",
+  "gu": "રૂપેરી પેણ",
+  "hi": "हवासील",
+  "id": "Q180360",
+  "iucn": "22697604",
+  "map": "Pelecanus philippensis map-big.jpg",
+  "retrieved": "2021-12-27",
+  "scientific": "Pelecanus philippensis"
+ },
+ "pelodiscus-sinensis": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "चीनी नरम-खोल कछुआ",
+  "id": "Q754028",
+  "iucn": "39620",
+  "retrieved": "2023-01-02",
+  "scientific": "Pelodiscus sinensis"
+ },
+ "pelusios-bechuanicus": {
+  "hi": "ओकावांगो कीचड़ कछुआ",
+  "id": "Q940103",
+  "scientific": "Pelusios bechuanicus"
+ },
+ "penelope-jacquacu": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q948701",
+  "iucn": "22678386",
+  "map": "Penelope jacquacu map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Penelope jacquacu"
+ },
+ "perodicticus-potto": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "प्पॉट्टॉ",
+  "id": "Q747610",
+  "iucn": "91995408",
+  "map": "Perodicticus potto distribution.svg",
+  "retrieved": "2023-01-03",
+  "scientific": "Perodicticus potto"
+ },
+ "phacochoerus-africanus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "साधारण वॉर्टहॉग",
+  "id": "Q183255",
+  "iucn": "41768",
+  "map": "Distribution P. africanus.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Phacochoerus africanus"
+ },
+ "pharomachrus-fulgidus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1264098",
+  "iucn": "22682735",
+  "map": "Pharomachrus fulgidus map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Pharomachrus fulgidus"
+ },
+ "philodryas-baroni": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q3010299",
+  "iucn": "15181766",
+  "retrieved": "2023-01-03",
+  "scientific": "Philodryas baroni"
+ },
+ "phoenicopterus-ruber": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "अमेरिकी फ़्लेमिंगो",
+  "id": "Q208004",
+  "iucn": "22729706",
+  "map": "MapaRI123.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Phoenicopterus ruber"
+ },
+ "pionites-leucogaster": {
+  "code": "VU",
+  "edition": "Q110235407",
+  "hi": "सफ़ेद-पेट वाला तोता",
+  "id": "Q775636",
+  "iucn": "62181308",
+  "retrieved": "2021-12-27",
+  "scientific": "Pionites leucogaster"
+ },
+ "pionus-chalcopterus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "कांस्य-पंखी तोता",
+  "id": "Q850014",
+  "iucn": "22686195",
+  "map": "Pionus chalcopterus map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Pionus chalcopterus"
+ },
+ "pionus-sordidus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1087599",
+  "iucn": "22686178",
+  "map": "Pionus sordidus map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Pionus sordidus"
+ },
+ "pipra-aureola": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "किरमिजी-हुड वाला मैनाकिन",
+  "id": "Q595446",
+  "iucn": "22700985",
+  "map": "Pipra aureola map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Pipra aureola"
+ },
+ "pithecia-pithecia": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q832345",
+  "iucn": "43942",
+  "map": "White-faced Saki area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Pithecia pithecia"
+ },
+ "pituophis-deppei": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q3389431",
+  "iucn": "63870",
+  "retrieved": "2023-01-03",
+  "scientific": "Pituophis deppei"
+ },
+ "platalea-ajaja": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "रोज़ियेट स्पूनबिल",
+  "id": "Q389664",
+  "iucn": "22697574",
+  "map": "Platalea ajaja map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Platalea ajaja"
+ },
+ "platalea-alba": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "अफ़्रीकी चम्मचचोंच",
+  "id": "Q512348",
+  "iucn": "22697564",
+  "retrieved": "2021-12-27",
+  "scientific": "Platalea alba"
+ },
+ "plegadis-chihi": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "सफ़ेद चेहरे वाला आइबिस",
+  "id": "Q746696",
+  "iucn": "22697426",
+  "map": "Plegadis chihi map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Plegadis chihi"
+ },
+ "podocnemis-expansa": {
+  "id": "Q2625714",
+  "map": "Arrau (Podocnemis expansa).PNG",
+  "scientific": "Podocnemis expansa"
+ },
+ "pogona-barbata": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "पूर्वी दाढ़ीदार ड्रैगन",
+  "id": "Q306893",
+  "iucn": "170419",
+  "map": "Pogona barbata distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Pogona barbata"
+ },
+ "pogona-henrylawsoni": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "पोगोना हेनरीलॉसोनी",
+  "id": "Q244056",
+  "iucn": "83493462",
+  "retrieved": "2023-01-03",
+  "scientific": "Pogona henrylawsoni"
+ },
+ "pogona-minor": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q838400",
+  "iucn": "83493552",
+  "retrieved": "2023-01-03",
+  "scientific": "Pogona minor"
+ },
+ "pogona-vitticeps": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "मध्य दाढ़ीदार ड्रैगन",
+  "id": "Q792301",
+  "iucn": "83494364",
+  "map": "Pogona vitticeps distribution.jpg",
+  "retrieved": "2023-01-03",
+  "scientific": "Pogona vitticeps"
+ },
+ "poicephalus-rufiventris": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "लाल-पेट वाला तोता",
+  "id": "Q786929",
+  "iucn": "22685312",
+  "retrieved": "2021-12-27",
+  "scientific": "Poicephalus rufiventris"
+ },
+ "pongo-abelii": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "hi": "सुमात्रा ओरांगुटान",
+  "id": "Q543424",
+  "iucn": "121097935",
+  "map": "Pongo abelii distribution.svg",
+  "retrieved": "2023-01-04",
+  "scientific": "Pongo abelii"
+ },
+ "pongo-pygmaeus": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "hi": "बोर्नियाई ओरंगुटान",
+  "id": "Q599672",
+  "iucn": "17975",
+  "map": "Pongo pygmaeus distribution.svg",
+  "retrieved": "2025-07-04",
+  "scientific": "Pongo pygmaeus"
+ },
+ "pongo-tapanuliensis": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "id": "Q42564025",
+  "iucn": "120588639",
+  "map": "Pongo tapanuliensis distribution.svg",
+  "retrieved": "2023-01-04",
+  "scientific": "Pongo tapanuliensis"
+ },
+ "prionailurus-bengalensis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "gu": "ચક્તાવાળી બિલાડી",
+  "hi": "चीता बिल्ली",
+  "id": "Q42627",
+  "iucn": "223138747",
+  "map": "Leopard Cat area.png",
+  "retrieved": "2023-01-04",
+  "scientific": "Prionailurus bengalensis"
+ },
+ "prionailurus-planiceps": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "चपटा-सिर बिल्ली",
+  "id": "Q274177",
+  "iucn": "18148",
+  "map": "Plionailurus planiceps former distribution.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Prionailurus planiceps"
+ },
+ "prionailurus-viverrinus": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "मछुआरी बिल्ली",
+  "id": "Q190674",
+  "iucn": "18150",
+  "map": "Prionailurus viverrinus map.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Prionailurus viverrinus"
+ },
+ "prioniturus-platurus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1267335",
+  "iucn": "22684997",
+  "retrieved": "2021-12-27",
+  "scientific": "Prioniturus platurus"
+ },
+ "pristidactylus-achalensis": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "id": "Q2892186",
+  "iucn": "203150",
+  "retrieved": "2023-01-03",
+  "scientific": "Pristidactylus achalensis"
+ },
+ "pristurus-carteri": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q3062040",
+  "iucn": "199586",
+  "retrieved": "2023-01-03",
+  "scientific": "Pristurus carteri"
+ },
+ "probosciger-aterrimus": {
+  "code": "NT",
+  "edition": "Q110235407",
+  "hi": "पाम कॉकाटू",
+  "id": "Q31501",
+  "iucn": "22684723",
+  "map": "Bird area palm cockatoo.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Probosciger aterrimus"
+ },
+ "procavia-capensis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q323847",
+  "iucn": "41766",
+  "map": "Rock Hyrax area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Procavia capensis"
+ },
+ "procyon-lotor": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "रैकून",
+  "id": "Q121439",
+  "iucn": "41686",
+  "retrieved": "2023-01-02",
+  "scientific": "Procyon lotor"
+ },
+ "protobothrops-elegans": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q46108",
+  "iucn": "96265465",
+  "retrieved": "2023-01-03",
+  "scientific": "Protobothrops elegans"
+ },
+ "protobothrops-jerdonii": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2706516",
+  "iucn": "178419",
+  "map": "Protobothrops jerdonii distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Protobothrops jerdonii"
+ },
+ "protobothrops-mangshanensis": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q32800",
+  "iucn": "192140",
+  "retrieved": "2023-01-03",
+  "scientific": "Protobothrops mangshanensis"
+ },
+ "pseudechis-colletti": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2381154",
+  "iucn": "42493229",
+  "retrieved": "2023-01-03",
+  "scientific": "Pseudechis colletti"
+ },
+ "pseudechis-porphyriacus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2005433",
+  "iucn": "42493274",
+  "map": "Red-Bellied Range.jpg",
+  "retrieved": "2023-01-03",
+  "scientific": "Pseudechis porphyriacus"
+ },
+ "pseudocerastes-urarachnoides": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "id": "Q3012109",
+  "iucn": "164664",
+  "map": "Pseudocerastes urarachnoides distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Pseudocerastes urarachnoides"
+ },
+ "psittacula-alexandri": {
+  "code": "NT",
+  "edition": "Q110235407",
+  "hi": "लाल-छाती वाला तोता",
+  "id": "Q682379",
+  "iucn": "22685505",
+  "map": "Psittacula alexandri distribution by subspecies.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Psittacula alexandri"
+ },
+ "psittacula-cyanocephala": {
+  "code": "LC",
+  "edition": "Q80825288",
+  "gu": "તુઈ",
+  "hi": "टुइयाँ तोता",
+  "id": "Q913813",
+  "iucn": "22685481",
+  "map": "Psittacula cyanocephala range map.png",
+  "retrieved": "2020-01-17",
+  "scientific": "Psittacula cyanocephala"
+ },
+ "psittacula-derbiana": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q999922",
+  "iucn": "22685500",
+  "retrieved": "2021-12-27",
+  "scientific": "Psittacula derbiana"
+ },
+ "psittacula-eupatria": {
+  "gu": "રાજપીપળાનો પોપટ",
+  "hi": "हीरामन तोता",
+  "id": "Q753746",
+  "map": "Psittacula eupatria range map.png",
+  "scientific": "Psittacula eupatria"
+ },
+ "psittacula-krameri": {
+  "code": "LC",
+  "edition": "Q80825288",
+  "gu": "સૂડો",
+  "hi": "गुलाबी-माला तोता",
+  "id": "Q208060",
+  "iucn": "22685441",
+  "map": "Rose ringed parakeet range.PNG",
+  "retrieved": "2020-01-17",
+  "scientific": "Psittacula krameri"
+ },
+ "psophia-crepitans": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1275053",
+  "iucn": "45478181",
+  "map": "Psophia crepitans map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Psophia crepitans"
+ },
+ "ptenopus-kochi": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q5076516",
+  "iucn": "178504",
+  "map": "Ptenopus kochi distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Ptenopus kochi"
+ },
+ "pteroglossus-torquatus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "कॉलर्ड अराकारी",
+  "id": "Q619058",
+  "iucn": "22726200",
+  "retrieved": "2021-12-27",
+  "scientific": "Pteroglossus torquatus"
+ },
+ "ptilinopus-cinctus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1264536",
+  "iucn": "22691302",
+  "retrieved": "2021-12-27",
+  "scientific": "Ptilinopus cinctus"
+ },
+ "ptilinopus-dupetithouarsii": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1268100",
+  "iucn": "22691500",
+  "retrieved": "2021-12-27",
+  "scientific": "Ptilinopus dupetithouarsii"
+ },
+ "ptilinopus-magnificus": {
+  "code": "LC",
+  "edition": "Q124326270",
+  "hi": "वोम्पू फ्रूट डव",
+  "id": "Q239801",
+  "iucn": "22691367",
+  "retrieved": "2024-02-26",
+  "scientific": "Ptilinopus magnificus"
+ },
+ "ptilinopus-melanospilus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "काली गर्दन वाला फल-कबूतर",
+  "id": "Q863079",
+  "iucn": "22691558",
+  "retrieved": "2021-12-27",
+  "scientific": "Ptilinopus melanospilus"
+ },
+ "ptilinopus-porphyreus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "गुलाबी-सिर फल कबूतर",
+  "id": "Q955828",
+  "iucn": "22691297",
+  "retrieved": "2021-12-27",
+  "scientific": "Ptilinopus porphyreus"
+ },
+ "ptilinopus-regina": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1585789",
+  "iucn": "22691430",
+  "retrieved": "2021-12-27",
+  "scientific": "Ptilinopus regina"
+ },
+ "ptilinopus-subgularis": {
+  "code": "NT",
+  "edition": "Q136547248",
+  "hi": "बांगगाई फल कबूतर",
+  "id": "Q303449",
+  "iucn": "22728146",
+  "retrieved": "2025-11-12",
+  "scientific": "Ptilinopus subgularis"
+ },
+ "puma-concolor": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "कूगर",
+  "id": "Q35255",
+  "iucn": "18868",
+  "map": "Cougar range map 2010.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Puma concolor"
+ },
+ "pycnonotus-jocosus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "gu": "સિપાહી બુલબુલ",
+  "hi": "लाल-मूंछों वाला बुलबुल",
+  "id": "Q501063",
+  "iucn": "22712634",
+  "map": "Pycnonotus jocosus distribution map 2.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Pycnonotus jocosus"
+ },
+ "pyrilia-pyrilia": {
+  "code": "NT",
+  "edition": "Q110235407",
+  "hi": "सैफ्रन-हेडेड पैरट",
+  "id": "Q549112",
+  "iucn": "22686125",
+  "map": "Pyrilia pyrilia map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Pyrilia pyrilia"
+ },
+ "python-anchietae": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "पाइथन एंकिएटे",
+  "id": "Q542274",
+  "iucn": "177539",
+  "retrieved": "2023-01-03",
+  "scientific": "Python anchietae"
+ },
+ "python-bivittatus": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "id": "Q2716137",
+  "iucn": "193451",
+  "map": "Python bivittatus Area.svg",
+  "retrieved": "2023-01-03",
+  "scientific": "Python bivittatus"
+ },
+ "python-molurus": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "gu": "અજગર",
+  "hi": "पायथन मोलूरस",
+  "id": "Q245183",
+  "iucn": "58894358",
+  "map": "Python molurus Area.svg",
+  "retrieved": "2023-01-03",
+  "scientific": "Python molurus"
+ },
+ "python-regius": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "रॉयल पायथन",
+  "id": "Q464424",
+  "iucn": "177562",
+  "map": "Python regius distribution.svg",
+  "retrieved": "2023-01-03",
+  "scientific": "Python regius"
+ },
+ "ramphastos-ambiguus": {
+  "code": "LC",
+  "edition": "Q136547248",
+  "hi": "पीले गले वाला टूकन",
+  "id": "Q645586",
+  "iucn": "22727999",
+  "map": "Ramphastos ambiguus map.svg",
+  "retrieved": "2025-11-12",
+  "scientific": "Ramphastos ambiguus"
+ },
+ "ramphastos-sulfuratus": {
+  "code": "NT",
+  "edition": "Q110235407",
+  "id": "Q47501",
+  "iucn": "22682102",
+  "map": "Ramphastos sulfuratus range.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Ramphastos sulfuratus"
+ },
+ "ramphastos-toco": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "टोको टूकन",
+  "id": "Q376038",
+  "iucn": "22682164",
+  "map": "Toucan area.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Ramphastos toco"
+ },
+ "ramphastos-tucanus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "व्हाइट-थ्रोटेड टूकन",
+  "id": "Q384839",
+  "iucn": "22682153",
+  "retrieved": "2021-12-27",
+  "scientific": "Ramphastos tucanus"
+ },
+ "ramphastos-vitellinus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "नलीदार-चोंच टूकन",
+  "id": "Q998465",
+  "iucn": "22726222",
+  "retrieved": "2021-12-27",
+  "scientific": "Ramphastos vitellinus"
+ },
+ "ratufa-affinis": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "id": "Q1194191",
+  "iucn": "19376",
+  "map": "Ratufa affinis range map.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Ratufa affinis"
+ },
+ "ratufa-macroura": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "सफ़ेद विशाल गिलहरी",
+  "id": "Q1055842",
+  "iucn": "19381",
+  "map": "Ratufa macroura range map.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Ratufa macroura"
+ },
+ "rhacodactylus-auriculatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "गारगॉयल गेको",
+  "id": "Q178246",
+  "iucn": "176132",
+  "retrieved": "2023-01-03",
+  "scientific": "Rhacodactylus auriculatus"
+ },
+ "rhacodactylus-trachycephalus": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "id": "Q3429034",
+  "iucn": "122900966",
+  "retrieved": "2023-01-04",
+  "scientific": "Rhacodactylus trachycephalus"
+ },
+ "rhinoceros-unicornis": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "भारतीय गैण्डा",
+  "id": "Q47910",
+  "iucn": "19496",
+  "retrieved": "2023-01-02",
+  "scientific": "Rhinoceros unicornis"
+ },
+ "rucervus-duvaucelii": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "बारह सिंगा",
+  "id": "Q506308",
+  "iucn": "4257",
+  "map": "Rucervus duvaucelii range map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Rucervus duvaucelii"
+ },
+ "rupicola-peruvianus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "एंडियन कॉक-ऑफ़-द-रॉक",
+  "id": "Q490393",
+  "iucn": "22700974",
+  "map": "Rupicola peruvianus map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Rupicola peruvianus"
+ },
+ "rupicola-rupicola": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "गुयानी कॉक-ऑफ़-द-रॉक",
+  "id": "Q652466",
+  "iucn": "22700971",
+  "map": "Rupicola rupicola map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Rupicola rupicola"
+ },
+ "rusa-unicolor": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "साम्भर",
+  "id": "Q229337",
+  "iucn": "41790",
+  "map": "Rusa unicolor.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Rusa unicolor"
+ },
+ "sagittarius-serpentarius": {
+  "code": "EN",
+  "edition": "Q110235407",
+  "hi": "सचिव पक्षी",
+  "id": "Q168748",
+  "iucn": "22696221",
+  "retrieved": "2021-12-27",
+  "scientific": "Sagittarius serpentarius"
+ },
+ "saguinus-imperator": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "सम्राट टैमरिन",
+  "id": "Q114937",
+  "iucn": "39948",
+  "map": "Emperor Tamarin area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Saguinus imperator"
+ },
+ "saguinus-labiatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "सफ़ेद-होंठ वाला टैमरिन",
+  "id": "Q934692",
+  "iucn": "41524",
+  "map": "White-lipped Tamarin area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Saguinus labiatus"
+ },
+ "saguinus-midas": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "लाल-हाथ टैमरिन",
+  "id": "Q775569",
+  "iucn": "41525",
+  "map": "Saguinus midas distribution.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Saguinus midas"
+ },
+ "saguinus-oedipus": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "hi": "कॉटन-टॉप टैमरिन",
+  "id": "Q137528",
+  "iucn": "19823",
+  "map": "Saguinus oedipus distribution.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Saguinus oedipus"
+ },
+ "saimiri-sciureus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "सैमिरी सिउरियस",
+  "id": "Q476930",
+  "iucn": "43968",
+  "map": "Distribution Saimiri.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Saimiri sciureus"
+ },
+ "saltuarius-cornutus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2281568",
+  "iucn": "178216",
+  "retrieved": "2023-01-03",
+  "scientific": "Saltuarius cornutus"
+ },
+ "saltuarius-swaini": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q3024478",
+  "iucn": "56798733",
+  "retrieved": "2023-01-03",
+  "scientific": "Saltuarius swaini"
+ },
+ "saltuarius-wyberba": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q5074844",
+  "iucn": "56798850",
+  "retrieved": "2023-01-03",
+  "scientific": "Saltuarius wyberba"
+ },
+ "salvator-merianae": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q24354290",
+  "iucn": "178340",
+  "map": "LagartoOvero.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Salvator merianae"
+ },
+ "sarcoramphus-papa": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "gu": "રાજગીધ",
+  "hi": "किंग वल्चर",
+  "id": "Q192705",
+  "iucn": "22697645",
+  "map": "King Vulture.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Sarcoramphus papa"
+ },
+ "sceloporus-cyanogenys": {
+  "hi": "सेलोपोरस सायनोजेनिस",
+  "id": "Q490840",
+  "scientific": "Sceloporus cyanogenys"
+ },
+ "sceloporus-malachiticus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1330973",
+  "iucn": "203072",
+  "retrieved": "2023-01-03",
+  "scientific": "Sceloporus malachiticus"
+ },
+ "sceloporus-taeniocnemis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q5314645",
+  "iucn": "64152",
+  "retrieved": "2023-01-03",
+  "scientific": "Sceloporus taeniocnemis"
+ },
+ "sceloporus-variabilis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q5158444",
+  "iucn": "198414",
+  "retrieved": "2023-01-03",
+  "scientific": "Sceloporus variabilis"
+ },
+ "semnopithecus-entellus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q817180",
+  "iucn": "39832",
+  "retrieved": "2023-01-02",
+  "scientific": "Semnopithecus entellus"
+ },
+ "semnopithecus-vetulus": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q101500289",
+  "iucn": "22042",
+  "map": "Purple-faced Langur area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Semnopithecus vetulus"
+ },
+ "sericulus-ardens": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q12267338",
+  "iucn": "22736077",
+  "map": "Sericulus ardens distribution map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Sericulus ardens"
+ },
+ "serinus-canaria": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "अटलांटिक कैनरी",
+  "id": "Q192524",
+  "iucn": "22720056",
+  "retrieved": "2021-12-27",
+  "scientific": "Serinus canaria"
+ },
+ "sphecotheres-vieilloti": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1588820",
+  "iucn": "22706455",
+  "retrieved": "2021-12-27",
+  "scientific": "Sphecotheres vieilloti"
+ },
+ "spheniscus-humboldti": {
+  "code": "VU",
+  "edition": "Q110235407",
+  "hi": "हम्बोल्ट पेंग्विन",
+  "id": "Q224151",
+  "iucn": "22697817",
+  "map": "Spheniscus humboldti map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Spheniscus humboldti"
+ },
+ "spilotes-pullatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q672263",
+  "iucn": "190633",
+  "retrieved": "2023-01-03",
+  "scientific": "Spilotes pullatus"
+ },
+ "stigmochelys-pardalis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "तेंदुआ कछुआ",
+  "id": "Q640955",
+  "iucn": "163449",
+  "retrieved": "2023-01-03",
+  "scientific": "Stigmochelys pardalis"
+ },
+ "streptocitta-albicollis": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q2918154",
+  "iucn": "103878446",
+  "retrieved": "2021-12-27",
+  "scientific": "Streptocitta albicollis"
+ },
+ "streptopelia-decaocto": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "gu": "હોલો",
+  "hi": "धौला पण्डुक",
+  "id": "Q54696",
+  "iucn": "22727811",
+  "map": "StreptopeliaDecaoctoIUCN.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Streptopelia decaocto"
+ },
+ "strophurus-taenicauda": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q3500588",
+  "iucn": "178215",
+  "retrieved": "2023-01-03",
+  "scientific": "Strophurus taenicauda"
+ },
+ "strophurus-williamsi": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q3500589",
+  "iucn": "102702792",
+  "map": "Distribution range Strophurus williamsi.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Strophurus williamsi"
+ },
+ "suricata-suricatta": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "मीरकैट",
+  "id": "Q134015",
+  "iucn": "41624",
+  "map": "Meerkat area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Suricata suricatta"
+ },
+ "symphalangus-syndactylus": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "सियामंग",
+  "id": "Q213889",
+  "iucn": "39779",
+  "map": "Distribución symphalangus.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Symphalangus syndactylus"
+ },
+ "takydromus-smaragdinus": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "id": "Q2332013",
+  "iucn": "96266149",
+  "retrieved": "2023-01-03",
+  "scientific": "Takydromus smaragdinus"
+ },
+ "tamandua-tetradactyla": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "दक्षिणी तामान्दुआ",
+  "id": "Q267514",
+  "iucn": "21350",
+  "map": "Collared Anteater area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Tamandua tetradactyla"
+ },
+ "tangara-arthus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "सुनहरा टैनेजर",
+  "id": "Q776016",
+  "iucn": "103849276",
+  "retrieved": "2021-12-27",
+  "scientific": "Tangara arthus"
+ },
+ "tangara-chilensis": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1543890",
+  "iucn": "22722820",
+  "map": "Tangara chilensis map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Tangara chilensis"
+ },
+ "tangara-gyrola": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q2669329",
+  "iucn": "22722878",
+  "map": "Tangara gyrola map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Tangara gyrola"
+ },
+ "tangara-mexicana": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q2669189",
+  "iucn": "103849376",
+  "map": "Tangara mexicana map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Tangara mexicana"
+ },
+ "tangara-nigroviridis": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "बेरिल-स्पैंगल्ड टैनेजर",
+  "id": "Q918165",
+  "iucn": "22722930",
+  "map": "Tangara nigroviridis map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Tangara nigroviridis"
+ },
+ "tapirus-terrestris": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "दक्षिण अमेरिकी टैपिर",
+  "id": "Q220271",
+  "iucn": "21474",
+  "map": "South American Tapir area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Tapirus terrestris"
+ },
+ "tauraco-erythrolophus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "लाल कलगी वाला तुराको",
+  "id": "Q769898",
+  "iucn": "22688346",
+  "map": "Tauraco erythrolophus map.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Tauraco erythrolophus"
+ },
+ "tauraco-leucolophus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "सफ़ेद-शिखा वाला तुराको",
+  "id": "Q677291",
+  "iucn": "22688369",
+  "retrieved": "2021-12-27",
+  "scientific": "Tauraco leucolophus"
+ },
+ "tauraco-leucotis": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "सफ़ेद गालों वाला टूराको",
+  "id": "Q779856",
+  "iucn": "22688355",
+  "retrieved": "2021-12-27",
+  "scientific": "Tauraco leucotis"
+ },
+ "taurotragus-oryx": {
+  "hi": "सामान्य इलैंड",
+  "id": "Q216815",
+  "map": "Taurotragus oryx distribution.png",
+  "scientific": "Taurotragus oryx"
+ },
+ "terathopius-ecaudatus": {
+  "code": "EN",
+  "edition": "Q110235407",
+  "hi": "बैटलर",
+  "id": "Q726387",
+  "iucn": "22695289",
+  "map": "Gaukler Terathopius ecaudatus world.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Terathopius ecaudatus"
+ },
+ "teratoscincus-keyserlingii": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q9357180",
+  "iucn": "164620",
+  "retrieved": "2023-01-03",
+  "scientific": "Teratoscincus keyserlingii"
+ },
+ "tersina-viridis": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "स्वैलो टैनेजर",
+  "id": "Q583812",
+  "iucn": "22723018",
+  "map": "Tersina viridis map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Tersina viridis"
+ },
+ "testudo-graeca": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "टेस्टुडो ग्राएका",
+  "id": "Q504549",
+  "iucn": "21646",
+  "map": "Areale Testudo graeca.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Testudo graeca"
+ },
+ "testudo-hermanni": {
+  "code": "VU",
+  "edition": "Q136547248",
+  "hi": "हरमन का कछुआ",
+  "id": "Q262555",
+  "iucn": "21648",
+  "retrieved": "2025-11-12",
+  "scientific": "Testudo hermanni"
+ },
+ "tetracerus-quadricornis": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "चौसिंगा",
+  "id": "Q273580",
+  "iucn": "21661",
+  "map": "Tetracerus quadricornis map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Tetracerus quadricornis"
+ },
+ "thamnophis-eques": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1535303",
+  "iucn": "63977",
+  "retrieved": "2023-01-03",
+  "scientific": "Thamnophis eques"
+ },
+ "thamnophis-radix": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "मैदानी गार्टर साँप",
+  "id": "Q385759",
+  "iucn": "63988",
+  "retrieved": "2023-01-03",
+  "scientific": "Thamnophis radix"
+ },
+ "theraphosa-blondi": {
+  "hi": "गोलियाथ बर्डईटर",
+  "id": "Q617000",
+  "scientific": "Theraphosa blondi"
+ },
+ "threskiornis-aethiopicus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "अफ़्रीकी पवित्र आइबिस",
+  "id": "Q208763",
+  "iucn": "22697510",
+  "map": "ThreskiornisAethiopicusIUCNver2024.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Threskiornis aethiopicus"
+ },
+ "thylogale-brunii": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "धुंधला पैडमेलॉन",
+  "id": "Q209167",
+  "iucn": "21870",
+  "map": "Dusky Pademelon area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Thylogale brunii"
+ },
+ "tiliqua-gigas": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "टिलिक्वा गिगास",
+  "id": "Q892528",
+  "iucn": "196646",
+  "retrieved": "2023-01-03",
+  "scientific": "Tiliqua gigas"
+ },
+ "tiliqua-nigrolutea": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "ब्लॉच्ड ब्लू-टंग्ड छिपकली",
+  "id": "Q892789",
+  "iucn": "109481446",
+  "retrieved": "2023-01-04",
+  "scientific": "Tiliqua nigrolutea"
+ },
+ "tiliqua-rugosa": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q572677",
+  "iucn": "109481513",
+  "retrieved": "2023-01-04",
+  "scientific": "Tiliqua rugosa"
+ },
+ "tomistoma-schlegelii": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "नकली घड़ियाल",
+  "id": "Q242464",
+  "iucn": "21981",
+  "map": "Tomistoma schlegelii Distribution.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Tomistoma schlegelii"
+ },
+ "trachemys-scripta-elegans": {
+  "hi": "रेड-इयर्ड स्लाइडर",
+  "id": "Q207839",
+  "scientific": "Trachemys scripta elegans"
+ },
+ "trachypithecus-germaini": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q1202908",
+  "iucn": "39874",
+  "map": "Indochinese Lutung area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Trachypithecus germaini"
+ },
+ "tragelaphus-angasii": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "न्याला",
+  "id": "Q239032",
+  "iucn": "22052",
+  "map": "Leefgebied nyala.JPG",
+  "retrieved": "2023-01-02",
+  "scientific": "Tragelaphus angasii"
+ },
+ "tragelaphus-eurycerus": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "hi": "बोंगो",
+  "id": "Q193400",
+  "iucn": "22047",
+  "map": "Tragelaphus eurycerus range.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Tragelaphus eurycerus"
+ },
+ "treron-curvirostra": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "मोटी चोंच वाला हरा कबूतर",
+  "id": "Q542136",
+  "iucn": "22691160",
+  "retrieved": "2021-12-27",
+  "scientific": "Treron curvirostra"
+ },
+ "trichoglossus-haematodus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "नारियल लोरिकीट",
+  "id": "Q319545",
+  "iucn": "22725310",
+  "retrieved": "2021-12-27",
+  "scientific": "Trichoglossus haematodus"
+ },
+ "trichoglossus-moluccanus": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1809222",
+  "iucn": "22725334",
+  "retrieved": "2021-12-27",
+  "scientific": "Trichoglossus moluccanus"
+ },
+ "trimeresurus-gumprechti": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q828666",
+  "iucn": "192108",
+  "retrieved": "2023-01-03",
+  "scientific": "Trimeresurus gumprechti"
+ },
+ "trimeresurus-insularis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q32809",
+  "iucn": "178038",
+  "retrieved": "2023-01-03",
+  "scientific": "Trimeresurus insularis"
+ },
+ "trimeresurus-mcgregori": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q3539224",
+  "iucn": "169876",
+  "map": "Trimeresurus mcgregori distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Trimeresurus mcgregori"
+ },
+ "trimeresurus-purpureomaculatus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2705811",
+  "iucn": "192188",
+  "retrieved": "2023-01-03",
+  "scientific": "Trimeresurus purpureomaculatus"
+ },
+ "trimeresurus-schultzei": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "ट्राइमेरेसुरस शुल्त्ज़ेई",
+  "id": "Q643226",
+  "iucn": "169843",
+  "map": "Trimeresurus schultzei distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Trimeresurus schultzei"
+ },
+ "trimeresurus-venustus": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "id": "Q3539232",
+  "iucn": "191910",
+  "retrieved": "2023-01-03",
+  "scientific": "Trimeresurus venustus"
+ },
+ "trugon-terrestris": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "id": "Q1264492",
+  "iucn": "22691081",
+  "retrieved": "2021-12-27",
+  "scientific": "Trugon terrestris"
+ },
+ "turacoena-manadensis": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "सफ़ेद-चेहरे वाली फ़ाख़्ता",
+  "id": "Q586423",
+  "iucn": "154619546",
+  "retrieved": "2021-12-27",
+  "scientific": "Turacoena manadensis"
+ },
+ "turtur-afer": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "नीले-धब्बेदार जंगली फाख्ता",
+  "id": "Q482088",
+  "iucn": "22690628",
+  "retrieved": "2021-12-27",
+  "scientific": "Turtur afer"
+ },
+ "tympanocryptis-centralis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q3546061",
+  "iucn": "83494912",
+  "retrieved": "2023-01-03",
+  "scientific": "Tympanocryptis centralis"
+ },
+ "uromastyx-princeps": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1816858",
+  "iucn": "199814",
+  "retrieved": "2023-01-03",
+  "scientific": "Uromastyx princeps"
+ },
+ "uromastyx-thomasi": {
+  "code": "EN",
+  "edition": "Q136547248",
+  "id": "Q3552375",
+  "iucn": "199600",
+  "retrieved": "2025-11-12",
+  "scientific": "Uromastyx thomasi"
+ },
+ "uroplatus-ebenaui": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "id": "Q2058368",
+  "iucn": "172792",
+  "map": "Uroplatus ebenaui distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Uroplatus ebenaui"
+ },
+ "uroplatus-henkeli": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "हेनकेल की लीफ़-टेल्ड गेको",
+  "id": "Q137604",
+  "iucn": "178653",
+  "map": "Uroplatus henkeli distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Uroplatus henkeli"
+ },
+ "uroplatus-phantasticus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q873915",
+  "iucn": "172906",
+  "map": "Uroplatus phantasticus distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Uroplatus phantasticus"
+ },
+ "uroplatus-sikorae": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2384229",
+  "iucn": "172820",
+  "map": "Uroplatus sikorae distribution.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Uroplatus sikorae"
+ },
+ "ursus-americanus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "अमेरिकी काला भालू",
+  "id": "Q122783",
+  "iucn": "41687",
+  "retrieved": "2023-01-02",
+  "scientific": "Ursus americanus"
+ },
+ "ursus-arctos": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "भूरा भालू",
+  "id": "Q36341",
+  "iucn": "41688",
+  "retrieved": "2023-01-02",
+  "scientific": "Ursus arctos"
+ },
+ "ursus-thibetanus": {
+  "code": "VU",
+  "edition": "Q115962546",
+  "hi": "एशियाई काला भालू",
+  "id": "Q124410",
+  "iucn": "22824",
+  "map": "Asian Black Bear area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Ursus thibetanus"
+ },
+ "varanus-acanthurus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1757161",
+  "iucn": "83777229",
+  "map": "Spiny-tailed Monitor.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Varanus acanthurus"
+ },
+ "varanus-beccarii": {
+  "code": "DD",
+  "edition": "Q115962546",
+  "id": "Q2636734",
+  "iucn": "42485677",
+  "retrieved": "2023-01-03",
+  "scientific": "Varanus beccarii"
+ },
+ "varanus-boehmei": {
+  "code": "DD",
+  "edition": "Q115962546",
+  "id": "Q2013831",
+  "iucn": "178267",
+  "retrieved": "2023-01-03",
+  "scientific": "Varanus boehmei"
+ },
+ "varanus-doreanus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q2017245",
+  "iucn": "42485703",
+  "retrieved": "2023-01-03",
+  "scientific": "Varanus doreanus"
+ },
+ "varanus-exanthematicus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "सवाना मॉनिटर",
+  "id": "Q135677",
+  "iucn": "178346",
+  "retrieved": "2023-01-03",
+  "scientific": "Varanus exanthematicus"
+ },
+ "varanus-flavescens": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "वरानस फ्लेवेसेंस",
+  "id": "Q598687",
+  "iucn": "22872",
+  "retrieved": "2023-01-02",
+  "scientific": "Varanus flavescens"
+ },
+ "varanus-gilleni": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q1422779",
+  "iucn": "83777806",
+  "retrieved": "2023-01-03",
+  "scientific": "Varanus gilleni"
+ },
+ "varanus-gouldii": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q671373",
+  "iucn": "83778110",
+  "map": "Sand Goanna.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Varanus gouldii"
+ },
+ "varanus-jobiensis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "वारानस जोबियेंसिस",
+  "id": "Q578712",
+  "iucn": "178029",
+  "retrieved": "2023-01-03",
+  "scientific": "Varanus jobiensis"
+ },
+ "varanus-komodoensis": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "कोमोडो ड्रैगन",
+  "id": "Q4504",
+  "iucn": "22884",
+  "retrieved": "2023-01-02",
+  "scientific": "Varanus komodoensis"
+ },
+ "varanus-macraei": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "hi": "वरानस मैक्रेई",
+  "id": "Q882602",
+  "iucn": "42485731",
+  "retrieved": "2023-01-03",
+  "scientific": "Varanus macraei"
+ },
+ "varanus-melinus": {
+  "code": "EN",
+  "edition": "Q115962546",
+  "id": "Q2017238",
+  "iucn": "83778224",
+  "retrieved": "2023-01-03",
+  "scientific": "Varanus melinus"
+ },
+ "varanus-niloticus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "वारानुस नाइलोटिकस",
+  "id": "Q737896",
+  "iucn": "198539",
+  "map": "Nile monitor (varanus niloticus) distribution map.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Varanus niloticus"
+ },
+ "varanus-prasinus": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "एमराल्ड ट्री मॉनिटर",
+  "id": "Q852763",
+  "iucn": "42485751",
+  "map": "Varanus prasinus range.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Varanus prasinus"
+ },
+ "varanus-reisingeri": {
+  "code": "DD",
+  "edition": "Q115962546",
+  "id": "Q3014182",
+  "iucn": "42485766",
+  "retrieved": "2023-01-03",
+  "scientific": "Varanus reisingeri"
+ },
+ "varanus-rudicollis": {
+  "code": "DD",
+  "edition": "Q115962546",
+  "id": "Q932191",
+  "iucn": "83778529",
+  "retrieved": "2023-01-03",
+  "scientific": "Varanus rudicollis"
+ },
+ "varanus-salvadorii": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q940883",
+  "iucn": "42485775",
+  "map": "Varanus salvadorii rangemap.png",
+  "retrieved": "2023-01-03",
+  "scientific": "Varanus salvadorii"
+ },
+ "varanus-salvator": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "एशियाई जल मॉनिटर",
+  "id": "Q655616",
+  "iucn": "178214",
+  "map": "Varanus salvator.PNG",
+  "retrieved": "2023-01-03",
+  "scientific": "Varanus salvator"
+ },
+ "varecia-rubra": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "hi": "लाल झालरदार लीमर",
+  "id": "Q516703",
+  "iucn": "22920",
+  "map": "Varecia rubra range map.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Varecia rubra"
+ },
+ "varecia-variegata": {
+  "code": "CR",
+  "edition": "Q115962546",
+  "hi": "काला-सफ़ेद रफ़ेड लेमर",
+  "id": "Q998074",
+  "iucn": "22918",
+  "map": "Varecia variegata range map.svg",
+  "retrieved": "2023-01-02",
+  "scientific": "Varecia variegata"
+ },
+ "vipera-ammodytes": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q583923",
+  "iucn": "62255",
+  "retrieved": "2023-01-03",
+  "scientific": "Vipera ammodytes"
+ },
+ "vipera-transcaucasiana": {
+  "code": "NT",
+  "edition": "Q115962546",
+  "id": "Q3004724",
+  "iucn": "164708",
+  "retrieved": "2023-01-03",
+  "scientific": "Vipera transcaucasiana"
+ },
+ "vulpes-bengalensis": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "gu": "લોંકડી",
+  "hi": "भारतीय लोमड़ी",
+  "id": "Q214835",
+  "iucn": "23049",
+  "map": "Vulpes-bengalensis-map.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Vulpes bengalensis"
+ },
+ "vulpes-chama": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "वल्पेस चामा",
+  "id": "Q272933",
+  "iucn": "23060",
+  "map": "Cape Fox area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Vulpes chama"
+ },
+ "vulpes-vulpes": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "लाल लोमड़ी",
+  "id": "Q8332",
+  "iucn": "23062",
+  "map": "Wiki-Vulpes vulpes.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Vulpes vulpes"
+ },
+ "vulpes-zerda": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "वल्पेस ज़ेर्डा",
+  "id": "Q131564",
+  "iucn": "41588",
+  "map": "Fennec area.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Vulpes zerda"
+ },
+ "vultur-gryphus": {
+  "code": "VU",
+  "edition": "Q110235407",
+  "hi": "एंडीयन कॉन्डोर",
+  "id": "Q170598",
+  "iucn": "22697641",
+  "map": "AndeanMap.png",
+  "retrieved": "2021-12-27",
+  "scientific": "Vultur gryphus"
+ },
+ "wallabia-bicolor": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "hi": "दलदली वालबी",
+  "id": "Q735179",
+  "iucn": "40575",
+  "map": "Swamp Wallaby.png",
+  "retrieved": "2023-01-02",
+  "scientific": "Wallabia bicolor"
+ },
+ "walterinnesia-morgani": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q3565930",
+  "iucn": "164760",
+  "retrieved": "2023-01-03",
+  "scientific": "Walterinnesia morgani"
+ },
+ "xenodon-pulcher": {
+  "code": "LC",
+  "edition": "Q115962546",
+  "id": "Q3061729",
+  "iucn": "15183645",
+  "retrieved": "2023-01-03",
+  "scientific": "Xenodon pulcher"
+ },
+ "zenaida-macroura": {
+  "code": "LC",
+  "edition": "Q110235407",
+  "hi": "मातमी फ़ाख़्ता",
+  "id": "Q750027",
+  "iucn": "22690736",
+  "map": "Zenaida macroura map.svg",
+  "retrieved": "2021-12-27",
+  "scientific": "Zenaida macroura"
+ }
+}
