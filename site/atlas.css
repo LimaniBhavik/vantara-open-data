@@ -236,3 +236,14 @@ a.atlas-link{color:#fff;display:flex;margin:18px auto;width:min(92%,1110px);font
 #schema :is(td,th){padding:10px;vertical-align:top;border-bottom:1px solid #96b5a6}
 #schema td:first-child{font-family:monospace}
 #developer code{overflow-wrap:anywhere}
+#lab textarea,#lab input{width:100%;max-width:100%;box-sizing:border-box;padding:12px;border-radius:12px;margin:0;font:16px/1.45 monospace}
+#lab textarea{background:#103d33;color:white;margin-top:12px}
+#lab button{cursor:pointer;border-radius:14px;min-height:44px;max-width:100%;overflow-wrap:anywhere;white-space:normal;padding:12px;background:#124739;color:white;border:1px solid #629178}
+#lab button:disabled{opacity:.55}
+#joins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:10px}
+#joins button{text-align:left;background:#e0eddf;color:#123e31;font:15px/1.5 monospace}
+#results,#health{max-height:54vh;overflow:auto;margin-block:20px}
+#lab table{border-collapse:collapse}
+#lab :is(th,td){text-align:left;min-width:100px;padding:10px;border-bottom:1px solid #8faca4;max-width:330px}
+#lab th{position:sticky;top:0;background:#123e31;color:white}
+#lab summary{cursor:pointer;padding:12px 0;font-weight:600}

@@ -4,7 +4,7 @@ from urllib.parse import urlparse
 root=Path(__file__).resolve().parents[1]
 class Atlas(unittest.TestCase):
     def test_image_registry(self):
-        with (root/'data/v2.6.0/species_year.csv').open() as f:
+        with (root/'data/v2.7.0/species_year.csv').open() as f:
             names={r['series_id']:r['scientific_name'] for r in csv.DictReader(f)}
         photos=json.loads((root/'site/images.json').read_text())
         self.assertEqual(len(names),887)
@@ -20,7 +20,7 @@ class Atlas(unittest.TestCase):
         import sys,xml.etree.ElementTree as ET
         sys.path.insert(0,str(root/'scripts'))
         from wildlife import drawing
-        with (root/'data/v2.6.0/species_year.csv').open() as f:
+        with (root/'data/v2.7.0/species_year.csv').open() as f:
             latest={r['series_id']:r for r in csv.DictReader(f)}
         photos=json.loads((root/'site/images.json').read_text())
         self.assertIn('PantheraTigrisJacksoni',photos['panthera-tigris-tigris-malayan'][3])
@@ -30,7 +30,7 @@ class Atlas(unittest.TestCase):
             self.assertIn(r['species'],svg.attrib['aria-label'])
             self.assertTrue(any(g.get('class')=='stride' for g in svg.iter()))
     def test_photo_index_and_evidence(self):
-        with (root/'data/v2.6.0/photo_index.csv').open() as f:
+        with (root/'data/v2.7.0/photo_index.csv').open() as f:
             rows=list(csv.DictReader(f))
         self.assertEqual(len(rows),887)
         self.assertEqual(len({r['series_id'] for r in rows}),887)

@@ -37,3 +37,11 @@
 /api/v2.6.0/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400, immutable
+
+/api/v2.7.0/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400, immutable
+
+/api/latest/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=0, must-revalidate

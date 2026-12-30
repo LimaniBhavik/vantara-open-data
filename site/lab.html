@@ -1,0 +1,21 @@
+<header><div><small>OPEN DATA · V2.7.0</small><h1>Global Data Lab</h1><p>Explore 19 linked tables with SQLite in your browser. Queries stay on your device.</p></div></header>
+<section id="lab">
+<p><a href="/api/latest/manifest.json">Latest API manifest</a> · <a href="/developers">Field dictionary</a> · <a href="/starter.ipynb" download>Jupyter notebook ↓</a> · <a href="https://colab.research.google.com/github/LimaniBhavik/vantara-open-data/blob/main/site/starter.ipynb">Open in Colab ↗</a></p>
+<h2>Explore relationships</h2>
+<p>Choose a connection to load a join. Each arrow follows a source field to its referenced record.</p>
+<div id="joins"></div>
+<h2>Query the data</h2>
+<div class="studio-row"><label>Table<select id="dbtable"></select></label><label>Field<select id="column"></select></label><label>Contains<input id="contains" type="search"></label></div>
+<button id="compose">Build filter</button> <button id="example">Country counts</button>
+<p>All fields are text. Cast numbers before calculating. Use SELECT or WITH and return up to 10,000 rows.</p>
+<textarea id="sql" rows="6" aria-label="SQL query"></textarea>
+<div class="studio-row"><button id="run" disabled>Run SQL</button><button id="csv" disabled>CSV ↓</button><button id="json" disabled>JSON ↓</button></div>
+<output role="status" id="state">Loading SQLite…</output>
+<div id="results" tabindex="0"></div>
+<details><summary>Embed a chart on your site</summary><p>Run a query with a label and a numeric value in the first two columns. Copy the static HTML below for up to 12 nonnegative values. Keep the source credit.</p><div id="bars"></div><textarea id="embed" rows="4" aria-label="Chart HTML" readonly></textarea></details>
+<h2>Quality and freshness</h2><p>Checks reflect the release date. Missing dates may indicate derived tables. <a href="/api/latest/quality.json">Latest quality report</a></p>
+<div id="health" tabindex="0"></div>
+<p>Use <code>/api/latest/</code> for updates or <code>/api/v2.7.0/</code> for reproducibility. Cite the release and original sources. <a href="/sql-license.txt">sql.js 1.13.0 licence</a></p>
+</section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Vantara Open Data","version":"2.7.0","description":"Source-linked inventories, rescue accounts and care observations from Jamnagar, India.","url":"https://vantara-open-data.pages.dev/lab","license":"https://vantara-open-data.pages.dev/data/v2.7.0/LICENSE.md","distribution":{"@type":"DataDownload","contentUrl":"https://vantara-open-data.pages.dev/api/v2.7.0/manifest.json","encodingFormat":"application/json"}}</script>
+<script defer src="/lab.js"></script>

@@ -5,7 +5,7 @@
   if(!response.ok)throw Error(response.status)
   return response
  }
- const manifest=await (await get('/api/v2.6.0/manifest.json')).json()
+ const manifest=await (await get('/api/v2.7.0/manifest.json')).json()
  const params=new URLSearchParams(location.search)
  const table=$('resource'),format=$('format'),language=$('lang')
  for(const name of Object.keys(manifest.tables).sort())table.add(new Option(name,name))
