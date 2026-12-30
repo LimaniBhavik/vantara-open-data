@@ -45,3 +45,7 @@
 /api/latest/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=0, must-revalidate
+
+/api/v2.8.0/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400, immutable

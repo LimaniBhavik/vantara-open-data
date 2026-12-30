@@ -4,7 +4,7 @@ from collections import Counter
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT/'data/v2.7.0'
+DATA = ROOT/'data/v2.8.0'
 
 
 def rows(name):
@@ -107,3 +107,16 @@ class EvidenceCoverage(unittest.TestCase):
             self.assertEqual(r['doi'], papers[key]['doi'])
             self.assertTrue(r['title'] and all(r['authors']))
         self.assertEqual(set(refs),{r['source_id'] for r in rows('observations')})
+
+    def test_notebook_pins(self):
+        import ast, hashlib
+        notebooks=list((ROOT/'site').glob('vantara-*.ipynb'))
+        self.assertEqual(len(notebooks),2)
+        for path in notebooks:
+            cells=json.loads(path.read_text())['cells']
+            code='\n'.join(''.join(c['source']) for c in cells if c['cell_type']=='code')
+            self.assertIn('datasetVersionNumber=29',code)
+            pins=next(ast.literal_eval(n.value) for n in ast.parse(code).body
+                      if isinstance(n,ast.Assign) and getattr(n.targets[0],'id',None)=='EXPECTED')
+            for name,expected in pins.items():
+                self.assertEqual(hashlib.sha256((DATA/name).read_bytes()).hexdigest(), expected)

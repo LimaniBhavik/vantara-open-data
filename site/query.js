@@ -3,7 +3,7 @@ let db
 async function start(){
  const SQL=await initSqlJs()
  db=new SQL.Database()
- const base='/api/v2.7.0/'
+ const base='/api/v2.8.0/'
  const manifest=await (await fetch(base+'manifest.json')).json()
  await Promise.all(Object.keys(manifest.tables).map(async key=>{
   const rows=await (await fetch(base+key+'.json')).json()

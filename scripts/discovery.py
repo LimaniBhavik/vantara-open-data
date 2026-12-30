@@ -42,7 +42,7 @@ def discover(data, subjects, page):
         index.append(['Organisation',row['entity'],row['record_id']+' · '+row['role'],'/organizations#register'])
     for row in data['annual_reports']:
         index.append(['Report',row['year'],row['report_scope'],row['source_url']])
-    head = '<header><div><small>DATA QUALITY / V2.7.0</small><h1>Behind the records</h1><p>Review coverage, compare names and trace evidence back to the original source.</p><small>29 December 2026 · Schema 1.0</small></div></header>'
+    head = '<header><div><small>DATA QUALITY / V2.8.0</small><h1>Behind the records</h1><p>Review coverage, compare names and trace evidence back to the original source.</p><small>30 December 2026 · Schema 1.0</small></div></header>'
     body = '<section><h2>Evidence coverage</h2><div class="coverage-grid">'
     for r in data['data_quality']:
         label, note = LABELS[r['metric']]
@@ -73,7 +73,7 @@ def discover(data, subjects, page):
     body += '<section><h2>Download the evidence</h2><p>Source categories describe the publisher. They do not rank scientific reliability. Check record locators and scope before reuse. Media credits are listed separately.</p>'
     for name in ('data_quality','species_master','name_review','source_registry','photo_index','DATA_DICTIONARY'):
         file=name+('.md' if name=='DATA_DICTIONARY' else '.csv')
-        body+=f'<a class="audit-download" download href="/data/v2.7.0/{file}">{file} ↓</a>'
+        body+=f'<a class="audit-download" download href="/data/v2.8.0/{file}">{file} ↓</a>'
     return {'quality.html':page('Data quality',head+body+'</section>'),
             'search-index.json':json.dumps(index,ensure_ascii=False,separators=(',',':')).encode()}
 

@@ -66,7 +66,7 @@ def exports(current, previous, meta, version):
             source_fields=[f for f in columns if 'url' in f or 'source' in f or f in ('locator','latest_record','reference_name')],
             formats=formats,changes=dict(added=len(new.keys()-old.keys()),removed=len(old.keys()-new.keys()),
             modified=sum(new[k]!=old[k] for k in new.keys()&old.keys())))
-    manifest=dict(version=tag,compared_with={'v2.6.0':'v2.5.0','v2.7.0':'v2.6.0'}[tag],encoding='UTF-8',physical_type='string',missing='',
+    manifest=dict(version=tag,compared_with={'v2.6.0':'v2.5.0','v2.7.0':'v2.6.0','v2.8.0':'v2.7.0'}[tag],encoding='UTF-8',physical_type='string',missing='',
         attribution='Vantara Open Data '+tag,license=BASE+'data/'+tag+'/LICENSE.md',
         source_registry=BASE+prefix+'source_registry.json',dictionary=BASE+'data/'+tag+'/DATA_DICTIONARY.md',
         joins={'species_year.source_id':'annual_reports.source_id','observations.source_id':'sources.source_id',

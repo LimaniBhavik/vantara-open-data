@@ -1,6 +1,6 @@
 ;(async()=>{
  const $=id=>document.getElementById(id)
- const base='/api/v2.7.0/'
+ const base='/api/v2.8.0/'
  const [m,q]=await Promise.all(['manifest','quality'].map(async name=>(await fetch(base+name+'.json')).json()))
  const make=(parent,tag,t='')=>{
   const el=document.createElement(tag);el.textContent=t;parent.append(el);return el

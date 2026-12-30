@@ -11,7 +11,7 @@ def finder(preview):
     return f"""<section class="finder" data-mode="{mode}"><div class="kicker">887 profiles · 1,381 annual records</div><h2>Species profiles</h2>
     <input type="search" aria-label="Find species" placeholder="Search by common or scientific name">
     <output aria-live="polite">Loading profiles…</output><div class="tiles" tabindex="0"></div>
-    {link}<p>884 reference photos · 3 illustration-only profiles. <a href="/data/v2.7.0/photo_index.csv" download>Download image sources ↓</a> · <a href="/subjects.html">Browse care subjects and groups</a></p></section>"""
+    {link}<p>884 reference photos · 3 illustration-only profiles. <a href="/data/v2.8.0/photo_index.csv" download>Download image sources ↓</a> · <a href="/subjects.html">Browse care subjects and groups</a></p></section>"""
 
 
 def atlas(files, records):
@@ -27,7 +27,7 @@ def atlas(files, records):
         return (f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Vantara Open Data</title><link href="/atlas.css" rel="stylesheet"><script defer src="/atlas.js"></script>
 </head><body class="field"><main><nav class="directory" aria-label="Main navigation"><a href="/"><img src="/assets/tiger.svg" alt="">Vantara Open Data</a><a href="/species">Species</a><a href="/#inventory">Charts</a><a href="/#countries">Map</a><a href="/#updates">Updates</a><a href="/#sources">Sources</a><a href="/#download">Download ↓</a></nav>
-{body}<footer>Independent project · v2.7 · Sources credited beside each entry. Thanks to <a href="https://vantara.in/en">Vantara</a>, GZRRC, <a href="https://cza.nic.in/">CZA</a> and the cited researchers. <a href="/data/v2.7.0/LICENSE.md">Credits &amp; licensing</a></footer></main></body></html>''').encode()
+{body}<footer>Independent project · v2.8 · Sources credited beside each entry. Thanks to <a href="https://vantara.in/en">Vantara</a>, GZRRC, <a href="https://cza.nic.in/">CZA</a> and the cited researchers. <a href="/data/v2.8.0/LICENSE.md">Credits &amp; licensing</a></footer></main></body></html>''').encode()
     credits={r['series_id']:r for r in data['photo_index']}
     assert len(credits)==len(data['photo_index'])==887 and credits.keys()==groups.keys()
     master={r['series_id']:r for r in data['species_master']}
@@ -99,6 +99,7 @@ def atlas(files, records):
     from discovery import discover
     from geography import geography
     from library import library
+    pages["notebooks.html"]=page("Reproducible notebooks",(Path(__file__).resolve().parents[1]/"site/notebooks.html").read_text())
     pages["lab.html"]=page("Global Data Lab",(Path(__file__).resolve().parents[1]/"site/lab.html").read_text())
     pages["developers.html"]=page("Open Data Developer Platform",(Path(__file__).resolve().parents[1]/"site/developers.html").read_text())
     pages["library.html"]=page("Wildlife Research Library",library(data))

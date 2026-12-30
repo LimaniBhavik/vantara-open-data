@@ -5,7 +5,7 @@
   if(!response.ok)throw Error(response.status)
   return response
  }
- const manifest=await (await get('/api/v2.7.0/manifest.json')).json()
+ const manifest=await (await get('/api/v2.8.0/manifest.json')).json()
  const params=new URLSearchParams(location.search)
  const table=$('resource'),format=$('format'),language=$('lang')
  for(const name of Object.keys(manifest.tables).sort())table.add(new Option(name,name))
@@ -34,7 +34,7 @@
   const js={json:'const rows = await response.json();\nconsole.table(rows.slice(0, 3));',csv:'const csv = await response.text();\nconsole.log(csv.slice(0, 250));',parquet:'// Pass these bytes to a Parquet reader.\nconst bytes = await response.arrayBuffer();\nconsole.log(bytes.byteLength);'}
   const r={json:'jsonlite::fromJSON(url)',csv:'read.csv(url, colClasses="character", na.strings=NULL, check.names=FALSE)',parquet:'{\n  path <- tempfile()\n  download.file(url, path, mode="wb")\n  arrow::read_parquet(path)\n}'}
   $('code').textContent={
-   Python:'from urllib.request import Request, urlopen\nwith urlopen(Request("'+url+'", headers={"User-Agent": "VantaraOpenData/2.7.0"})) as response:\n    raw = response.read()\n'+py[ext]+'\nprint(rows[:3])',
+   Python:'from urllib.request import Request, urlopen\nwith urlopen(Request("'+url+'", headers={"User-Agent": "VantaraOpenData/2.8.0"})) as response:\n    raw = response.read()\n'+py[ext]+'\nprint(rows[:3])',
    JavaScript:'const response = await fetch("'+url+'");\nif (!response.ok) throw Error(response.status);\n'+js[ext],
    R:'url <- "'+url+'"\nrows <- '+r[ext]+'\nhead(rows, 3)'
   }[language.value]

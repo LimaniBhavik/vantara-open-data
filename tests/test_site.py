@@ -17,8 +17,8 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = Path("data/v2.7.0")
-ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v2.7.0.zip")
+DATA = Path("data/v2.8.0")
+ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v2.8.0.zip")
 V04_DATA = Path("data/v0.4.0")
 V04_ARCHIVE = Path("downloads/vantara-gzrrc-open-data-v0.4.0.zip")
 V03_DATA = Path("data/v0.3.0")
@@ -53,6 +53,7 @@ RELEASES = (
     (Path("data/v2.4.0"), Path("downloads/vantara-gzrrc-open-data-v2.4.0.zip"), "v25_files", {"species_master.csv","name_review.csv","data_quality.csv","source_registry.csv"} | STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (Path("data/v2.5.0"), Path("downloads/vantara-gzrrc-open-data-v2.5.0.zip"), "v26_files", {"species_master.csv","name_review.csv","data_quality.csv","source_registry.csv"} | STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (Path("data/v2.6.0"), Path("downloads/vantara-gzrrc-open-data-v2.6.0.zip"), "v27_files", {"species_master.csv","name_review.csv","data_quality.csv","source_registry.csv"} | STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
+    (Path("data/v2.7.0"), Path("downloads/vantara-gzrrc-open-data-v2.7.0.zip"), "v28_files", {"species_master.csv","name_review.csv","data_quality.csv","source_registry.csv"} | STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (DATA, ARCHIVE, "files", {"species_master.csv","name_review.csv","data_quality.csv","source_registry.csv"} | STUDY_FILES | {"photo_index.csv"} | NEW_TABLES | {"feeding_matches.csv","weekday_feeding.csv","institutions.csv"}),
     (Path("data/v0.8.0"), Path("downloads/vantara-gzrrc-open-data-v0.8.0.zip"), "v08_files", STUDY_FILES | NEW_TABLES | {"feeding_matches.csv"}),
     (Path("data/v0.7.0"), Path("downloads/vantara-gzrrc-open-data-v0.7.0.zip"), "v07_files", STUDY_FILES | NEW_TABLES),
@@ -90,17 +91,18 @@ OUTPUTS.add(Path("countries.html"))
 OUTPUTS.update(map(Path, ["studio.js","studio.html"]))
 OUTPUTS.update(map(Path, ["care.js","care.html"]))
 OUTPUTS.update(map(Path, ["library.js","library.html"]))
-OUTPUTS.update(map(Path, ["developers.js","developers.html","api/v2.7.0/manifest.json"]))
-OUTPUTS.update(Path("api/v2.7.0") / (f.stem+"."+ext) for f in (ROOT/DATA).glob("*.csv") for ext in ("csv","json","parquet"))
+OUTPUTS.update(map(Path, ["developers.js","developers.html","api/v2.8.0/manifest.json"]))
+OUTPUTS.update(Path("api/v2.8.0") / (f.stem+"."+ext) for f in (ROOT/DATA).glob("*.csv") for ext in ("csv","json","parquet"))
 with (ROOT/DATA/"country_labels.csv").open() as stream:
     OUTPUTS.update(Path("countries/"+r["iso3"].lower()+".html") for r in csv.DictReader(stream))
 OUTPUTS.add(Path('subjects.html'))
 OUTPUTS.update(map(Path, ['quality.html','search-index.json','discovery.js','discovery.css']))
 
-for prefix in ['api/v2.6.0','api/latest']:
-    OUTPUTS.update(Path(prefix)/f.name for f in list(OUTPUTS) if str(f).startswith('api/v2.7.0/'))
-OUTPUTS.update(map(Path,['lab.html','lab.js','query.js','sqlite.js','sql-license.txt','starter.ipynb','api/latest/quality.json','api/v2.7.0/quality.json','sitemap.xml']))
+for prefix in ['api/v2.6.0','api/v2.7.0','api/latest']:
+    OUTPUTS.update(Path(prefix)/f.name for f in list(OUTPUTS) if str(f).startswith('api/v2.8.0/'))
+OUTPUTS.update(map(Path,['lab.html','lab.js','query.js','sqlite.js','sql-license.txt','starter.ipynb','api/v2.7.0/quality.json','api/latest/quality.json','api/v2.8.0/quality.json','sitemap.xml']))
 
+OUTPUTS.update(map(Path, ["notebooks.html","vantara-care-evidence.ipynb","vantara-inventory-and-rescues.ipynb"]))
 class Page(HTMLParser):
     """Collect visible text and links separately for each evidence row and footer."""
 
@@ -194,11 +196,11 @@ class SiteTests(unittest.TestCase):
     def test_latest_and_quality(self):
         self.build()
         latest = self.dist/'api/latest'
-        pinned = self.dist/'api/v2.7.0'
+        pinned = self.dist/'api/v2.8.0'
         for path in pinned.iterdir():
             self.assertEqual(path.read_bytes(), (latest/path.name).read_bytes())
         report = json.loads((latest/'quality.json').read_text())
-        self.assertEqual(report['version'], 'v2.7.0')
+        self.assertEqual(report['version'], 'v2.8.0')
         self.assertEqual(len(report['tables']),19)
         for row in report['tables'].values():
             self.assertEqual(row['duplicate_keys'],0)
@@ -208,7 +210,7 @@ class SiteTests(unittest.TestCase):
 
     def test_platform_files(self):
         self.build()
-        directory = self.dist / 'api/v2.7.0'
+        directory = self.dist / 'api/v2.8.0'
         manifest = json.loads((directory/'manifest.json').read_text())
         self.assertEqual(set(manifest['tables']), {f.stem for f in (ROOT/DATA).glob('*.csv')})
         for slug, table in manifest['tables'].items():
@@ -221,13 +223,13 @@ class SiteTests(unittest.TestCase):
                 raw = (directory/(slug+'.'+ext)).read_bytes()
                 self.assertEqual(len(raw),info['bytes'])
                 self.assertEqual(hashlib.sha256(raw).hexdigest(),info['sha256'])
-                self.assertTrue(info['url'].endswith('/api/v2.7.0/'+slug+'.'+ext))
+                self.assertTrue(info['url'].endswith('/api/v2.8.0/'+slug+'.'+ext))
 
     def test_public_download_matches_reviewed_files(self):
         self.build()
         self.build("--check")
         self.assertEqual({p.relative_to(self.dist) for p in self.dist.rglob("*") if p.is_file()}, OUTPUTS)
-        self.assertEqual(self.publication["version"], "2.7.0")
+        self.assertEqual(self.publication["version"], "2.8.0")
         results = json.loads((self.dist / "search-index.json").read_text())
         self.assertEqual(sum("CARE131" in r[2] for r in results), 1)
         for _, _, _, url in results:

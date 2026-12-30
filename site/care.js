@@ -38,7 +38,7 @@
   const selected=[...new Set([$('first').value,$('second').value].filter(Boolean))]
   const grid=$('care-grid');grid.replaceChildren()
   grid.classList.toggle('solo',selected.length===1)
-  report=['Vantara Open Data v2.7.0',location.href,'Historical evidence only. No verified complete rehabilitation durations. Group areas do not establish space per animal.']
+  report=['Vantara Open Data v2.8.0',location.href,'Historical evidence only. No verified complete rehabilitation durations. Group areas do not establish space per animal.']
   let total=0
   for(const label of selected)make(grid,'h2',label)
   for(const k of keys){
@@ -103,7 +103,7 @@
  $('save-care').onclick=()=>{
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([report.join('\n')],{type:'text/plain;charset=utf-8'}))
-  a.download='wildlife-care-v2.7.0.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  a.download='wildlife-care-v2.8.0.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }
  $('print-care').onclick=()=>window.print()
  render()

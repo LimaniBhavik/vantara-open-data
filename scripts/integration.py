@@ -20,9 +20,9 @@ def integrate(files,config,site):
     files[prefix+'quality.json']=(json.dumps(report,indent=2)+'\n').encode()
     files.update({k.replace(prefix,'api/latest/'):v for k,v in list(files.items())})
     files['sqlite.js']=gzip.decompress(base64.b64decode(b''.join(p.read_bytes() for p in sorted(site.glob('sqlite-*.b64')))))
-    for name in ['query.js','lab.js','starter.ipynb','sql-license.txt']:
+    for name in ['query.js','lab.js','starter.ipynb','vantara-care-evidence.ipynb','vantara-inventory-and-rescues.ipynb','sql-license.txt']:
         files[name]=(site/name).read_bytes()
-    paths=['','lab','developers','species','library','studio','care','countries','quality']
+    paths=['','notebooks','lab','developers','species','library','studio','care','countries','quality']
     paths+=['species/'+r['series_id'] for r in json.loads(files[prefix+'species_master.json'])]
     paths+=['countries/'+r['iso3'].lower() for r in json.loads(files[prefix+'country_labels.json'])]
     files['sitemap.xml']=('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+BASE+p+'</loc></url>' for p in paths)+'</urlset>').encode()
