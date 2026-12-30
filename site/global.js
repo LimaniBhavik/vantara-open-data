@@ -1,0 +1,167 @@
+'use strict'
+const labels = {
+  title:'Wildlife research|वन्यजीव अनुसंधान|વન્યજીવ સંશોધન',
+  intro:'Compare 887 inventory profiles and explore 35 rescue accounts. Names and citations retain their original wording.|887 सूची प्रविष्टियों की तुलना करें और बचाव के 35 विवरण देखें। नाम और संदर्भ मूल भाषा में हैं।|યાદીની 887 નોંધોની સરખામણી કરો અને બચાવની 35 નોંધો જુઓ. નામ અને સંદર્ભ મૂળ ભાષામાં છે.',
+  download:'Download report (HTML)|रिपोर्ट डाउनलोड करें (HTML)|અહેવાલ ડાઉનલોડ કરો (HTML)',
+  print:'Print / Save PDF|प्रिंट करें / PDF सहेजें|પ્રિન્ટ કરો / PDF સાચવો',
+  compare:'01　Species comparison|01　प्रजातियों की तुलना|01　પ્રજાતિઓની સરખામણી',
+  hint:'Year-end counts by inventory name. A dash means no record. Search in English or by scientific name.|सूची के नाम के अनुसार वर्ष के अंत की संख्या। डैश का अर्थ है रिकॉर्ड उपलब्ध नहीं है। अंग्रेज़ी या वैज्ञानिक नाम से खोजें।|યાદીમાંના નામ પ્રમાણે વર્ષના અંતની સંખ્યા. ડૅશ એટલે નોંધ ઉપલબ્ધ નથી. અંગ્રેજી અથવા વૈજ્ઞાનિક નામથી શોધો.',
+  scope:'2020–21 has conflicting dates. The 2024–25 inventory excludes one possible duplicate. Compare only years with records for both profiles.|2020–21 की तारीखों में अंतर है। 2024–25 की एक संभावित दोहरी प्रविष्टि हटाई गई है। केवल उन वर्षों की तुलना करें जिनमें दोनों के रिकॉर्ड हैं।|2020–21ની તારીખોમાં વિસંગતતા છે. 2024–25ની એક સંભવિત પુનરાવર્તિત નોંધ બાકાત છે. બંનેની નોંધ હોય તે વર્ષોની જ સરખામણી કરો.',
+  countries:'02　Rescue countries|02　बचाव के देश|02　બચાવના દેશો',
+  definition:'Independent of the comparison above. Counts refer to accounts, which can include multiple animals. Rescue location may differ from origin.|ऊपर की तुलना से स्वतंत्र। एक विवरण में कई जानवर हो सकते हैं। बचाव का देश मूल देश से अलग हो सकता है।|ઉપરની સરખામણીથી સ્વતંત્ર. એક નોંધમાં અનેક પ્રાણીઓ હોઈ શકે છે. બચાવનો દેશ મૂળ દેશથી અલગ હોઈ શકે છે.',
+  credit:'Independent research · Sources|स्वतंत्र शोध · स्रोत|સ્વતંત્ર સંશોધન · સ્રોતો',
+  quality:'Data quality|डेटा की गुणवत्ता|ડેટાની ગુણવત્તા',
+  data:'Download data|डेटा डाउनलोड करें|ડેટા ડાઉનલોડ કરો',
+  search:'Search|खोजें|શોધો', species:'Species|प्रजाति|પ્રજાતિ', year:'Year|वर्ष|વર્ષ',
+  empty:'No matches|कोई परिणाम नहीं|કોઈ પરિણામ નથી',
+  accounts:'Accounts|विवरण|નોંધો', all:'All|सभी|બધા', unknown:'Unknown|अज्ञात|અજ્ઞાત',
+  India:'India|भारत|ભારત', Mexico:'Mexico|मेक्सिको|મેક્સિકો', Slovakia:'Slovakia|स्लोवाकिया|સ્લોવાકિયા',
+  Bahrain:'Bahrain|बहरीन|બહેરીન', Tunisia:'Tunisia|ट्यूनीशिया|ટ્યુનિશિયા',
+  Venezuela:'Venezuela|वेनेज़ुएला|વેનેઝુએલા', 'South Africa':'South Africa|दक्षिण अफ्रीका|દક્ષિણ આફ્રિકા',
+  fail:'Check your connection and reload.|कनेक्शन जाँचें और फिर से लोड करें।|કનેક્શન તપાસો અને ફરી લોડ કરો.'
+}
+const $ = id => document.getElementById(id)
+const params = new URLSearchParams(location.search)
+const languages = ['en','hi','gu']
+let language = params.get('lang') || navigator.language.split('-')[0]
+if (!languages.includes(language)) language = 'en'
+$('lang').value = language
+const t = key => labels[key].split('|')[languages.indexOf(language)]
+const number = n => Number(n).toLocaleString(language+'-IN')
+function add(parent,tag,text='') {
+  const el = document.createElement(tag)
+  el.textContent = text
+  parent.append(el)
+  return el
+}
+function link(parent,text,url) {
+  const a = add(parent,'a',text)
+  a.href = url
+  return a
+}
+async function load(name) {
+  const response = await fetch('/api/v2.8.0/'+name+'.json')
+  if (!response.ok) throw Error(name)
+  return response.json()
+}
+
+function start([profiles,years,rescues,reports]) {
+  const sources = new Map(reports.map(r=>[r.source_id,r.source_url]))
+  const periods = [...new Set(years.map(r=>r.year))].sort()
+  const choices = ['panthera-pardus','panthera-tigris-tigris-bengal']
+  let country = 'all'
+  const countries = ['all',...new Set(rescues.map(r=>r.rescue_country || 'unknown'))]
+  const rowsFor = key => rescues.filter(r=>key==='all' || (r.rescue_country || 'unknown')===key)
+
+  function compare() {
+    const box = $('comparison')
+    box.replaceChildren()
+    $('download').disabled = $('print').disabled = choices.includes('')
+    if (choices.includes('')) return void add(box,'p',t('empty'))
+    const selected = years.filter(r=>choices.includes(r.series_id))
+    const max = Math.max(1,...selected.map(r=>Number(r.closing)))
+    const table = add(box,'table')
+    const head = add(add(table,'thead'),'tr')
+    add(head,'th',t('year')).scope = 'col'
+    for (const id of choices) {
+      const profile = profiles.find(p=>p.series_id===id)
+      const col = add(head,'th')
+      col.scope = 'col'
+      link(col,profile.common_name,profile.profile_url)
+      add(col,'br')
+      add(col,'i',profile.inventory_name)
+    }
+    const body = add(table,'tbody')
+    for (const year of periods) {
+      const row = add(body,'tr')
+      add(row,'th',year).scope = 'row'
+      for (const id of choices) {
+        const record = selected.find(r=>r.series_id===id && r.year===year)
+        const cell = add(row,'td')
+        if (!record || record.closing==='') {cell.textContent='—'; continue}
+        add(cell,'b',number(record.closing))
+        const meter = add(cell,'meter')
+        meter.max = max
+        meter.value = Number(record.closing)
+        meter.setAttribute('aria-hidden','true')
+        const a = link(cell,record.source_id+' · '+record.page,sources.get(record.source_id))
+        a.title = record.locator
+      }
+    }
+  }
+
+  function selectors() {
+    $('selectors').replaceChildren()
+    for (const i of [0,1]) {
+      const col = add($('selectors'),'div')
+      const search = add(add(col,'label',t('search')+' '+(i+1)),'input')
+      search.type = 'search'
+      const select = add(add(col,'label',t('species')+' '+(i+1)),'select')
+      function filter() {
+        const term = search.value.trim().toLowerCase()
+        const options = profiles.filter(p=>[p.common_name,p.inventory_name,p.series_id].some(s=>s.toLowerCase().includes(term)))
+        select.replaceChildren(...options.map(p=>new Option(p.common_name+' · '+p.inventory_name,p.series_id)))
+        if (options.some(p=>p.series_id===choices[i])) select.value = choices[i]
+        choices[i] = select.value
+        compare()
+      }
+      search.oninput = filter
+      select.onchange = () => {choices[i]=select.value; compare()}
+      filter()
+    }
+  }
+
+  function showCases() {
+    const rows = rowsFor(country)
+    for (const button of $('filters').children) button.setAttribute('aria-pressed',button.value===country)
+    $('count').textContent = t(country)+' · '+t('accounts')+' '+number(rows.length)+' / '+number(rescues.length)
+    $('cases').replaceChildren()
+    for (const r of rows) {
+      const row = add($('cases'),'div')
+      row.className = 'case'
+      add(row,'span',r.species+' · '+r.subject)
+      add(row,'b',t(r.rescue_country || 'unknown'))
+      add(row,'time',r.event_date || '—')
+      link(row,r.record_id+' ↗',r.source_url).title = r.locator
+    }
+    $('cases').scrollTop = 0
+  }
+
+  function render() {
+    document.documentElement.lang = language
+    document.title = t('title')+' · Vantara Open Data'
+    document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t))
+    selectors()
+    $('filters').replaceChildren()
+    countries.forEach(key=>{
+      const button = add($('filters'),'button',t(key)+' · '+number(rowsFor(key).length))
+      button.value = key
+      button.onclick = () => {country=key;showCases()}
+    })
+    showCases()
+    $('loading').hidden = true
+    document.querySelector('article').hidden = false
+  }
+  $('lang').onchange = () => {
+    language = $('lang').value
+    history.replaceState(null,'','?lang='+language)
+    render()
+  }
+  $('print').onclick = () => window.print()
+  $('download').onclick = async () => {
+    const report = document.querySelector('article').cloneNode(true)
+    report.querySelectorAll('.tools').forEach(el=>el.remove())
+    report.querySelectorAll('a').forEach(a=>a.setAttribute('href',a.href))
+    const css = Array.from(document.styleSheets[0].cssRules,r=>r.cssText).join('\n')
+    const html = '<!doctype html><html lang="'+language+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+document.title+'</title><style>'+css+' #cases{max-height:none;overflow:visible}</style><main>'+report.outerHTML+'</main></html>'
+    const url = URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}))
+    const a = link(document.body,'',url)
+    a.download = 'vantara-'+language+'-'+country+'-v2.8.0.html'
+    a.click()
+    a.remove()
+    setTimeout(()=>URL.revokeObjectURL(url),30000)
+  }
+  render()
+}
+Promise.all(['species_master','species_year','rescues','annual_reports'].map(load))
+  .then(start).catch(error=>{$('loading').textContent=t('fail');console.error(error)})

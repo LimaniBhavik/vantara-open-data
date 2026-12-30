@@ -1,5 +1,9 @@
 # Vantara Open Data
 
+Global research workspace v3.0 · [English](https://vantara-open-data.pages.dev/global?lang=en) · [हिन्दी](https://vantara-open-data.pages.dev/global?lang=hi) · [ગુજરાતી](https://vantara-open-data.pages.dev/global?lang=gu)
+
+Compare inventory profiles and filter rescue accounts independently. Download the current view as a standalone HTML report or print to PDF. The workspace reads the v2.8.0 API and preserves original names, record identifiers and source references.
+
 [Data Lab](https://vantara-open-data.pages.dev/lab) · [Starter notebook](site/starter.ipynb) · [Latest quality report](https://vantara-open-data.pages.dev/api/latest/quality.json)
 
 [Developer platform](https://vantara-open-data.pages.dev/developers) · [Versioned API manifest](https://vantara-open-data.pages.dev/api/v2.8.0/manifest.json)
