@@ -1,5 +1,9 @@
 # Vantara Open Data
 
+[Global Conservation Atlas v3.3](https://vantara-open-data.pages.dev/conservation) · [Download all 27 files](https://vantara-open-data.pages.dev/downloads/conservation-v3.3.zip) · [Kaggle version 30](https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/30)
+
+Compare country-level GBIF observations and conservation records. The [methods](site/ATLAS.md) explain the exact-name matches, limitations and source queries. The release adds three tables and an atlas guide to the unchanged v2.8.0 research snapshot. Existing versioned APIs and notebooks remain pinned.
+
 [Wildlife Knowledge Hub v3.2](https://vantara-open-data.pages.dev/hub) connects country evidence, regional names and published range maps. [Research library](https://vantara-open-data.pages.dev/library) summaries are available in English, Hindi and Gujarati.
 
 The [reference snapshot](site/knowledge.json) is separate from the v2.8.0 observations. On 30 December 2026 we checked 675 linked Wikidata entities. We required the taxon name (P225) to match the inventory name exactly. Regional labels retain the Wikidata spelling. They can vary locally. Map links use a single unqualified P181 statement and point to Commons for the original scope, date and license. Maps are not redistributed.

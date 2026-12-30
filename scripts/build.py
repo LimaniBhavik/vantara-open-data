@@ -314,7 +314,7 @@ def outputs(preview=False):
         if key.endswith('.html'):
             from discovery import enhance
             result[key]=enhance(key,result[key]).replace(b'</nav>',menu+b'</nav>',1)
-    for asset in ('hub.html','hub.js','hub.css','knowledge.json','languages.js','global.html','global.js','global.css','quality.js','developers.js','library.js','care.js','studio.js','atlas.js','atlas.css','discovery.js','discovery.css'):
+    for asset in ('conservation.html','conservation.js','conservation.css','records33.json','borders33.json','hub.html','hub.js','hub.css','knowledge.json','languages.js','global.html','global.js','global.css','quality.js','developers.js','library.js','care.js','studio.js','atlas.js','atlas.css','discovery.js','discovery.css'):
         result[asset]=(SITE/asset).read_bytes()
     for name in STATIC:
         path = SITE / name
@@ -354,6 +354,9 @@ def outputs(preview=False):
     ):
         result.update({f"data/v{release}/{key}": value for key, value in files.items()})
         result[f"downloads/vantara-gzrrc-{name}-v{release}.zip"] = archive(files, date.fromisoformat(prepared))
+    from conservation import tables
+    additions = tables(SITE,current['species_master.csv'])
+    result['downloads/conservation-v3.3.zip'] = archive({**current,**additions},date(2026,12,30))
     return result
 
 

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Conservation Atlas · Vantara Open Data</title>
+<link rel="stylesheet" href="/global.css"><link rel="stylesheet" href="/conservation.css"><script defer src="/conservation.js"></script></head>
+<body><main><nav><a href="/"><img src="/assets/tiger.svg" width="42" height="42" alt=""> Vantara Open Data</a>
+<a href="/hub" data-i="hub"></a><a href="/global" data-i="inventory"></a>
+<select id="lang" aria-label="Language · भाषा · ભાષા"><option value="en">English</option><option value="hi">हिन्दी</option><option value="gu">ગુજરાતી</option></select></nav>
+<header><small>VANTARA OPEN DATA　 /　 3.3　 /　 30 DEC 2026</small><h1 data-i="title"></h1><p data-i="intro"></p>
+<a href="/downloads/conservation-v3.3.zip" download data-i="get"></a> · <a href="https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/30">Kaggle ↗</a></header>
+<p role="status" id="loading">Loading… · लोड हो रहा है · લોડ થઈ રહ્યું છે</p>
+<article hidden>
+<section><h2 data-i="choose"></h2><div id="choices"></div><p id="feedback" role="status"></p></section>
+<div id="results">
+<section><h2 data-i="world"></h2>
+<p data-i="note"></p>
+<div class="tools" id="tabs"></div>
+<div class="ocean"><svg id="map" viewBox="0 0 1800 900" role="img"></svg></div>
+<div class="key" id="legend"></div>
+<div class="tools"><label><span data-i="place"></span><select id="country"></select></label><button id="reset" data-i="reset"></button></div>
+<p id="selection" aria-live="polite"></p><p data-i="small"></p></section>
+<section><h2 data-i="compare"></h2><div class="tools" id="series"></div><div id="bars"></div>
+<p id="difference"></p><div id="table" tabindex="0"></div></section>
+<section><h2 data-i="status"></h2><p data-i="caution"></p><div id="sources"></div></section>
+</div></article>
+<footer><span data-i="credit"></span> · <a href="https://www.gbif.org/">GBIF</a> · <a href="https://www.iucnredlist.org/">IUCN Red List</a> · <a href="https://www.wikidata.org/">Wikidata</a> · <a href="https://www.naturalearthdata.com/">Natural Earth 1:110m</a></footer>
+</main></body></html>

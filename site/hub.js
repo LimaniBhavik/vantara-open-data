@@ -1,5 +1,6 @@
 'use strict'
 const words = {
+ atlas:'Conservation atlas|संरक्षण एटलस|સંરક્ષણ એટલસ',
  title:'Wildlife Knowledge Hub|वन्यजीव ज्ञान केंद्र|વન્યજીવ જ્ઞાન કેન્દ્ર',
  intro:'Explore local names, distribution maps and historical conservation assessments. Follow each country record to its source.|स्थानीय नाम, वितरण मानचित्र और पुराने संरक्षण आकलन देखें। हर देश के रिकॉर्ड का स्रोत खोलें।|સ્થાનિક નામો, વિતરણ નકશા અને અગાઉનાં સંરક્ષણ મૂલ્યાંકનો જુઓ. દરેક દેશની નોંધનો સ્રોત ખોલો.',
  library:'Research library|शोध पुस्तकालय|સંશોધન પુસ્તકાલય',

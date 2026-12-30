@@ -159,3 +159,20 @@ class KnowledgeTest(unittest.TestCase):
             self.assertEqual(len(set(texts)), 3)
             self.assertRegex(texts[1], '[ऀ-ॿ]')
             self.assertRegex(texts[2], '[઀-૿]')
+
+
+class ConservationAtlasTest(unittest.TestCase):
+    def test_match_and_aggregate(self):
+        import zipfile, io
+        atlas = json.loads((ROOT/'site/records33.json').read_text())
+        names = {r['series_id']:r['inventory_name'] for r in rows('species_master')}
+        self.assertEqual(len(atlas),len({v['key'] for v in atlas.values()}))
+        for k,r in atlas.items():
+            self.assertEqual(r['name'],names[k])
+            self.assertTrue(all(n>0 for n in r['counts'].values()))
+        with zipfile.ZipFile(ROOT/'dist/downloads/conservation-v3.3.zip') as z:
+            self.assertEqual(len(z.namelist()),27)
+            records=list(csv.DictReader(io.StringIO(z.read('distribution.csv').decode())))
+            actual={(r['series_id'],r['country_code']):int(r['observation_records']) for r in records}
+            self.assertEqual(len(actual),len(records))
+            self.assertEqual(actual,{(k,c):n for k,r in atlas.items() for c,n in r['counts'].items()})
