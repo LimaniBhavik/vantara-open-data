@@ -1,6 +1,15 @@
 'use strict'
 const labels = {
-  title:'Wildlife research|वन्यजीव अनुसंधान|વન્યજીવ સંશોધન',
+  title:'Global Wildlife Intelligence|वैश्विक वन्यजीव विश्लेषण|વૈશ્વિક વન્યજીવ વિશ્લેષણ',
+  report:'Report sections|रिपोर्ट के भाग|અહેવાલના વિભાગો',
+  both:'Both sections|दोनों भाग|બંને વિભાગો',
+  caption:'Optional report title|वैकल्पिक शीर्षक|વૈકલ્પિક શીર્ષક',
+  locations:'Country markers show account counts, not rescue sites|चिह्न देश के विवरणों की संख्या दिखाते हैं, सटीक स्थान नहीं|ચિહ્નો દેશની નોંધોની સંખ્યા દર્શાવે છે, ચોક્કસ સ્થળ નહીં',
+  from:'From|से|થી',to:'Through|तक|સુધી',
+  metric:'Chart|चार्ट|આલેખ',
+  closing:'Year-end counts|वर्ष के अंत की संख्या|વર્ષના અંતની સંખ્યા',
+  delta:'Change from previous year|पिछले वर्ष से बदलाव|ગયા વર્ષથી ફેરફાર',
+  missing:'— = missing data|— = डेटा अनुपलब्ध|— = ડેટા ઉપલબ્ધ નથી',
   intro:'Compare 887 inventory profiles and explore 35 rescue accounts. Names and citations retain their original wording.|887 सूची प्रविष्टियों की तुलना करें और बचाव के 35 विवरण देखें। नाम और संदर्भ मूल भाषा में हैं।|યાદીની 887 નોંધોની સરખામણી કરો અને બચાવની 35 નોંધો જુઓ. નામ અને સંદર્ભ મૂળ ભાષામાં છે.',
   download:'Download report (HTML)|रिपोर्ट डाउनलोड करें (HTML)|અહેવાલ ડાઉનલોડ કરો (HTML)',
   print:'Print / Save PDF|प्रिंट करें / PDF सहेजें|પ્રિન્ટ કરો / PDF સાચવો',
@@ -23,7 +32,9 @@ const labels = {
 const $ = id => document.getElementById(id)
 const params = new URLSearchParams(location.search)
 const languages = ['en','hi','gu']
-let language = params.get('lang') || navigator.language.split('-')[0]
+let preferred
+try { preferred = localStorage.getItem('vod-lang') } catch {}
+let language = params.get('lang') || preferred || navigator.language.split('-')[0]
 if (!languages.includes(language)) language = 'en'
 $('lang').value = language
 const t = key => labels[key].split('|')[languages.indexOf(language)]
@@ -45,7 +56,7 @@ async function load(name) {
   return response.json()
 }
 
-function start([profiles,years,rescues,reports]) {
+function start([profiles,years,rescues,reports,places]) {
   const sources = new Map(reports.map(r=>[r.source_id,r.source_url]))
   const periods = [...new Set(years.map(r=>r.year))].sort()
   const choices = ['panthera-pardus','panthera-tigris-tigris-bengal']
@@ -53,12 +64,86 @@ function start([profiles,years,rescues,reports]) {
   const countries = ['all',...new Set(rescues.map(r=>r.rescue_country || 'unknown'))]
   const rowsFor = key => rescues.filter(r=>key==='all' || (r.rescue_country || 'unknown')===key)
 
+  for (const id of ['from','to']) {
+    const el = $(id)
+    periods.forEach(year=>el.add(new Option(year,year)))
+    el.value = id==='from' ? periods[0] : periods.at(-1)
+    el.onchange = () => {
+      if ($('from').value > $('to').value) $(id==='from'?'to':'from').value = el.value
+      compare()
+    }
+  }
+  $('metric').onchange = compare
+  function chart(selected,range) {
+    const plot = $('plot')
+    const delta = $('metric').value==='delta'
+    add(plot,'h3',t(delta?'delta':'closing'))
+    const legend = add(plot,'div')
+    legend.className = 'legend'
+    choices.forEach(id=>add(legend,'b',profiles.find(p=>p.series_id===id).common_name))
+    const values = range.map(year=>choices.map(id=>{
+      const get = y => selected.find(r=>r.year===y && r.series_id===id)?.closing
+      const n = get(year), prior = get(periods[periods.indexOf(year)-1])
+      if (!n || (delta && !prior)) return null
+      return Number(n)-(delta?Number(prior):0)
+    }))
+    const limit = Math.max(1,...values.flat().map(Math.abs))
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg')
+    svg.setAttribute('viewBox','0 0 460 '+range.length*56)
+    svg.setAttribute('role','img')
+    const summary = []
+    function draw(tag,attrs,content='') {
+      const el = document.createElementNS(svg.namespaceURI,tag)
+      for (const [key,value] of Object.entries(attrs)) el.setAttribute(key,value)
+      el.textContent = content
+      svg.append(el)
+    }
+    const zero = delta?245:80
+    draw('line',{x1:zero,x2:zero,y1:0,y2:range.length*56,stroke:'#889e96'})
+    range.forEach((year,i)=>{
+      draw('text',{x:0,y:i*56+32},year)
+      values[i].forEach((n,j)=>{
+        const y = i*56+6+j*21
+        const width = Math.abs(n)/limit*(delta?135:310)
+        const label = n===null?'—':(delta && n>0?'+':'')+number(n)
+        const x = n<0?zero-width:zero
+        draw('rect',{x,y,width,height:14,rx:3,fill:j?'#b65a19':'#127766'})
+        draw('text',{x:n<0?x-4:x+width+4,y:y+12,'text-anchor':n<0?'end':'start'},label)
+        summary.push(year+' '+legend.children[j].textContent+' '+label)
+      })
+    })
+    svg.setAttribute('aria-label',summary.join(', '))
+    plot.append(svg)
+    add(plot,'p',t('missing'))
+  }
+  function map() {
+    const svg = $('pins')
+    svg.replaceChildren()
+    for (const key of countries.filter(k=>!['all','unknown'].includes(k))) {
+      const place = places.find(p=>p.country===key)
+      if (!place) continue
+      const group = document.createElementNS(svg.namespaceURI,'g')
+      group.setAttribute('transform','translate('+(180+Number(place.longitude))+' '+(87-Number(place.latitude))+')')
+      group.classList.toggle('active',key===country)
+      for (const name of ['circle','text','title']) {
+        const el = document.createElementNS(svg.namespaceURI,name)
+        if (name==='circle') el.setAttribute('r',key==='India'?7:5)
+        else el.textContent = (name==='title'?t(key)+' · ':'')+number(rowsFor(key).length)
+        group.append(el)
+      }
+      group.onclick = () => {country=key;showCases()}
+      svg.append(group)
+    }
+  }
   function compare() {
     const box = $('comparison')
     box.replaceChildren()
-    $('download').disabled = $('print').disabled = choices.includes('')
+    $('plot').replaceChildren()
+    $('download').disabled = $('print').disabled = choices.includes('') && $('scope').value!=='countries'
     if (choices.includes('')) return void add(box,'p',t('empty'))
     const selected = years.filter(r=>choices.includes(r.series_id))
+    const range = periods.filter(y=>y>=$('from').value && y<=$('to').value)
+    chart(selected,range)
     const max = Math.max(1,...selected.map(r=>Number(r.closing)))
     const table = add(box,'table')
     const head = add(add(table,'thead'),'tr')
@@ -72,7 +157,7 @@ function start([profiles,years,rescues,reports]) {
       add(col,'i',profile.inventory_name)
     }
     const body = add(table,'tbody')
-    for (const year of periods) {
+    for (const year of range) {
       const row = add(body,'tr')
       add(row,'th',year).scope = 'row'
       for (const id of choices) {
@@ -112,6 +197,7 @@ function start([profiles,years,rescues,reports]) {
   }
 
   function showCases() {
+    map()
     const rows = rowsFor(country)
     for (const button of $('filters').children) button.setAttribute('aria-pressed',button.value===country)
     $('count').textContent = t(country)+' · '+t('accounts')+' '+number(rows.length)+' / '+number(rescues.length)
@@ -128,6 +214,7 @@ function start([profiles,years,rescues,reports]) {
   }
 
   function render() {
+    try { localStorage.setItem('vod-lang',language) } catch {}
     document.documentElement.lang = language
     document.title = t('title')+' · Vantara Open Data'
     document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t))
@@ -147,9 +234,25 @@ function start([profiles,years,rescues,reports]) {
     history.replaceState(null,'','?lang='+language)
     render()
   }
+  $('caption').oninput = () => {$('custom').textContent = $('caption').value}
+  $('scope').onchange = () => {
+    document.querySelector('article').dataset.scope = $('scope').value
+    compare()
+  }
   $('print').onclick = () => window.print()
+  const landData = fetch('/assets/land.svg').then(response=>response.ok?response.text():null).catch(()=>null)
   $('download').onclick = async () => {
     const report = document.querySelector('article').cloneNode(true)
+    if ($('scope').value!=='both') {
+      report.querySelectorAll('section')[$('scope').value==='compare'?1:0].remove()
+      report.querySelector('[data-t=intro]').remove()
+    }
+    const land = report.querySelector('.world img')
+    if (land) {
+      const svg = await landData
+      if (svg) land.src = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+      else report.querySelector('.world').remove()
+    }
     report.querySelectorAll('.tools').forEach(el=>el.remove())
     report.querySelectorAll('a').forEach(a=>a.setAttribute('href',a.href))
     const css = Array.from(document.styleSheets[0].cssRules,r=>r.cssText).join('\n')
@@ -163,5 +266,5 @@ function start([profiles,years,rescues,reports]) {
   }
   render()
 }
-Promise.all(['species_master','species_year','rescues','annual_reports'].map(load))
+Promise.all(['species_master','species_year','rescues','annual_reports','country_labels'].map(load))
   .then(start).catch(error=>{$('loading').textContent=t('fail');console.error(error)})

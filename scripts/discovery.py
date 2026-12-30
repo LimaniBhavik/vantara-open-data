@@ -80,7 +80,7 @@ def discover(data, subjects, page):
 
 
 def enhance(path, raw):
-    html=raw.decode().replace('</head>','<link rel="stylesheet" href="/discovery.css"><script defer src="/discovery.js"></script></head>',1)
+    html=raw.decode().replace('</head>','<link rel="stylesheet" href="/discovery.css"><script defer src="/discovery.js"></script><script defer src="/languages.js"></script></head>',1)
     if path!='index.html':
         html=html.replace('<main>', '<main><a class="jump-content" href="#page-heading">Skip to content</a>',1).replace('<h1>', '<h1 id="page-heading" tabindex="-1">',1)
         section=path.split('/')[0]

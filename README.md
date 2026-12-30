@@ -1,8 +1,8 @@
 # Vantara Open Data
 
-Global research workspace v3.0 · [English](https://vantara-open-data.pages.dev/global?lang=en) · [हिन्दी](https://vantara-open-data.pages.dev/global?lang=hi) · [ગુજરાતી](https://vantara-open-data.pages.dev/global?lang=gu)
+Global Wildlife Intelligence v3.1 · [English](https://vantara-open-data.pages.dev/global?lang=en) · [हिन्दी](https://vantara-open-data.pages.dev/global?lang=hi) · [ગુજરાતી](https://vantara-open-data.pages.dev/global?lang=gu)
 
-Compare inventory profiles and filter rescue accounts independently. Download the current view as a standalone HTML report or print to PDF. The workspace reads the v2.8.0 API and preserves original names, record identifiers and source references.
+Compare year-end counts or changes from the preceding year. Filter rescue accounts independently using the country map. Choose a title and sections for your report. Shared navigation and key controls support English, Hindi and Gujarati. Research text and original records may remain in English. Download the current view as a standalone HTML report or print to PDF. The workspace reads the v2.8.0 API and preserves original names, record identifiers and source references.
 
 [Data Lab](https://vantara-open-data.pages.dev/lab) · [Starter notebook](site/starter.ipynb) · [Latest quality report](https://vantara-open-data.pages.dev/api/latest/quality.json)
 

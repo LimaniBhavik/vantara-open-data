@@ -31,3 +31,18 @@ td:last-child meter{accent-color:#ce8700}
 #comparison{margin-bottom:1em}
 @media(max-width:640px){.grid{grid-template-columns:1fr}table{font-size:.88em}}
 @media print{.tools,nav{display:none}#cases{max-height:none;overflow:visible}header,body{background:white;color:black}section,header{padding:0}tr,.case{break-inside:avoid}small{color:black}}
+.tools label{min-width:0;max-width:100%}
+header select,header input{color:#103d33}
+.world{position:relative;background:#e3f2f5;border-radius:1em;overflow:hidden}
+.world img,.world svg{display:block;width:100%}
+.world svg{position:absolute;inset:0}
+.world g{cursor:pointer;fill:#114e40;stroke:white;stroke-width:.7}
+.world g.active,.world g:hover{fill:#a5430d;stroke-width:1.4}
+.world text{fill:white;stroke:none;text-anchor:middle;font:bold 5.5px system-ui;dominant-baseline:central}
+.credit{color:#34574f;letter-spacing:0}
+#plot{background:#f6f7f0;border-radius:1em;padding:1em;margin:1em 0}
+#plot svg{display:block;width:min(100%,46em);margin:1em auto;font:13px system-ui;fill:#123e35}
+.legend{display:flex;flex-wrap:wrap;gap:1em}
+.legend b:before{content:"";display:inline-block;width:.85em;height:.85em;background:#127766;margin-right:.4em}
+.legend b+b:before{background:#b65a19}
+@media print{[data-scope=compare] section:last-of-type,[data-scope=countries] section:first-of-type,[data-scope=compare] header p,[data-scope=countries] header p{display:none}#plot,.world{break-inside:avoid}}
