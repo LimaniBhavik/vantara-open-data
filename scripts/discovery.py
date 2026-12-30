@@ -42,8 +42,9 @@ def discover(data, subjects, page):
         index.append(['Organisation',row['entity'],row['record_id']+' · '+row['role'],'/organizations#register'])
     for row in data['annual_reports']:
         index.append(['Report',row['year'],row['report_scope'],row['source_url']])
-    head = '<header><div><small>DATA QUALITY / V2.8.0</small><h1>Behind the records</h1><p>Review coverage, compare names and trace evidence back to the original source.</p><small>30 December 2026 · Schema 1.0</small></div></header>'
-    body = '<section><h2>Evidence coverage</h2><div class="coverage-grid">'
+    head = '<header><div><small>DASHBOARD V2.9 · DATA V2.8.0</small><h1>Data quality dashboard</h1><p>Review coverage, compare names and trace evidence back to the original source.</p><small>30 December 2026 · Schema 1.0</small></div></header>'
+    from dashboard import dashboard
+    body = dashboard(data, LABELS) + '<section><h2>Evidence coverage</h2><div class="coverage-grid">'
     for r in data['data_quality']:
         label, note = LABELS[r['metric']]
         n, total = int(r['count']), int(r['denominator'])

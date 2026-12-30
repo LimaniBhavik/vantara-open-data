@@ -120,3 +120,19 @@ class EvidenceCoverage(unittest.TestCase):
                       if isinstance(n,ast.Assign) and getattr(n.targets[0],'id',None)=='EXPECTED')
             for name,expected in pins.items():
                 self.assertEqual(hashlib.sha256((DATA/name).read_bytes()).hexdigest(), expected)
+
+
+class DashboardTest(unittest.TestCase):
+    def test_snapshot_payload(self):
+        import html
+        page = (ROOT/'dist/quality.html').read_text()
+        content = page.split('<template id="snapshots">')[1].split('</template>')[0]
+        history, profiles = json.loads(html.unescape(content))
+        self.assertEqual(len(profiles), len(rows('species_master')))
+        self.assertEqual(len({r[0] for r in profiles}), len(profiles))
+        current = history[DATA.name]
+        self.assertEqual(current['photo_references'], [sum(r[3]!='unresolved' for r in profiles), len(profiles)])
+        self.assertEqual(current['linked_names'], [sum(bool(r[4]) for r in profiles), len(profiles)])
+        for version, metrics in history.items():
+            self.assertTrue((ROOT/'dist/data'/version/'data_quality.csv').is_file())
+            self.assertTrue(all(0 <= n <= total for n,total in metrics.values()))
