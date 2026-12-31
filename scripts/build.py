@@ -314,7 +314,7 @@ def outputs(preview=False):
         if key.endswith('.html'):
             from discovery import enhance
             result[key]=enhance(key,result[key]).replace(b'</nav>',menu+b'</nav>',1)
-    for asset in ('research.html','research.css','research.js','events35.json','intelligence.html','intelligence.css','intelligence.js','aliases34.json','years34.json','conservation.html','conservation.js','conservation.css','records33.json','borders33.json','hub.html','hub.js','hub.css','knowledge.json','languages.js','global.html','global.js','global.css','quality.js','developers.js','library.js','care.js','studio.js','atlas.js','atlas.css','discovery.js','discovery.css'):
+    for asset in ('discovery.html','network.css','network.js','research.html','research.css','research.js','events35.json','intelligence.html','intelligence.css','intelligence.js','aliases34.json','years34.json','conservation.html','conservation.js','conservation.css','records33.json','borders33.json','hub.html','hub.js','hub.css','knowledge.json','languages.js','global.html','global.js','global.css','quality.js','developers.js','library.js','care.js','studio.js','atlas.js','atlas.css','discovery.js','discovery.css'):
         result[asset]=(SITE/asset).read_bytes()
     for name in STATIC:
         path = SITE / name
@@ -359,7 +359,11 @@ def outputs(preview=False):
     result['downloads/conservation-v3.3.zip'] = archive({**current,**additions},date(2026,12,30))
     from research import supplements
     baseline = {**current, **additions}
-    result['downloads/research-v3.5.zip'] = archive({**baseline, **supplements(SITE, baseline)}, date(2026,12,31))
+    research = {**baseline, **supplements(SITE, baseline)}
+    result['downloads/research-v3.5.zip'] = archive(research, date(2026,12,31))
+    from discovery_network import network
+    result['network.json'], discovery = network(SITE)
+    result['downloads/discovery-v3.6.zip'] = archive({**research, **discovery}, date(2026,12,31))
     return result
 
 

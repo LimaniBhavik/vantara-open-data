@@ -1,5 +1,10 @@
 'use strict'
 const words={
+ discovery:'Discovery|खोज|શોધ',share:'Copy collection link|संग्रह लिंक कॉपी करें|સંગ્રહ લિંક કૉપિ કરો',
+ privacy:'Links share species, dates and countries only. JSON exports include your labels and notes. Preview files or links before adding them.|लिंक में केवल प्रजाति, समय और देश हैं। JSON में आपके नाम और नोट भी हैं। जोड़ने से पहले जाँचें।|લિંકમાં ફક્ત પ્રજાતિ, સમય અને દેશ છે. JSONમાં તમારા શીર્ષક અને નોંધો પણ છે. ઉમેરતા પહેલાં તપાસો.',
+ import:'Import a JSON backup|JSON बैकअप खोलें|JSON બૅકઅપ ખોલો',incoming:'New views|नए चयन|નવી પસંદગીઓ',
+ accept:'Add to collections|संग्रह में जोड़ें|સંગ્રહમાં ઉમેરો',invalid:'Invalid collection. No changes made.|अमान्य संग्रह। कोई बदलाव नहीं।|અમાન્ય સંગ્રહ. ફેરફાર થયો નથી.',
+ copied:'Link copied|लिंक कॉपी हुआ|લિંક કૉપિ થઈ',manual:'Copy the selected link|चुना लिंक कॉपी करें|પસંદ કરેલી લિંક કૉપિ કરો',all:'All collections|सभी संग्रह|બધા સંગ્રહ',
  title:'Wildlife Research Intelligence|वन्यजीव शोध विश्लेषण|વન્યજીવ સંશોધન વિશ્લેષણ',
  intro:'Follow a species through time, compare two countries and save the evidence for later.|समय के साथ प्रजाति के रिकॉर्ड देखें, दो देशों की तुलना करें और प्रमाण सहेजें।|સમય સાથે પ્રજાતિની નોંધો જુઓ, બે દેશોની સરખામણી કરો અને પુરાવા સાચવો.',
  dashboard:'Dashboard|डैशबोर्ड|ડૅશબોર્ડ',library:'Research library|शोध पुस्तकालय|સંશોધન પુસ્તકાલય',
@@ -192,7 +197,9 @@ function start([profiles,inventory,reports,rescues,transfers,atlas,prior,extra,y
   catch{$('notice').textContent=t('blocked');return false}
  }
  function savedViews(){
-  $('export').disabled=!collection.length
+  $('share').disabled=$('export').disabled=!collection.length
+  $('link').hidden=true
+  $('shareGroup').replaceChildren(new Option(t('all'),''),...Array.from(new Set(collection.map(x=>x.label)),l=>new Option(l,l)))
   $('items').replaceChildren()
   for(const [i,x] of collection.entries()){
    const card=add($('items'),'div')
@@ -231,6 +238,76 @@ function start([profiles,inventory,reports,rescues,transfers,atlas,prior,extra,y
   el.download='vantara-collections.json';el.click();el.remove()
   setTimeout(()=>URL.revokeObjectURL(link),30000)
  }
+ let pending=[]
+ const signature=x=>JSON.stringify([x.id,x.mode,x.step,x.a,x.b])
+ function preview(data,shared){
+  pending=[]
+  $('accept').hidden=true
+  $('preview').replaceChildren()
+  if(!Array.isArray(data)||!data.length)throw Error()
+  const seen=new Set(collection.map(x=>shared?signature(x):JSON.stringify([signature(x),x.label,x.notes])))
+  const batch=[]
+  for(const x of data){
+   if(!x||!ids.has(x.id)||!codes.includes(x.a)||!codes.includes(x.b)||x.a===x.b||
+    !['world','inventory'].includes(x.mode)||!Number.isInteger(x.step)||x.step<0||x.step>=(x.mode==='world'?10:5))throw Error()
+   const label=shared?ids.get(x.id).common_name:x.label
+   const notes=shared?'':x.notes
+   if(typeof label!=='string'||label.length>120||typeof notes!=='string'||notes.length>2000)throw Error()
+   const key=shared?signature(x):JSON.stringify([signature(x),label,notes])
+   if(!seen.has(key))batch.push({id:x.id,mode:x.mode,step:x.step,a:x.a,b:x.b,label,notes})
+   seen.add(key)
+  }
+  pending=batch
+  add($('preview'),'b',t('incoming')+' · '+batch.length)
+  for(const x of batch){
+   const row=add($('preview'),'p',x.label+' · '+ids.get(x.id).common_name+' · '+t(x.mode)+' · '+((x.mode==='world'?2016:2020)+x.step)+' · '+x.a+' / '+x.b)
+   if(x.notes)add(row,'span',' · '+x.notes)
+  }
+  $('accept').hidden=!pending.length
+ }
+ function invalid(){
+  pending=[]
+  $('accept').hidden=true
+  $('preview').textContent=t('invalid')
+ }
+ $('accept').onclick=()=>{
+  const keys=new Set(collection.map(x=>JSON.stringify([signature(x),x.label,x.notes])))
+  for(const x of pending)if(!keys.has(JSON.stringify([signature(x),x.label,x.notes])))collection.push(x)
+  pending=[];$('accept').hidden=true;$('preview').replaceChildren()
+  if(persist())$('notice').textContent=t('done')
+  savedViews()
+  url.hash='saved';history.replaceState(null,'',url)
+ }
+ $('import').onchange=async e=>{
+  const file=e.target.files[0]
+  if(!file)return
+  try{
+   if(file.size>5000000)throw Error()
+   preview(JSON.parse(await file.text()).views,false)
+  }catch{invalid()}
+  e.target.value=''
+ }
+ $('share').onclick=async()=>{
+  const group=$('shareGroup').value
+  const data=collection.filter(x=>!group||x.label===group).map(x=>[x.id,x.mode,x.step,x.a,x.b])
+  const link=new URL('/research',location.origin)
+  link.hash='views='+encodeURIComponent(JSON.stringify(data))
+  $('link').hidden=false
+  $('link').value=link.href
+  $('link').select()
+  try{await navigator.clipboard.writeText(link.href);$('notice').textContent=t('copied')}
+  catch{$('notice').textContent=t('manual')}
+ }
+ function sharedFragment(){
+  if(!location.hash.startsWith('#views='))return
+  url.hash=location.hash
+  try{
+   const data=JSON.parse(decodeURIComponent(location.hash.slice(7)))
+   preview(data.map(([id,mode,step,a,b])=>({id,mode,step,a,b})),true)
+  }catch{invalid()}
+  $('saved').scrollIntoView()
+ }
+ window.addEventListener('hashchange',sharedFragment)
  function render(){
   document.documentElement.lang=lang
   document.title=t('title')+' · Vantara Open Data'
@@ -254,5 +331,7 @@ function start([profiles,inventory,reports,rescues,transfers,atlas,prior,extra,y
  $('species').onchange=()=>{id=$('species').value;show()}
  for(const k of ['world','inventory'])$(k).onclick=()=>{mode=k;step=k==='world'?9:4;timeline()}
  render()
+ if(location.hash==='#saved')$('saved').scrollIntoView()
+ sharedFragment()
 }
 Promise.all([...['species_master','species_year','annual_reports','rescues','transfers'].map(k=>api+k+'.json'),'/records33.json','/knowledge.json','/aliases34.json','/years34.json','/events35.json'].map(read)).then(start).catch(e=>{$('loading').textContent=t('fail');console.error(e)})

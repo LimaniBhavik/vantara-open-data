@@ -24,3 +24,7 @@ textarea{box-sizing:border-box;max-width:100%;border:1px solid #8aa99c;border-ra
 button:disabled{opacity:.55;cursor:default}
 summary{cursor:pointer;text-decoration:underline}
 @media(max-width:600px){#bars{padding:.35em .2em}#bars button span{writing-mode:vertical-rl;transform:rotate(180deg);padding:.4em 0}#bars svg{height:7em}}
+#preview{max-height:18em;overflow:auto}
+#saved [hidden]{display:none}
+#saved .tools label{min-width:0;max-width:100%}
+#link{width:100%}

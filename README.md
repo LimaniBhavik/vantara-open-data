@@ -1,5 +1,9 @@
 # Vantara Open Data
 
+[Wildlife Analytics & Discovery v3.6](https://vantara-open-data.pages.dev/discovery) · [All 35 files](https://vantara-open-data.pages.dev/downloads/discovery-v3.6.zip) · [Kaggle version 32](https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/32)
+
+Build a filtered dashboard, follow links by genus and country overlap, and export selected results. [Network methods](site/DISCOVERY.md) document the criteria. Named dashboards stay in this browser. In [Research collections](https://vantara-open-data.pages.dev/research#saved), choose a collection and copy its link to share species, years, countries and timeline mode. Collection labels and private notes stay out of shared links. The JSON backup includes both. Importing a backup or opening a link requires confirming a preview before new views are added.
+
 [Wildlife Research Intelligence v3.5](https://vantara-open-data.pages.dev/research) · [Download the 32-file release](https://vantara-open-data.pages.dev/downloads/research-v3.5.zip) · [Kaggle version 31](https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/31)
 
 Explore annual observation and inventory timelines, selected IUCN milestones, country comparisons and saved research views. Collections are local to the browser and can be exported to JSON. [Research methods](site/RESEARCH.md) explain the separate time periods and the four new tables. All 27 files of v3.3 are preserved.

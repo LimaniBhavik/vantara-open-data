@@ -203,3 +203,33 @@ class ResearchReleaseTest(unittest.TestCase):
                 data=table(name)
                 self.assertEqual(len(data),len({tuple(r[k] for k in keys) for r in data}))
                 self.assertTrue(all(r['source_url'].startswith('https://') for r in data))
+
+
+class DiscoveryNetworkTest(unittest.TestCase):
+    def test_relationships_and_release(self):
+        import zipfile,io
+        atlas=json.loads((ROOT/'site/records33.json').read_text())
+        graph=json.loads((ROOT/'dist/network.json').read_text())
+        pairs=set()
+        for a,b,g,c,n,u in graph:
+            self.assertLess(a,b)
+            self.assertNotIn((a,b),pairs)
+            pairs.add((a,b))
+            left,right=atlas[a],atlas[b]
+            s,t=left['counts'].keys(),right['counts'].keys()
+            self.assertEqual((len(s&t),len(s|t)),(n,u))
+            self.assertEqual(g,left['name'].split()[0]==right['name'].split()[0])
+            self.assertEqual(c,n>=3 and 2*n>=u)
+            self.assertTrue(g or c)
+        self.assertEqual(len(pairs),4288)
+        with zipfile.ZipFile(ROOT/'dist/downloads/discovery-v3.6.zip') as z, zipfile.ZipFile(ROOT/'dist/downloads/research-v3.5.zip') as prior:
+            self.assertEqual(len(set(z.namelist())),35)
+            for name in prior.namelist():
+                self.assertEqual(z.read(name),prior.read(name))
+            nodes=list(csv.DictReader(io.StringIO(z.read('network_nodes.csv').decode())))
+            edges=list(csv.DictReader(io.StringIO(z.read('network_edges.csv').decode())))
+            self.assertEqual(len(edges),len(graph))
+            self.assertEqual({(r['series_a'],r['series_b']) for r in edges},pairs)
+            self.assertEqual(len(nodes),len(atlas))
+            self.assertEqual(len({n['gbif_key'] for n in nodes}),len(nodes))
+            self.assertEqual(sum(int(n['degree']) for n in nodes),2*len(edges))

@@ -1,0 +1,273 @@
+'use strict'
+const strings={
+ fraction:'Shared / combined countries|साझा / कुल देश|સામાન્ય / કુલ દેશ',
+ title:'Wildlife Analytics & Discovery|वन्यजीव विश्लेषण और खोज|વન્યજીવ વિશ્લેષણ અને શોધ',
+ intro:'Find related profiles, explore shared observation countries and build a dashboard for your research.|संबंधित प्रजातियाँ खोजें, अवलोकन के साझा देश देखें और अपना डैशबोर्ड बनाएँ।|સંબંધિત પ્રજાતિઓ શોધો, અવલોકનના સામાન્ય દેશો જુઓ અને તમારું ડૅશબોર્ડ બનાવો.',
+ collections:'Research collections|शोध संग्रह|સંશોધન સંગ્રહ',dashboard:'Conservation|संरक्षण|સંરક્ષણ',
+ graph:'Species network|प्रजाति नेटवर्क|પ્રજાતિ નેટવર્ક',list:'Matching profiles|मिलती प्रोफ़ाइल|મેળ ખાતી પ્રોફાઇલ',download:'Download data|डेटा डाउनलोड करें|ડેટા ડાઉનલોડ કરો',
+ filters:'Explore the inventory|सूची खोजें|યાદી શોધો',search:'Search names|नाम खोजें|નામ શોધો',group:'Animal group|जीव समूह|પ્રાણી જૂથ',status:'Conservation status|संरक्षण स्थिति|સંરક્ષણ સ્થિતિ',
+ country:'Observed in · all years|अवलोकन देश · सभी वर्ष|અવલોકન દેશ · બધાં વર્ષો',from:'From year|आरंभ वर्ष|શરૂઆતનું વર્ષ',to:'Through year|अंतिम वर्ष|છેલ્લું વર્ષ',minimum:'Minimum global records|न्यूनतम वैश्विक रिकॉर्ड|ઓછામાં ઓછી વૈશ્વિક નોંધો',
+ relation:'Network links|नेटवर्क संबंध|નેટવર્ક જોડાણ',reset:'Reset filters|फ़िल्टर हटाएँ|ફિલ્ટર દૂર કરો',csv:'Export results · CSV|परिणाम डाउनलोड · CSV|પરિણામ ડાઉનલોડ · CSV',
+ custom:'Customize and save on this browser|इस ब्राउज़र में डैशबोर्ड बनाएँ और सहेजें|આ બ્રાઉઝરમાં ડૅશબોર્ડ ગોઠવો અને સાચવો',
+ name:'Dashboard name|डैशबोर्ड नाम|ડૅશબોર્ડનું નામ',boards:'Saved dashboards|सहेजे डैशबोर्ड|સાચવેલાં ડૅશબોર્ડ',
+ save:'Save|सहेजें|સાચવો',load:'Open|खोलें|ખોલો',delete:'Remove|हटाएँ|દૂર કરો',done:'Saved|सहेजा गया|સાચવ્યું',blocked:'Cannot save in this browser|ब्राउज़र में सहेज नहीं सकते|બ્રાઉઝરમાં સાચવી શકાતું નથી',
+ method:'Green links join species in the same genus. Gold links require at least three shared countries and at least half the combined country list. These are data relationships, not evidence of interaction. Select a neighbor to re-center.|हरे संबंध समान वंश के हैं। सुनहरे संबंधों में कम से कम तीन साझा देश और संयुक्त सूची के कम से कम आधे देश साझा हैं। ये जीवों की पारस्परिक क्रिया का प्रमाण नहीं हैं। केंद्र बदलने के लिए प्रजाति चुनें।|લીલી કડીઓ એક જ વંશની છે. સોનેરી કડીઓમાં ઓછામાં ઓછા ત્રણ અને સંયુક્ત યાદીના ઓછામાં ઓછા અડધા દેશો સામાન્ય છે. આ જીવની પરસ્પર ક્રિયાનો પુરાવો નથી. કેન્દ્ર બદલવા પ્રજાતિ પસંદ કરો.',
+ focus:'Focus species|केंद्र प्रजाति|કેન્દ્ર પ્રજાતિ',expand:'Clear filters around this species|इस प्रजाति के फ़िल्टर हटाएँ|આ પ્રજાતિ માટે ફિલ્ટર દૂર કરો',
+ trend:'Worldwide observation records|वैश्विक अवलोकन रिकॉर्ड|વૈશ્વિક અવલોકન નોંધો',
+ warning:'Country selects profiles. Counts include all countries for those profiles. Recording effort and repeat sightings affect totals. A dash means no verified series.|देश के अनुसार प्रोफ़ाइल चुनी जाती हैं। संख्या में उनके सभी देश शामिल हैं। रिपोर्टिंग और दोहराव से कुल प्रभावित होता है। डैश का अर्थ है श्रृंखला उपलब्ध नहीं है।|દેશ પ્રમાણે પ્રોફાઇલ પસંદ થાય છે. સંખ્યામાં તેમના બધા દેશો સામેલ છે. નોંધણી અને પુનરાવર્તનથી કુલ બદલાય છે. ડૅશ એટલે શ્રેણી ઉપલબ્ધ નથી.',
+ mix:'Status breakdown|स्थिति वितरण|સ્થિતિનું વિતરણ',all:'All|सभी|બધા',missing:'No category|श्रेणी उपलब्ध नहीं|શ્રેણી ઉપલબ્ધ નથી',
+ genus:'Same genus|समान वंश|સમાન વંશ',overlap:'Country overlap|साझा देश|સામાન્ય દેશ',both:'Both|दोनों|બંને',
+ links:'Distinct links|अलग संबंध|અલગ જોડાણો',profiles:'Profiles|प्रोफ़ाइल|પ્રોફાઇલ',series:'Profiles with yearly data|वार्षिक डेटा वाली प्रोफ़ाइल|વાર્ષિક ડેટાવાળી પ્રોફાઇલ',records:'Records|रिकॉर्ड|નોંધો',
+ none:'No matching links|कोई संबंध नहीं मिला|કોઈ કડી મળી નથી',empty:'No matching profiles|कोई प्रोफ़ाइल नहीं मिली|કોઈ પ્રોફાઇલ મળી નથી',
+ prev:'Previous|पिछला|અગાઉનું',next:'Next|अगला|આગળ',fail:'Unable to load. Reload the page.|पृष्ठ फिर खोलें।|પાનું ફરી ખોલો.',
+ LC:'Least Concern|कम चिंता|ઓછી ચિંતા',NT:'Near Threatened|संकट के निकट|જોખમની નજીક',VU:'Vulnerable|असुरक्षित|અસુરક્ષિત',EN:'Endangered|संकटग्रस्त|જોખમગ્રસ્ત',CR:'Critically Endangered|गंभीर संकटग्रस्त|અતિ જોખમગ્રસ્ત',EW:'Extinct in the Wild|प्रकृति में विलुप्त|કુદરતમાં લુપ્ત',DD:'Data Deficient|अपर्याप्त डेटा|અપૂરતો ડેટા',NE:'Not Evaluated|आकलन नहीं हुआ|મૂલ્યાંકન થયું નથી',
+}
+const $=id=>document.getElementById(id)
+const langs=['en','hi','gu']
+const url=new URL(location.href)
+let saved
+try{saved=localStorage.getItem('vod-lang')}catch{}
+let lang=url.searchParams.get('lang')||saved||navigator.language.split('-')[0]
+if(!langs.includes(lang))lang='en'
+const t=k=>strings[k].split('|')[langs.indexOf(lang)]
+const fmt=n=>n.toLocaleString(lang+'-IN')
+function add(parent,tag,text='',href){
+ const el=document.createElement(tag)
+ el.textContent=text
+ if(href)el.href=href
+ parent.append(el)
+ return el
+}
+function draw(parent,tag,attrs,text=''){
+ const el=document.createElementNS('http://www.w3.org/2000/svg',tag)
+ Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v))
+ el.textContent=text
+ parent.append(el)
+ return el
+}
+const years=Array.from({length:10},(_,i)=>String(2016+i))
+const filters=['query','group','category','country','from','to','minimum','relation']
+const panels=['network','trend','mix','results']
+const storage='vantara.dashboards.36'
+function start([master,atlas,prior,aliases,annual,edges]){
+ const rows=master.map(p=>{
+  const id=p.series_id, info=atlas[id], old=prior[id]
+  const labels=[p.common_name,p.inventory_name,id,old?.gu,old?.hi,...(info?.names||[]).map(x=>x[1]),...Object.values(aliases[id]||{}).flat()]
+  return {id,p,info,category:info?.direct?.code||info?.code||'missing',search:labels.filter(Boolean).join(' ').normalize().toLowerCase(),values:annual.rows[id]}
+ })
+ const byId=new Map(rows.map(r=>[r.id,r]))
+ const groups=[...new Set(master.map(p=>p.report_group))].sort()
+ const codes=[...new Set(rows.map(r=>r.category))].sort()
+ const countries=[...new Set(rows.flatMap(r=>Object.keys(r.info?.counts||{})))]
+ let focus=url.searchParams.get('species')||'panthera-pardus',selected=[],links=[],neighbors=[],page=0,offset=0,boards=[]
+ try{const b=JSON.parse(localStorage.getItem(storage));if(Array.isArray(b))boards=b.filter(x=>x&&typeof x.name==='string'&&x.filters&&Array.isArray(x.panels))}catch{}
+ function options(key,choices,label){
+  const current=$(key).value
+  $(key).replaceChildren(...choices.map(c=>new Option(label(c),c)))
+  if(choices.includes(current))$(key).value=current
+ }
+ function boardList(){
+  const current=$('boards').value
+  options('boards',boards.map(b=>b.name),s=>s)
+  if(boards.some(b=>b.name===current))$('boards').value=current
+  $('load').disabled=$('delete').disabled=!boards.length
+ }
+ function persist(){
+  try{localStorage.setItem(storage,JSON.stringify(boards));return true}
+  catch{$('notice').textContent=t('blocked');return false}
+ }
+ function state(){
+  return {filters:Object.fromEntries(filters.map(k=>[k,$(k).value])),focus,panels:panels.filter(k=>!$(k).hidden)}
+ }
+ function apply(s){
+  const defaults={from:'2016',to:'2025',minimum:'0'}
+  for(const k of filters){
+   $(k).value=s.filters?.[k]??defaults[k]??''
+   if($(k).tagName==='SELECT'&&$(k).selectedIndex<0)$(k).selectedIndex=0
+  }
+  focus=s.focus||'panthera-pardus'
+  for(const key of panels){
+   $(key).hidden=s.panels?!s.panels.includes(key):false
+   $('show-'+key).checked=!$(key).hidden
+  }
+  update()
+ }
+ $('save').onclick=()=>{
+  const name=$('name').value.trim()
+  if(!name){$('name').focus();return}
+  const board={name,...state()}
+  const index=boards.findIndex(b=>b.name===name)
+  if(index<0)boards.push(board)
+  else boards[index]=board
+  if(persist())$('notice').textContent=t('done')+' · '+name
+  boardList();$('boards').value=name
+ }
+ $('load').onclick=()=>{
+  const board=boards.find(b=>b.name===$('boards').value)
+  if(board){$('name').value=board.name;apply(board)}
+ }
+ $('delete').onclick=()=>{
+  boards=boards.filter(b=>b.name!==$('boards').value)
+  $('notice').textContent=''
+  persist();boardList()
+ }
+ function center(id){
+  focus=id;offset=0;$('focus').value=id
+  url.searchParams.set('species',id)
+  history.replaceState(null,'',url)
+  renderGraph()
+ }
+ function renderGraph(){
+  const box=$('drawing')
+  box.replaceChildren();$('links').replaceChildren()
+  neighbors=links.filter(e=>e[0]===focus||e[1]===focus).map(e=>({
+   target:byId.get(e[0]===focus?e[1]:e[0]),type:e[2]&&e[3]?'both':e[2]?'genus':'overlap',shared:e[4],total:e[5]
+  })).sort((a,b)=>(b.shared/(b.total||1))-(a.shared/(a.total||1))||a.target.id.localeCompare(b.target.id))
+  const portion=neighbors.slice(offset,offset+8)
+  $('back').disabled=!offset
+  $('more').disabled=offset+8>=neighbors.length
+  $('clear').disabled=!focus
+  $('edgeCount').textContent=portion.length?(offset+1)+'–'+(offset+portion.length)+' / '+neighbors.length+' · '+t('links'):t(focus?'none':'empty')
+  if(!portion.length)return
+  const svg=draw(box,'svg',{viewBox:'0 0 760 400','aria-hidden':'true'})
+  const node=(r,x,y,color,interactive)=>{
+   const g=draw(svg,'g',{transform:'translate('+x+' '+y+')'})
+   draw(g,'rect',{x:-105,y:-34,width:210,height:68,rx:18,fill:interactive?'#153f3c':'#dcf5b2',stroke:color,'stroke-width':2})
+   const trim=s=>s.length>25?s.slice(0,23)+'…':s
+   draw(g,'text',{'text-anchor':'middle',y:-3,fill:interactive?'white':'#133a31'},trim(r.p.common_name))
+   draw(g,'text',{'text-anchor':'middle',y:17,fill:interactive?'#c5ddd5':'#275749','font-size':12},trim(r.p.inventory_name))
+   draw(g,'title',{},r.p.common_name+' · '+r.p.inventory_name)
+   if(interactive){g.setAttribute('role','button');g.onclick=()=>center(r.id)}
+  }
+  const positions=portion.map((n,i)=>{
+   const x=i%2?640:120
+   const count=Math.ceil((portion.length-i%2)/2)
+   const y=200+(Math.floor(i/2)-(count-1)/2)*96
+   const color=n.type==='overlap'?'#ffc371':'#83e1ac'
+   draw(svg,'line',{x1:380,y1:200,x2:x,y2:y,stroke:color,'stroke-width':3})
+   if(n.type==='both')draw(svg,'line',{x1:380,y1:200,x2:x,y2:y,stroke:'#ffc371','stroke-width':3,'stroke-dasharray':'9 9'})
+   return [x,y,color]
+  })
+  node(byId.get(focus),380,200,'#fff',false)
+  portion.forEach((n,i)=>{
+   node(n.target,...positions[i],true)
+   const entry=add($('links'),'article')
+   const info=add(entry,'div')
+   add(info,'b',n.target.p.common_name)
+   add(info,'i',n.target.p.inventory_name)
+   add(info,'span',t(n.type)+' · '+t('fraction')+' · '+(n.total?n.shared+' / '+n.total:'—'))
+   const compare=new URLSearchParams({s0:focus,s1:n.target.id})
+   add(entry,'a',t('relation')+' ↗','/conservation?'+compare)
+   add(entry,'button',t('focus')).onclick=()=>{center(n.target.id);$('network').scrollIntoView()}
+  })
+  $('links').scrollTop=0
+ }
+ function cards(){
+  const box=$('cards')
+  box.replaceChildren()
+  $('range').textContent=selected.length?(page+1)+'–'+Math.min(page+10,selected.length)+' / '+selected.length:t('empty')
+  for(const r of selected.slice(page,page+10)){
+   const item=add(box,'article'),name=add(item,'div')
+   add(name,'a',r.p.common_name,'/species/'+r.id)
+   add(name,'i',r.p.inventory_name)
+   add(name,'span',t(r.category)+' · '+(r.values?fmt(r.sum):'—'))
+   add(item,'a',t('trend')+' ↗','/research?species='+r.id)
+   add(item,'button',t('focus')).onclick=()=>{
+    $('network').hidden=false;$('show-network').checked=true
+    center(r.id);$('network').scrollIntoView()
+   }
+  }
+  box.scrollTop=0
+  $('prev').disabled=!page
+  $('next').disabled=page+10>=selected.length
+ }
+ function bars(key,values){
+  const box=$(key)
+  box.replaceChildren()
+  const max=Math.max(1,...values.map(x=>x[1]))
+  for(const [label,n] of values){
+   const row=add(box,'div')
+   add(row,'span',label)
+   const p=add(row,'progress')
+   p.max=max;p.value=n;p.setAttribute('aria-label',label)
+   add(row,'b',fmt(n))
+  }
+ }
+ function update(){
+  const f=state().filters
+  const range=years.filter(y=>y>=f.from&&y<=f.to)
+  const q=f.query.trim().normalize().toLowerCase()
+  selected=rows.filter(r=>{
+   if(!r.search.includes(q)||(f.group&&r.p.report_group!==f.group)||(f.category&&r.category!==f.category)||(f.country&&!r.info?.counts[f.country]))return false
+   r.sum=range.reduce((n,y)=>n+(r.values?.[Number(y)-2016]||0),0)
+   return r.sum>=Math.max(0,Number(f.minimum))
+  })
+  const ids=new Set(selected.map(r=>r.id))
+  links=edges.filter(([a,b,g,c])=>ids.has(a)&&ids.has(b)&&(!f.relation||(f.relation==='genus'?g:f.relation==='overlap'?c:g&&c)))
+  const degree=new Map()
+  for(const [a,b] of links)for(const id of [a,b])degree.set(id,(degree.get(id)||0)+1)
+  if(!ids.has(focus))focus=links[0]?.[0]||selected[0]?.id||''
+  $('focus').replaceChildren(...selected.map(r=>new Option(r.p.common_name+' · '+r.p.inventory_name+' ('+(degree.get(r.id)||0)+')',r.id)))
+  $('focus').value=focus
+  const matched=selected.filter(r=>r.values)
+  $('summary').replaceChildren()
+  for(const [label,value] of [['profiles',selected.length],['links',links.length],['series',matched.length],['records',matched.length?matched.reduce((n,r)=>n+r.sum,0):null]]){
+   const card=add($('summary'),'article',t(label))
+   add(card,'strong',value===null?'—':fmt(value))
+  }
+  page=offset=0
+  renderGraph();cards()
+  bars('series',matched.length?range.map(y=>[y,matched.reduce((n,r)=>n+r.values[Number(y)-2016],0)]):[])
+  if(!matched.length)$('series').textContent='—'
+  bars('breakdown',codes.map(k=>[t(k),selected.filter(r=>r.category===k).length]).filter(x=>x[1]))
+  $('csv').disabled=!selected.length
+  $('csv').onclick=()=>{
+   const lines=['series_id,category,from_year,to_year,worldwide_records,filtered_degree,country_filter,edge_filter']
+   for(const r of selected)lines.push([r.id,r.category,f.from,f.to,r.values?r.sum:'',degree.get(r.id)||0,f.country,f.relation].join(','))
+   const href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/csv'}))
+   const el=add(document.body,'a','',href)
+   el.download='vantara-discovery.csv';el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(href),30000)
+  }
+ }
+ function render(){
+  document.documentElement.lang=lang;document.title=t('title')+' · Vantara Open Data'
+  try{localStorage.setItem('vod-lang',lang)}catch{}
+  $('lang').value=lang
+  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i))
+  const region=new Intl.DisplayNames([lang],{type:'region'})
+  options('country',['',...countries.sort((a,b)=>region.of(a).localeCompare(region.of(b),lang))],k=>k?region.of(k):t('all'))
+  options('group',['',...groups],k=>k||t('all'))
+  options('category',['',...codes],k=>k?(k==='missing'?'':k+' · ')+t(k):t('all'))
+  options('relation',['','genus','overlap','both'],k=>t(k||'all'))
+  $('panels').replaceChildren()
+  for(const k of panels){
+   const label=add($('panels'),'label'),check=add(label,'input')
+   check.type='checkbox';check.id='show-'+k;check.checked=!$(k).hidden
+   label.append(' '+t(k==='network'?'graph':k==='results'?'list':k))
+   check.onchange=()=>{$(k).hidden=!check.checked}
+  }
+  boardList();update()
+  $('loading').hidden=true;document.querySelector('article').hidden=false
+ }
+ for(const k of ['from','to'])options(k,years,y=>y)
+ $('to').value='2025';$('minimum').value='0'
+ for(const key of filters)$(key).oninput=()=>{
+  if($('from').value>$('to').value)$(key==='from'?'to':'from').value=$(key).value
+  update()
+ }
+ $('focus').onchange=()=>center($('focus').value)
+ $('back').onclick=()=>{offset-=8;renderGraph()}
+ $('more').onclick=()=>{offset+=8;renderGraph()}
+ $('prev').onclick=()=>{page-=10;cards()}
+ $('next').onclick=()=>{page+=10;cards()}
+ $('reset').onclick=()=>apply({})
+ $('clear').onclick=()=>apply({focus})
+ $('lang').onchange=()=>{lang=$('lang').value;url.searchParams.set('lang',lang);history.replaceState(null,'',url);render()}
+ render()
+}
+async function read(path){
+ const response=await fetch(path)
+ if(!response.ok)throw Error(path)
+ return response.json()
+}
+Promise.all(['/api/v2.8.0/species_master.json','/records33.json','/knowledge.json','/aliases34.json','/years34.json','/network.json'].map(read)).then(start).catch(e=>{$('loading').textContent=t('fail');console.error(e)})
