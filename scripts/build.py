@@ -314,7 +314,7 @@ def outputs(preview=False):
         if key.endswith('.html'):
             from discovery import enhance
             result[key]=enhance(key,result[key]).replace(b'</nav>',menu+b'</nav>',1)
-    for asset in ('conservation.html','conservation.js','conservation.css','records33.json','borders33.json','hub.html','hub.js','hub.css','knowledge.json','languages.js','global.html','global.js','global.css','quality.js','developers.js','library.js','care.js','studio.js','atlas.js','atlas.css','discovery.js','discovery.css'):
+    for asset in ('intelligence.html','intelligence.css','intelligence.js','aliases34.json','years34.json','conservation.html','conservation.js','conservation.css','records33.json','borders33.json','hub.html','hub.js','hub.css','knowledge.json','languages.js','global.html','global.js','global.css','quality.js','developers.js','library.js','care.js','studio.js','atlas.js','atlas.css','discovery.js','discovery.css'):
         result[asset]=(SITE/asset).read_bytes()
     for name in STATIC:
         path = SITE / name

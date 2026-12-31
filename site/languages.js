@@ -1,6 +1,7 @@
 // Translate interface strings locally. Preserve source names, code and stored field values.
 ;(() => {
-  const entries = `Global Conservation Atlas|वैश्विक संरक्षण एटलस|વૈશ્વિક સંરક્ષણ એટલસ
+  const entries = `Conservation Intelligence|संरक्षण विश्लेषण|સંરક્ષણ વિશ્લેષણ
+Global Conservation Atlas|वैश्विक संरक्षण एटलस|વૈશ્વિક સંરક્ષણ એટલસ
 Wildlife Knowledge Hub|वन्यजीव ज्ञान केंद्र|વન્યજીવ જ્ઞાન કેન્દ્ર
 Home|मुखपृष्ठ|મુખ્ય પૃષ્ઠ
 Search|खोजें|શોધો

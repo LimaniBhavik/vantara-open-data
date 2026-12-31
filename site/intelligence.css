@@ -1,0 +1,21 @@
+#categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));gap:.55em}
+#categories button{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;font-size:.92em;gap:.25em}
+#categories strong{font-size:1.3em}
+#categories progress{grid-column:1/-1;accent-color:#a7511a;width:100%;height:.75em}
+#categories button[aria-pressed=true] progress{accent-color:#c4eb81}
+#summary,#coverage{margin:1em 0 0;font-weight:650}
+#annual{display:grid;gap:.22em;font-variant-numeric:tabular-nums}
+#annual div{display:grid;grid-template-columns:3.2em minmax(0,1fr) 7em;align-items:center}
+#annual b{text-align:right}
+#annual progress{height:1.7em;width:100%;accent-color:#007160}
+#download{margin-top:1em}
+#rows article{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:1em 0;gap:.55em;border-top:1px solid #bfd3c7}
+#rows article div{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.8em;font-size:.9em}
+#rows strong{border-radius:1em;background:#f9e6c5;padding:.2em .8em}
+#rows i{display:block}
+#checks{border-left:4px solid #197760;padding:.8em;background:#f1f6e9;margin-bottom:1em}
+#checks a{display:block}
+#research{scroll-margin-top:1em}
+button:disabled{opacity:.55;cursor:default}
+.tools input{width:100%;display:block}
+@media(max-width:600px){#categories{grid-template-columns:1fr 1fr}#categories button{display:flex;flex-direction:column;align-items:start;padding:.55em;font-size:.85em}#annual div{font-size:.9em}}

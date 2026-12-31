@@ -58,3 +58,22 @@ class FeedTests(unittest.TestCase):
         self.assertEqual(entry["state"], "unavailable")
         self.assertEqual(entry["last_success"], old["checked_at"])
         self.assertEqual(entry["items"], old["sources"]["youtube"]["items"])
+
+class ConservationCheckTests(unittest.TestCase):
+    def test_check_is_advisory(self):
+        records={'example':{'name':'Species example','key':'345','code':'EN'}}
+        for code, expected in [('EN','matched'), ('VU','review'), ('bad','unavailable')]:
+            def reply(url):
+                self.assertEqual(url,'https://api.gbif.org/v1/species/345/iucnRedListCategory')
+                return json.dumps(dict(scientificName='Species example Author',taxonomicStatus='ACCEPTED',code=code))
+            result=c.conservation_check(records,DAY,reply)
+            self.assertEqual(result[0]['state'],expected)
+            self.assertEqual(records['example']['code'],'EN')
+        self.assertEqual(c.conservation_check(records,DAY,lambda url:'{}')[0]['state'],'unavailable')
+
+    def test_batch_rotates(self):
+        records={str(n):{'key':str(n),'code':'CR','name':'Example name'} for n in range(10)}
+        batches=[{r['id'] for r in c.conservation_check(records,day,lambda url:'{}')}
+                 for day in [DAY,'2026-12-21']]
+        self.assertEqual(len(batches[0]),5)
+        self.assertFalse(batches[0] & batches[1])

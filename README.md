@@ -1,5 +1,13 @@
 # Vantara Open Data
 
+[Conservation Intelligence v3.4](https://vantara-open-data.pages.dev/intelligence) · [Endangered profiles](https://vantara-open-data.pages.dev/intelligence?category=EN) · [Historical series](site/years34.json) · [Regional aliases](site/aliases34.json)
+
+The dashboard uses the pinned v3.3 categories with the dated Arabian oryx update taking precedence. The default selection is CR, EN and VU. Unmatched profiles remain visible under “No category”. The GBIF heatmap includes all years and omits records lacking country codes. Selecting a country filters the profile list only.
+
+On 31 December 2026 the project retrieved annual counts for 2016–2025 from the [GBIF occurrence API](https://techdocs.gbif.org/en/openapi/v1/occurrence). Each array in years34.json starts at 2016 and ends at 2025. Query each records33.json taxon key with year=2016,2025, facet=year, facetLimit=20, limit=0, hasCoordinate=true, hasGeospatialIssue=false, occurrenceStatus=PRESENT and basisOfRecord=HUMAN_OBSERVATION. A row is included only when the returned year buckets sum to the response total. The CSV contains links to individual yearly queries. Global year totals can include records without country assignments. These effort-dependent records can include repeat sightings or captive animals. Do not infer wild population trends or native range.
+
+The additional Hindi and Gujarati aliases are curated Wikidata search variants linked through knowledge.json. They do not replace original labels. The scheduled source check rotates through five GBIF threatened-category records per UTC day and reports mismatches for review without modifying published values. The dated verification snapshot serves as a fallback if the live check is unavailable. Run `python3 scripts/verify_dashboard.py` to validate the joins.
+
 [Global Conservation Atlas v3.3](https://vantara-open-data.pages.dev/conservation) · [Download all 27 files](https://vantara-open-data.pages.dev/downloads/conservation-v3.3.zip) · [Kaggle version 30](https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/30)
 
 Compare country-level GBIF observations and conservation records. The [methods](site/ATLAS.md) explain the exact-name matches, limitations and source queries. The release adds three tables and an atlas guide to the unchanged v2.8.0 research snapshot. Existing versioned APIs and notebooks remain pinned.

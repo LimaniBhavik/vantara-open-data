@@ -176,3 +176,10 @@ class ConservationAtlasTest(unittest.TestCase):
             actual={(r['series_id'],r['country_code']):int(r['observation_records']) for r in records}
             self.assertEqual(len(actual),len(records))
             self.assertEqual(actual,{(k,c):n for k,r in atlas.items() for c,n in r['counts'].items()})
+
+
+class IntelligenceTest(unittest.TestCase):
+    def test_dashboard_join(self):
+        import runpy
+        verify=runpy.run_path(str(ROOT/'scripts/verify_dashboard.py'))['verify']
+        self.assertEqual(verify(),787)

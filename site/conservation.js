@@ -1,5 +1,6 @@
 'use strict'
 const dictionary={
+ dashboard:'Dashboard|डैशबोर्ड|ડૅશબોર્ડ',
  title:'Global Conservation Atlas|वैश्विक संरक्षण एटलस|વૈશ્વિક સંરક્ષણ એટલસ',
  hub:'Knowledge hub|ज्ञान केंद्र|જ્ઞાન કેન્દ્ર',inventory:'Inventory comparison|सूची तुलना|યાદીની સરખામણી',
  intro:'Explore species observations around the world and compare conservation records for two inventory profiles.|विश्व भर में प्रजातियों के अवलोकन देखें और दो प्रजातियों के संरक्षण रिकॉर्ड की तुलना करें।|વિશ્વભરમાં પ્રજાતિઓનાં અવલોકનો જુઓ અને બે પ્રજાતિઓની સંરક્ષણ નોંધોની સરખામણી કરો.',
@@ -53,11 +54,11 @@ function translate(){
  try{localStorage.setItem('vod-lang',lang)}catch{}
 }
 translate()
-function start([master,atlas,old,borders]){
+function start([master,atlas,old,borders,aliases]){
  const rows=master.map(p=>{
   const id=p.series_id, prior=old[id]||{}, now=atlas[id]||{}
   const names={}
-  for(const l of ['hi','gu'])names[l]=[...new Set([prior[l],...(now.names||[]).filter(n=>n[0]===l).map(n=>n[1])].filter(Boolean))]
+  for(const l of ['hi','gu'])names[l]=[...new Set([prior[l],...(aliases[id]?.[l]||[]),...(now.names||[]).filter(n=>n[0]===l).map(n=>n[1])].filter(Boolean))]
   return {id,prior,now,names,name:p.common_name,latin:p.inventory_name,counts:now.counts||{}}
  })
  const pair=['panthera-pardus','panthera-onca'].map((id,i)=>rows.find(r=>r.id===url.searchParams.get('s'+i))||rows.find(r=>r.id===id))
@@ -200,7 +201,7 @@ function start([master,atlas,old,borders]){
  $('reset').onclick=()=>select('')
  render()
 }
-Promise.all(['/api/v2.8.0/species_master.json','/records33.json','/knowledge.json','/borders33.json'].map(async path=>{
+Promise.all(['/api/v2.8.0/species_master.json','/records33.json','/knowledge.json','/borders33.json','/aliases34.json'].map(async path=>{
  const response=await fetch(path)
  if(!response.ok)throw Error(path)
  return response.json()

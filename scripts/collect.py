@@ -153,13 +153,39 @@ def collect(old, now, get=fetch):
     return result
 
 
+def conservation_check(records, now, get=fetch):
+    # Check a small rotating batch without changing the reviewed reference files.
+    keys = sorted(k for k,r in records.items() if r.get('code') in ('CR','EN','VU'))
+    if not keys:
+        return []
+    start = datetime.fromisoformat(now[:10]).toordinal()*5
+    results = []
+    for i in range(min(5,len(keys))):
+        key = keys[(start+i) % len(keys)]
+        row = records[key]
+        result = {'id':key, 'state':'unavailable'}
+        try:
+            ref = json.loads(get('https://api.gbif.org/v1/species/'+row['key']+'/iucnRedListCategory'))
+            if (isinstance(ref,dict) and ref.get('taxonomicStatus')=='ACCEPTED'
+                    and str(ref.get('scientificName','')).startswith(row['name']+' ')
+                    and ref.get('code') in ('LC','NT','VU','EN','CR','EW','EX','DD','NE')):
+                result.update(state='matched' if ref['code']==row['code'] else 'review',code=ref['code'])
+        except (OSError, ValueError):
+            pass
+        results.append(result)
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=TARGET)
     path = parser.parse_args().output
     prior = json.loads(path.read_text(encoding="utf8")) if path.exists() else {}
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    content = (json.dumps(collect(prior, now), indent=2, sort_keys=True) + "\n").encode()
+    snapshot = collect(prior, now)
+    records = json.loads((ROOT/'site/records33.json').read_text())
+    snapshot['conservation'] = conservation_check(records,now)
+    content = (json.dumps(snapshot, indent=2, sort_keys=True) + "\n").encode()
     if len(content) > 65536:
         raise ValueError("Snapshot too large")
     temp = path.with_suffix(".json.tmp")
