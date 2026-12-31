@@ -1,5 +1,9 @@
 # Vantara Open Data
 
+[Wildlife Research Intelligence v3.5](https://vantara-open-data.pages.dev/research) · [Download the 32-file release](https://vantara-open-data.pages.dev/downloads/research-v3.5.zip) · [Kaggle version 31](https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/31)
+
+Explore annual observation and inventory timelines, selected IUCN milestones, country comparisons and saved research views. Collections are local to the browser and can be exported to JSON. [Research methods](site/RESEARCH.md) explain the separate time periods and the four new tables. All 27 files of v3.3 are preserved.
+
 [Conservation Intelligence v3.4](https://vantara-open-data.pages.dev/intelligence) · [Endangered profiles](https://vantara-open-data.pages.dev/intelligence?category=EN) · [Historical series](site/years34.json) · [Regional aliases](site/aliases34.json)
 
 The dashboard uses the pinned v3.3 categories with the dated Arabian oryx update taking precedence. The default selection is CR, EN and VU. Unmatched profiles remain visible under “No category”. The GBIF heatmap includes all years and omits records lacking country codes. Selecting a country filters the profile list only.

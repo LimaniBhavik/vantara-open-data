@@ -1,0 +1,26 @@
+header a{color:#dbffab}
+.grid{margin:1em 0}
+label{min-width:0;font-weight:600}
+textarea{box-sizing:border-box;max-width:100%;border:1px solid #8aa99c;border-radius:.8em;padding:.7em;font:inherit;color:inherit;resize:vertical}
+#identity{font-size:1.2em}
+#examples button{font-size:.9em}
+#bars{display:flex;gap:clamp(2px,.6vw,12px);align-items:stretch;background:#f0f5ea;border-radius:1em;padding:1em .6em}
+#bars button{flex:1 1 0;min-width:0;padding:.35em 0;display:flex;flex-direction:column;align-items:center;border:1px solid transparent;font-size:clamp(.75rem,1.6vw,1rem);font-weight:650;background:transparent}
+#bars button[aria-pressed=true],#bars button:hover{color:white;background:#124a40}
+#bars svg{height:10em;width:75%;fill:#147968}
+#bars button:is([aria-pressed=true],:hover) svg{fill:#d8ef96}
+#period{padding:0;accent-color:#155449;cursor:pointer}
+#point,#notice:not(:empty){padding:1em;border-radius:1em;background:#eaf3dd}
+#events,#snapshots,#items,#evidence{max-height:28em;overflow:auto}
+.entry{border-left:4px solid #147968;padding:.75em 1em;background:#f3f6ee;margin:.5em 0 1em}
+.entry a,.entry b{display:block}
+#snapshots .entry{border-color:#c6853b}
+#comparison table{margin-bottom:1em}
+#comparison th:first-child{width:44%}
+#comparison progress{display:block;width:100%;accent-color:#127766}
+#comparison td:last-child progress{accent-color:#a54c12}
+#evidence a{display:block;padding:.55em}
+#items p{white-space:pre-wrap}
+button:disabled{opacity:.55;cursor:default}
+summary{cursor:pointer;text-decoration:underline}
+@media(max-width:600px){#bars{padding:.35em .2em}#bars button span{writing-mode:vertical-rl;transform:rotate(180deg);padding:.4em 0}#bars svg{height:7em}}

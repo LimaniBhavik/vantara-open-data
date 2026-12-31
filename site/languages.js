@@ -1,6 +1,7 @@
 // Translate interface strings locally. Preserve source names, code and stored field values.
 ;(() => {
-  const entries = `Conservation Intelligence|संरक्षण विश्लेषण|સંરક્ષણ વિશ્લેષણ
+  const entries = `Wildlife Research Intelligence|वन्यजीव शोध विश्लेषण|વન્યજીવ સંશોધન વિશ્લેષણ
+Conservation Intelligence|संरक्षण विश्लेषण|સંરક્ષણ વિશ્લેષણ
 Global Conservation Atlas|वैश्विक संरक्षण एटलस|વૈશ્વિક સંરક્ષણ એટલસ
 Wildlife Knowledge Hub|वन्यजीव ज्ञान केंद्र|વન્યજીવ જ્ઞાન કેન્દ્ર
 Home|मुखपृष्ठ|મુખ્ય પૃષ્ઠ
@@ -153,7 +154,10 @@ Global Wildlife Intelligence · v3.1|वैश्विक वन्यजीव
       const atlas=document.createElement('a')
       atlas.href='/conservation?s0='+profile[2]+(profile[2]==='panthera-onca'?'&s1=panthera-pardus':'')
       atlas.textContent='Global Conservation Atlas'
-      document.querySelector('.crumbs')?.append(' · ',atlas)
+      const research=document.createElement('a')
+      research.href='/research?species='+profile[2]
+      research.textContent='Wildlife Research Intelligence'
+      document.querySelector('.crumbs')?.append(' · ',atlas,' · ',research)
     }
   }
   if(lang==='en') return

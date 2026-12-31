@@ -183,3 +183,23 @@ class IntelligenceTest(unittest.TestCase):
         import runpy
         verify=runpy.run_path(str(ROOT/'scripts/verify_dashboard.py'))['verify']
         self.assertEqual(verify(),787)
+
+
+class ResearchReleaseTest(unittest.TestCase):
+    def test_research_release(self):
+        import zipfile, io
+        with zipfile.ZipFile(ROOT/'dist/downloads/research-v3.5.zip') as z, zipfile.ZipFile(ROOT/'dist/downloads/conservation-v3.3.zip') as previous:
+            self.assertEqual(len(set(z.namelist())),32)
+            for filename in previous.namelist():
+                self.assertEqual(z.read(filename),previous.read(filename))
+            def table(name):
+                return list(csv.DictReader(io.StringIO(z.read(name+'.csv').decode())))
+            series=table('observation_year')
+            self.assertEqual(len(series),7870)
+            raw=json.loads((ROOT/'site/years34.json').read_text())['rows']
+            for r in series:
+                self.assertEqual(int(r['observation_records']),raw[r['series_id']][int(r['year'])-2016])
+            for name,keys in [('observation_year',['series_id','year']),('status_snapshots',['series_id','provider']),('regional_aliases',['series_id','language','alias']),('iucn_events',['series_id','event_year'])]:
+                data=table(name)
+                self.assertEqual(len(data),len({tuple(r[k] for k in keys) for r in data}))
+                self.assertTrue(all(r['source_url'].startswith('https://') for r in data))

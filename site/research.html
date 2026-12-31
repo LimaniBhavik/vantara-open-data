@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wildlife Research Intelligence · Vantara Open Data</title>
+<link rel="stylesheet" href="/global.css"><link rel="stylesheet" href="/research.css"><script defer src="/research.js"></script></head>
+<body><main><nav><a href="/"><img src="/assets/tiger.svg" width="42" height="42" alt=""> Vantara Open Data</a>
+<a href="/intelligence" data-i="dashboard"></a><a href="/library" data-i="library"></a>
+<select id="lang" aria-label="Language · भाषा · ભાષા"><option value="en">English</option><option value="hi">हिन्दी</option><option value="gu">ગુજરાતી</option></select></nav>
+<header><small>VANTARA OPEN DATA　 /　 3.5</small><h1 data-i="title"></h1><p data-i="intro"></p>
+<a href="#history" data-i="history"></a> · <a href="#countries" data-i="countries"></a> · <a href="#saved" data-i="saved"></a></header>
+<p id="loading" role="status">Loading… · लोड हो रहा है · લોડ થઈ રહ્યું છે</p>
+<article hidden>
+<section><h2 data-i="timeline"></h2>
+<div class="grid"><label><span data-i="search"></span><input type="search" id="query"></label>
+<label><span data-i="species"></span><select id="species"></select></label></div>
+<div id="examples" class="tools"></div>
+<p id="identity" role="status"></p>
+<div id="chart"><div class="tools"><button id="world" data-i="world"></button><button id="inventory" data-i="inventory"></button></div>
+<p id="method"></p><div id="bars"></div><label><span data-i="period"></span><input type="range" id="period" min="0" step="1"></label><div id="point" aria-live="polite"></div></div></section>
+<section id="history"><h2 data-i="history"></h2><p data-i="eventHint"></p><div id="events"></div>
+<h3 data-i="snapshot"></h3><p data-i="dateNote"></p><div id="snapshots"></div></section>
+<section id="countries"><h2 data-i="countries"></h2><p data-i="countryHint"></p>
+<div class="grid"><label><span data-i="first"></span><select id="a"></select></label>
+<label><span data-i="second"></span><select id="b"></select></label></div>
+<div id="comparison" aria-live="polite"></div>
+<details><summary data-i="sources"></summary><div id="evidence"></div></details></section>
+<section id="saved"><h2 data-i="saved"></h2><p data-i="local"></p>
+<label><span data-i="label"></span><input id="label" maxlength="80"></label>
+<label><span data-i="notes"></span><textarea id="notes" maxlength="2000" rows="3"></textarea></label>
+<div class="tools"><button id="save" data-i="save"></button><button id="export" data-i="export"></button></div>
+<p id="notice" role="status"></p><div id="items"></div></section>
+</article>
+<footer><a href="/downloads/research-v3.5.zip" download data-i="zip"></a> · <a href="https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/31">Kaggle ↗</a><p><a href="/quality">GZRRC / CZA</a> · <a href="https://www.gbif.org/">GBIF</a> · <a href="https://www.iucnredlist.org/">IUCN Red List</a> · <a href="https://www.wikidata.org/">Wikidata</a></p></footer></main></body></html>
