@@ -1,12 +1,39 @@
 {
-  "checked_at": "2026-12-31T09:29:20Z",
+  "checked_at": "2026-12-31T12:46:30Z",
+  "conservation": [
+    {
+      "code": "VU",
+      "id": "miopithecus-talapoin",
+      "state": "matched"
+    },
+    {
+      "code": "VU",
+      "id": "mniarogekko-chahoua",
+      "state": "matched"
+    },
+    {
+      "code": "EN",
+      "id": "mniarogekko-jalu",
+      "state": "matched"
+    },
+    {
+      "code": "EN",
+      "id": "montivipera-albizona",
+      "state": "matched"
+    },
+    {
+      "code": "VU",
+      "id": "myrmecophaga-tridactyla",
+      "state": "matched"
+    }
+  ],
   "schema": 1,
   "sources": {
     "gzrrc": {
       "digest": "2ca03fa2fcff9668466d7ab6c5069846e7016ca2871a16688eb10c6bf2cde37b",
       "items": [],
       "last_change": null,
-      "last_success": "2026-12-31T09:29:20Z",
+      "last_success": "2026-12-31T12:46:30Z",
       "state": "ok"
     },
     "literature": {
@@ -89,7 +116,7 @@
         }
       ],
       "last_change": null,
-      "last_success": "2026-12-31T09:29:20Z",
+      "last_success": "2026-12-31T12:46:30Z",
       "state": "ok"
     },
     "resources": {
@@ -137,14 +164,14 @@
         }
       ],
       "last_change": "2026-12-25T09:03:31Z",
-      "last_success": "2026-12-31T09:29:20Z",
+      "last_success": "2026-12-31T12:46:30Z",
       "state": "ok"
     },
     "vantara": {
       "digest": "dd445882c11ea33430a73eb9bf37fc9654d280077d68aa08b0e0da223dcb4800",
       "items": [],
       "last_change": null,
-      "last_success": "2026-12-31T09:29:20Z",
+      "last_success": "2026-12-31T12:46:30Z",
       "state": "ok"
     },
     "youtube": {
@@ -227,7 +254,7 @@
         }
       ],
       "last_change": null,
-      "last_success": "2026-12-31T09:29:20Z",
+      "last_success": "2026-12-31T12:46:30Z",
       "state": "ok"
     }
   }
