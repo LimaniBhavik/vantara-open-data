@@ -354,3 +354,34 @@ class ObservatoryTest(unittest.TestCase):
                 row=profiles[r['series_id']][3][r['year']]
                 self.assertEqual(row[:3],[int(r['closing']),r['source_id'],r['page']])
                 self.assertTrue(reports[row[1]].startswith('https://'))
+
+    def test_evidence_release(self):
+        import io, zipfile
+        downloads=ROOT/'dist/downloads'
+        with zipfile.ZipFile(downloads/'evidence-v4.1.zip') as z:
+            self.assertEqual(len(z.namelist()),48)
+            self.assertEqual(len(set(z.namelist())),48)
+            with zipfile.ZipFile(downloads/'portal-v4.0.zip') as prior:
+                for name in prior.namelist():
+                    self.assertEqual(z.read(name),prior.read(name))
+            def read(name):
+                return list(csv.DictReader(io.StringIO(z.read(name+'.csv').decode())))
+            inventory={r['record_id']:r for r in read('species_year')}
+            rows=read('inventory_evidence')
+            self.assertEqual(len(rows),1381)
+            self.assertEqual(set(inventory),{r['record_id'] for r in rows})
+            self.assertEqual(len({(r['series_id'],r['year']) for r in rows}),1381)
+            self.assertEqual(Counter(r['comparison_status'] for r in rows),{'unpaired':973,'equal':405,'different':3})
+            self.assertEqual(sum(r['movement_detail']=='review' for r in rows),2)
+            self.assertEqual(sum(bool(r['flags']) for r in rows),28)
+            self.assertEqual(sum(bool(r['opening']) for r in rows),881)
+            for r in rows:
+                previous=inventory[r['record_id']]
+                for f in ['series_id','year','source_id','page','locator','closing']:
+                    self.assertEqual(r[f],previous[f])
+                self.assertEqual(sum(int(r['closing_'+s]) for s in ('male','female','unsexed')),int(r['closing']))
+                if r['opening']:
+                    self.assertEqual(int(r['opening'])+int(r['births'])+int(r['acquisitions'])-int(r['disposals'])-int(r['deaths']),int(r['closing']))
+                if r['comparison_closing']:
+                    self.assertEqual(r['comparison_status']=='equal',r['closing']==r['comparison_closing'])
+                    self.assertTrue(r['comparison_url'] and r['comparison_page'] and r['comparison_locator'])

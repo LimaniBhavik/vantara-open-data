@@ -380,7 +380,10 @@ def outputs(preview=False):
     prior={**workspace,**extras,**additions}
     result['search-index.json'],result['portal.json'],new=portal(SITE,prior,result['search-index.json'])
     result['downloads/portal-v4.0.zip']=archive({**prior,**new},date(2027,1,1))
-    for asset in ('portal.js','portal.css'):
+    from verification41 import evidence
+    result['evidence.json'],checks=evidence(SITE,prior)
+    result['downloads/evidence-v4.1.zip']=archive({**prior,**new,**checks},date(2027,1,1))
+    for asset in ('portal.js','portal.css','evidence.html','evidence.css','evidence.js'):
         result[asset]=(SITE/asset).read_bytes()
     return result
 

@@ -25,11 +25,11 @@
   <main id="main">
     <section class="field-intro wrap" aria-labelledby="hero-title">
       <div>
-        <div class="eyebrow">JAMNAGAR, INDIA　 /　 V4.0</div>
+        <div class="eyebrow">JAMNAGAR, INDIA　 /　 V4.1</div>
         <h1 id="hero-title">Global Wildlife<br><em>Data Portal</em></h1>
         <p class="lead">Explore five years of GZRRC inventories, trace rescue evidence and compare worldwide observation records.</p>
         <form id="find40" role="search"><input type="search" id="term40" aria-label="Search all records" placeholder="Species, country, paper or dataset"><button>Search</button></form>
-        <div class="quick40"><a href="#journey">887 species profiles ↓</a><a href="#desk">My dashboard</a><a href="#release40">Download data</a></div>
+        <div class="quick40"><a href="#journey">887 species profiles ↓</a><a href="#desk">My dashboard</a><a href="/evidence.html">Evidence and Corrections</a></div>
       </div>
       $PHOTO
     </section>
@@ -47,7 +47,7 @@
         <h2>Follow a species through the reports</h2>
         <div class="actions40"><select id="pick40" aria-label="Species"></select><button id="pin40"></button></div>
         <div id="bars40"></div><div id="note40" aria-live="polite"></div>
-        <div class="quick40"><a id="profile40">Species profile ↗</a><a href="#stories">More stories ↓</a></div>
+        <div class="quick40"><a id="audit41">Evidence and Corrections</a><a id="profile40">Species profile ↗</a><a href="#stories">More stories ↓</a></div>
        </section>
        <section id="desk">
         <h2>My dashboard</h2><p>Saved in this browser. Select a species above to add it to your report.</p>
@@ -56,8 +56,8 @@
         <div class="actions40"><button id="report40">Download research report</button><button id="print40">Print / PDF</button></div>
        </section>
       </div>
-      <section id="release40"><h2>Open data · v4.0</h2>
-       <div class="quick40"><a href="/downloads/portal-v4.0.zip" download>ZIP · 46 files ↓</a><a href="https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/36">Kaggle ↗</a><a href="/developers.html">Developer platform</a><a href="/quality.html">Data quality</a><a href="#download">Earlier versions</a></div>
+      <section id="release40"><h2>Open data · v4.1</h2>
+       <div class="quick40"><a href="/downloads/evidence-v4.1.zip" download>ZIP · 48 files ↓</a><a href="https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/37">Kaggle ↗</a><a href="/developers.html">Developer platform</a><a href="/quality.html">Data quality</a><a href="#download">Earlier versions</a></div>
       </section>
     </div>
     <section id="stories" class="wrap field-stories" aria-labelledby="story-title">
@@ -175,7 +175,7 @@
       </div>
       <div class="footer-bottom">
         <p>Feeding and space records credit GZRRC reports, master plans, reporting and published studies in each row. The 2025–26 GZRRC report remains unverified.<br>Study observations v$VERSION · Adapted under <a href="$LICENSE_URL">CC BY 4.0</a> from <i>Frontiers in Veterinary Science</i> (2026)<br>$CREDITS</p>
-        <div><a href="#sources">Acknowledgements</a><a href="https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/36">Kaggle</a><a href="$GITHUB">GitHub</a><a href="$GITHUB/issues/new">Report an error</a></div>
+        <div><a href="#sources">Acknowledgements</a><a href="https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/37">Kaggle</a><a href="$GITHUB">GitHub</a><a href="$GITHUB/issues/new">Report an error</a></div>
       </div>
       <p class="footer-license"><a href="organizations.html">Organisation sources</a> include Vantara, RKTEWT, GZRRC, Reliance Industries, the Press Information Bureau and the Supreme Court of India. Annual records credit <a href="data/v$VERSION/annual_reports.csv">GZRRC and the Central Zoo Authority</a>. We thank <a href="https://doi.org/10.1155/ijz/8311481">Allwin et al.</a>, Vantara, Reliance Foundation, the Centre for Orangutan Protection, Indonesia’s Ministry of Forestry, The Indian Express and The Times of India for the <a href="data/v$VERSION/rescues.csv">rescue</a> and <a href="data/v$VERSION/care.csv">care evidence</a>.</p>
       <p class="footer-license">The map uses <a href="https://www.naturalearthdata.com/">Natural Earth</a> coastlines and <a href="data/v$VERSION/country_labels.csv">country labels</a>. Additional <a href="data/v$VERSION/rescues.csv">case reporting</a> comes from PTI, TASR, Expansión and <a href="https://apnews.com/article/10e16dc6d7854a882b9716805ca1ee70">Associated Press</a>. The <a href="data/v$VERSION/annual_reports.csv">annual source register</a> links to the copy preserved by the Internet Archive.</p>

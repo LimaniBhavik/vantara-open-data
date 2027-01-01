@@ -1,6 +1,7 @@
 // Translate interface strings locally. Preserve source names, code and stored field values.
 ;(() => {
-  const entries = `Global Wildlife|वैश्विक वन्यजीव|વૈશ્વિક વન્યજીવ
+  const entries = `Evidence and Corrections|प्रमाण और सुधार|પુરાવા અને સુધારા
+Global Wildlife|वैश्विक वन्यजीव|વૈશ્વિક વન્યજીવ
 Data Portal|डेटा पोर्टल|ડેટા પોર્ટલ
 Explore five years of GZRRC inventories, trace rescue evidence and compare worldwide observation records.|GZRRC की पाँच साल की सूची, बचाव के स्रोत और वैश्विक अवलोकन देखें।|GZRRCની પાંચ વર્ષની યાદીઓ, બચાવના સ્રોત અને વિશ્વવ્યાપી અવલોકનો જુઓ.
 Species, country, paper or dataset|प्रजाति, देश, शोध या डेटा|પ્રજાતિ, દેશ, સંશોધન અથવા ડેટા
@@ -172,6 +173,10 @@ Global Wildlife Intelligence · v3.1|वैश्विक वन्यजीव
     hub.textContent='Wildlife Knowledge Hub'
     document.querySelector('.crumbs')?.append(' · ',hub)
     if(profile[1]==='species'){
+      const audit=document.createElement('a')
+      audit.href='/evidence?species='+profile[2]
+      audit.textContent='Evidence and Corrections'
+      document.querySelector('.crumbs')?.append(' · ',audit)
       const atlas=document.createElement('a')
       atlas.href='/conservation?s0='+profile[2]+(profile[2]==='panthera-onca'?'&s1=panthera-pardus':'')
       atlas.textContent='Global Conservation Atlas'

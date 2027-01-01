@@ -6,7 +6,11 @@ This independent project makes wildlife records reusable across languages and di
 
 The [portal](https://vantara-open-data.pages.dev/) ties local inventories to the report page behind each row. Global observations, distribution and forecasts remain separate. The [workspace](https://vantara-open-data.pages.dev/discovery) supports comparisons. The [monitor](https://vantara-open-data.pages.dev/observatory) tracks source changes. The v4.0 catalog and inventory coverage table support offline analysis. The archive ends at 2024–25 for inventories.
 
-## Proposed v4.1 · Evidence and corrections
+## v4.1 · Evidence and corrections
+
+[Evidence and Corrections](https://vantara-open-data.pages.dev/evidence) links each published row to its source and prepares an issue for public review. The downloadable inventory_evidence.csv flags 28 rows, including three differences in reported closing counts. [Review the scope and exceptions](site/EVIDENCE.md). The next filing is unverified. Fluent contributor review of translations remains open.
+
+## Continuing evidence review
 
 Start with gaps a reader encounters in a species report. Show which years have a source, which have a recorded zero and which lack an included row. Link corrections to the exact release and source page.
 
@@ -16,6 +20,10 @@ Start with gaps a reader encounters in a species report. Show which years have a
 4. Test one report in English, Hindi and Gujarati against the original document. Require keyboard navigation, accessible tables, legible print and full source links. Review translations with fluent contributors before marking them verified.
 
 Release when all changed rows have locators, duplicate checks pass, previous downloads remain reproducible, and the public ZIP matches Kaggle. If a filing remains unavailable, publish coverage and corrections separately without advancing the inventory year.
+
+## Proposed v4.2 · Care evidence
+
+Build a source-linked comparison of diet, time in care and space. Use the original subject and source ID for each claim. Keep an intake-to-release interval separate from clinical treatment duration and follow-up. Record area units, group size and whether the space was planned or occupied. Avoid inferring per-animal requirements. Show missing fields and uncertainty in reports. Acceptance requires a primary-source locator for each displayed figure, reversible unit conversions and duplicate checks by subject, source and time period.
 
 ## Later priorities
 

@@ -1,0 +1,13 @@
+header a{color:#d7f4ae}
+#years button{flex:1 1 7rem}
+#years button:disabled{background:#eee;color:#656565;cursor:default}
+#row article,#preview{background:#edf5ed;border-radius:1em;padding:1em;margin:1em 0}
+#row .warning{background:#fff2d6;border-left:5px solid #bf6a16}
+#row strong{display:block;font:1.6rem Georgia,serif;margin:.3em 0}
+#coverage{margin-top:1em}
+#profile,#issue{display:inline-block;margin-top:1em;font-weight:bold}
+textarea,pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{max-width:100%;border:1px solid #7b938c;border-radius:.7em;padding:.6em;color:inherit}
+#draft button{background:#103d33;color:white}
+#query{min-width:0}
+.tools label{flex:1 1 16em;min-width:0}

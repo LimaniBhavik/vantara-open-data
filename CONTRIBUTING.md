@@ -1,5 +1,7 @@
 # Contribute a correction or feature
 
+For inventory records, [find the source page and prepare an issue](https://vantara-open-data.pages.dev/evidence). The preview is local. Opening GitHub sends the draft to GitHub in the URL. Review it there before submitting. Omit personal information and sensitive animal locations.
+
 Open a GitHub issue with the affected release, record IDs, original URL, page or table, current value, suggested value, unit and reason. Include competing sources and note whether records may overlap. For images include the exact taxon, credit, licence URL and identification evidence. A photograph of a species cannot identify a particular rescued animal. Follow [governance](GOVERNANCE.md).
 
 ## Local development

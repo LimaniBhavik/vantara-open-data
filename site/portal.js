@@ -62,6 +62,7 @@
     }
    }
    bars.children[years.indexOf(Object.keys(records).sort().at(-1))].click()
+   el('audit41').href='/evidence?species='+k
    el('profile40').href='/species/'+k
    el('pin40').textContent=pins.has(k)?t('Remove','हटाएँ','દૂર કરો'):t('+ Add to dashboard','+ डैशबोर्ड में जोड़ें','+ ડેશબોર્ડમાં ઉમેરો')
   }
@@ -92,7 +93,7 @@
    persist();draw()
   }
   el('report40').onclick=()=>{
-   const lines=['Vantara Open Data · GZRRC · v4.0','https://vantara-open-data.pages.dev/#desk',
+   const lines=['Vantara Open Data · GZRRC · v4.1','https://vantara-open-data.pages.dev/#desk',
     'Inventory closing counts. Missing rows are unknown. Coverage varies by year. See annual_reports.csv and species_year.csv.']
    for(const card of el('cards40').children){
     lines.push('',card.firstChild.textContent,card.firstChild.href)
