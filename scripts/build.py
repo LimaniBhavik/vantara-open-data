@@ -376,6 +376,12 @@ def outputs(preview=False):
     from observatory import monitoring
     result['monitoring.json'], additions = monitoring(SITE,research)
     result['downloads/monitoring-v3.9.zip'] = archive({**workspace,**extras,**additions},date(2027,1,1))
+    from portal import portal
+    prior={**workspace,**extras,**additions}
+    result['search-index.json'],result['portal.json'],new=portal(SITE,prior,result['search-index.json'])
+    result['downloads/portal-v4.0.zip']=archive({**prior,**new},date(2027,1,1))
+    for asset in ('portal.js','portal.css'):
+        result[asset]=(SITE/asset).read_bytes()
     return result
 
 

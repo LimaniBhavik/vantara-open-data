@@ -301,7 +301,7 @@ if(root){
 if(!reduced){
  const once=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
   if(!isIntersecting)return
-  const offset=(seed%5-2)*5
+  const offset=innerWidth<600?0:(seed%5-2)*5
   const initial=target.matches('article')?'translateY(10px)':('translate('+offset+'px,'+(8+seed%13)+'px)')
   target.animate([{opacity:.48,transform:initial},{opacity:1,transform:'none'}],{duration:340+seed%210,easing:'ease-out'})
   target.querySelectorAll('progress').forEach(el=>el.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:680}))

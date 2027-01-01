@@ -1,0 +1,34 @@
+body #hero-title{font-size:clamp(2.4rem,5.3vw,5.4rem);line-height:1.06;letter-spacing:-.045em}
+body .field-photo{border-radius:24px 100px 24px 24px}
+body .field-photo img{aspect-ratio:1.25}
+body .field-intro{padding-block:3vw}
+#find40,.actions40,.quick40{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin:1.2rem 0}
+#find40{background:white;border:1px solid #517869;padding:.4rem;border-radius:1rem}
+#find40 input{flex:1;min-width:8rem;border:none;font:inherit;padding:.65rem;color:#143b30}
+#portal40 button,#find40 button,#portal40 select,.lookup select{padding:.75rem 1rem;font:600 1rem system-ui;border:1px solid #337361;border-radius:.75rem;background:white;color:#154f42;max-width:100%;cursor:pointer;min-height:46px}
+#find40 button,#portal40 button:hover,#portal40 #report40{background:#104a39;color:white}
+#portal40 button:disabled{opacity:.55;cursor:default}
+.quick40 a,.actions40 a,#portal40 article a,#note40 a{color:#07604b;text-decoration:underline;text-underline-offset:.23em}
+.quick40{gap:1rem 1.5rem}
+.routes40,#cards40{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:1rem}
+.routes40 a,#cards40 article{display:grid;gap:.7rem;padding:1.3rem;border-radius:18px;background:#103d33;color:white;align-content:space-between;overflow-wrap:anywhere}
+.routes40 a:hover{background:#1b5949}
+.routes40 strong{font:1.6rem Georgia,serif}
+.routes40 small,.routes40 span{color:#ceebaa}
+#portal40 section{padding:clamp(18px,3vw,46px);margin:2rem 0;background:#ecf3eb;border-radius:24px;scroll-margin-top:1rem}
+#portal40 h2{font-size:clamp(1.75rem,3.3vw,3rem);margin:.4em 0}
+#portal40 #desk{background:#f5efdf}
+#cards40{max-height:34rem;overflow:auto;padding:.4rem}
+#cards40 article{background:white;color:#153c31}
+#portal40 #bars40 button{width:100%;margin:.2rem 0;display:grid;grid-template-columns:5rem 1fr auto;gap:.5rem;align-items:center;text-align:left}
+#bars40 button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #cf872d}
+#bars40 i{display:block;height:1rem;border-radius:.3rem;background:#61b48c}
+.lookup select{margin:.5rem 0}
+@media(max-width:640px){body .field-intro{padding-block:1.5rem}.routes40{grid-template-columns:repeat(2,1fr)}.routes40 a{padding:.85rem}.routes40 strong{font-size:1.18rem}.routes40 small{font-size:.68rem}#find40 input{width:100%}#portal40 #bars40 button{padding:.55rem}}
+@media print{body.print40>*:not(main),body.print40 main>*:not(#portal40),body.print40 #portal40>*:not(#ready40),body.print40 #journey,body.print40 #desk>:not(#cards40):not(h2),body.print40 #cards40 button{display:none!important}body.print40 #cards40{display:block;max-height:none;overflow:visible}#cards40 article{break-inside:avoid}}
+@media print{body.print40 #desk h2:before{content:"Vantara Open Data · GZRRC · v4.0 — "}body.print40 #cards40:before{content:"Inventory closing counts. Missing rows are unknown. Coverage varies by year."}body.print40 #cards40 a[href^="https"]:after{content:" " attr(href);font-size:10pt;overflow-wrap:anywhere}}
+body #hero-title{width:100%;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:400px){body #hero-title{font-size:2rem;letter-spacing:-.03em}.field-intro>div{width:100%;box-sizing:border-box}}
+#portal40 .routes40 a{text-decoration:none}
+#portal40 .routes40 a:hover strong,#portal40 .routes40 a:focus-visible strong{text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:440px){#find40 input{font-size:1rem}#find40 input::placeholder{color:transparent}#find40:has(input:placeholder-shown){position:relative}#find40:has(input:placeholder-shown):not(:focus-within):before{position:absolute;left:1rem;content:"GZRRC, India…";color:#52645c;pointer-events:none}}

@@ -1,5 +1,9 @@
 # Vantara Open Data
 
+[Global Wildlife Data Portal v4.0](https://vantara-open-data.pages.dev/) · [46-file archive](https://vantara-open-data.pages.dev/downloads/portal-v4.0.zip) · [Kaggle version 36](https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/36) · [Global Project Roadmap](ROADMAP.md)
+
+Search by regional name, country, paper or field. Compare the years available for each inventory label. Build a dashboard and download a cited research report. [Data guide](site/PORTAL.md)
+
 [Global Wildlife Monitoring v3.9](https://vantara-open-data.pages.dev/observatory) · [43-file archive](https://vantara-open-data.pages.dev/downloads/monitoring-v3.9.zip) · [Kaggle version 35](https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/35)
 
 Compare 19 historical country maps and 2,582 two-year backtests. Follow conservation sources, review changes and save species locally. [Methods and limitations](site/MONITORING.md)

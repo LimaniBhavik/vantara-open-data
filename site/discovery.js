@@ -6,6 +6,11 @@
   dialog.innerHTML = '<form method="dialog"><button>Close ×</button><h2 id="lookup-title">Search all records</h2></form><input aria-label="Search all records" type="search" placeholder="Name, case ID, country or publisher" autofocus><div role="status"></div><div class="hits"></div><div class="audit-pager"><button>Previous</button><button>Next</button></div>'
   document.body.append(dialog)
   const query = dialog.querySelector('input')
+  const group=document.createElement('select')
+  group.setAttribute('aria-label','Record type')
+  group.add(new Option('All records',''))
+  query.after(group)
+  group.onchange=search
   const hits = dialog.querySelector('.hits')
   const status = dialog.querySelector('[role=status]')
   const clean = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
@@ -47,7 +52,7 @@
   let index
   function search(){
     const terms=clean(query.value).trim().split(/\s+/)
-    if(index) show(index.filter(item=>terms.every(t=>item.text.includes(t))).map(item=>item.row))
+    if(index) show(index.filter(item=>(!group.value||group.value===item.row[0])&&terms.every(t=>item.text.includes(t))).map(item=>item.row))
   }
   query.oninput=search
   dialog.addEventListener("keydown",event=>{
@@ -63,6 +68,7 @@
         const response=await fetch('/search-index.json')
         if(!response.ok) throw Error()
         index=(await response.json()).map(row=>({row,text:clean(row.slice(0,3).join(' '))}))
+        for(const type of [...new Set(index.map(i=>i.row[0]))].sort())group.add(new Option(type,type))
       } catch {
         status.textContent='Search unavailable. Close and reopen to retry.'
         return

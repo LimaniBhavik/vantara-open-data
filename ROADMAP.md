@@ -1,12 +1,38 @@
-# Vantara Open Data roadmap
+# Vantara Open Data — Global Project Roadmap
 
 This independent project makes wildlife records reusable across languages and disciplines. It preserves the difference between a reported inventory, an individual animal and a biological taxon.
+
+## v4.0 · Global Wildlife Data Portal
+
+The [portal](https://vantara-open-data.pages.dev/) ties local inventories to the report page behind each row. Global observations, distribution and forecasts remain separate. The [workspace](https://vantara-open-data.pages.dev/discovery) supports comparisons. The [monitor](https://vantara-open-data.pages.dev/observatory) tracks source changes. The v4.0 catalog and inventory coverage table support offline analysis. The archive ends at 2024–25 for inventories.
+
+## Proposed v4.1 · Evidence and corrections
+
+Start with gaps a reader encounters in a species report. Show which years have a source, which have a recorded zero and which lack an included row. Link corrections to the exact release and source page.
+
+1. Check Vantara, GZRRC and CZA for 2025–26. Record retrieval date, reuse status, edition and file digest. Keep unreviewed files out of published counts.
+2. Cross-check report rows against the CZA inventory by reporting period and institution. Review synonyms, repeated labels, opening balances and discrepancies manually. Publish an exception log with reasons. Never infer missing counts.
+3. Add a correction form that prepares a GitHub issue for the contributor to review. Include record ID, original source, locator and expected change. Exclude personal information and sensitive animal locations.
+4. Test one report in English, Hindi and Gujarati against the original document. Require keyboard navigation, accessible tables, legible print and full source links. Review translations with fluent contributors before marking them verified.
+
+Release when all changed rows have locators, duplicate checks pass, previous downloads remain reproducible, and the public ZIP matches Kaggle. If a filing remains unavailable, publish coverage and corrections separately without advancing the inventory year.
+
+## Later priorities
+
+| Milestone | Reader outcome | Verification |
+| --- | --- | --- |
+| 4.2 · Care evidence | Compare published rehabilitation intervals, food and areas by species | Distinguish duration from elapsed case time, group from individual areas, and historical records from recommendations |
+| 4.3 · Geographic coverage | Explore additional country histories | Reconcile every annual total and separate observations from rescue origins, transfers and returns |
+| 4.4 · Reproducible research | Run a versioned notebook from the downloaded catalog | Rebuild a selected dashboard offline and compare every reported value and source |
+| 4.5 · International participation | Review translations and submit evidence corrections | Publish attribution, licenses, review decisions and accessible language tests |
+
+Track coverage by source-linked rows, unresolved discrepancies and independently reproduced results. Keep the static hosting model and check free service limits before adding infrastructure.
 
 ## Delivered in v1.8
 
 The species master, shared-name review, coverage data, evidence registry and cross-site search establish the basis for comparisons. Review ongoing gaps in [data quality](https://vantara-open-data.pages.dev/quality).
 
-## Proposed milestones
+## Original milestones
 
 | Version | Outcome | Acceptance check |
 | --- | --- | --- |

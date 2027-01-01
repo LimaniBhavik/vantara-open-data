@@ -324,3 +324,33 @@ class ObservatoryTest(unittest.TestCase):
                 self.assertEqual(int(r['actual_records']),actual)
                 self.assertEqual(int(r['absolute_error']),abs(pred-actual))
                 self.assertEqual(int(r['persistence_error']),abs(train[-1]-actual))
+
+    def test_portal_release(self):
+        import zipfile, io
+        downloads = ROOT/'dist/downloads'
+        profiles,reports=json.loads((ROOT/'dist/portal.json').read_text())
+        with zipfile.ZipFile(downloads/'portal-v4.0.zip') as z:
+            self.assertEqual(len(set(z.namelist())),46)
+            with zipfile.ZipFile(downloads/'monitoring-v3.9.zip') as old:
+                for name in old.namelist():
+                    self.assertEqual(old.read(name),z.read(name))
+            def read(name):
+                return list(csv.DictReader(io.StringIO(z.read(name).decode('utf-8-sig'))))
+            catalog=read('table_catalog.csv')
+            self.assertEqual(len(catalog),34)
+            for r in catalog:
+                table=read(r['filename'])
+                self.assertEqual(len(table),int(r['row_count']))
+                self.assertEqual(list(table[0]),r['fields'].split(' | '))
+                self.assertEqual(len(table),len({tuple(row.values()) for row in table}))
+            coverage=read('inventory_coverage.csv')
+            self.assertEqual(len(coverage),887)
+            self.assertEqual({r['series_id'] for r in coverage},set(profiles))
+            for r in coverage:
+                years=profiles[r['series_id']][3]
+                self.assertEqual(sorted(years),r['report_years'].split(' | '))
+                self.assertEqual(len(years),int(r['years_present']))
+            for r in read('species_year.csv'):
+                row=profiles[r['series_id']][3][r['year']]
+                self.assertEqual(row[:3],[int(r['closing']),r['source_id'],r['page']])
+                self.assertTrue(reports[row[1]].startswith('https://'))

@@ -1,6 +1,25 @@
 // Translate interface strings locally. Preserve source names, code and stored field values.
 ;(() => {
-  const entries = `Global Wildlife Monitoring|वैश्विक वन्यजीव निगरानी|વૈશ્વિક વન્યજીવ દેખરેખ
+  const entries = `Global Wildlife|वैश्विक वन्यजीव|વૈશ્વિક વન્યજીવ
+Data Portal|डेटा पोर्टल|ડેટા પોર્ટલ
+Explore five years of GZRRC inventories, trace rescue evidence and compare worldwide observation records.|GZRRC की पाँच साल की सूची, बचाव के स्रोत और वैश्विक अवलोकन देखें।|GZRRCની પાંચ વર્ષની યાદીઓ, બચાવના સ્રોત અને વિશ્વવ્યાપી અવલોકનો જુઓ.
+Species, country, paper or dataset|प्रजाति, देश, शोध या डेटा|પ્રજાતિ, દેશ, સંશોધન અથવા ડેટા
+Stories|कहानियाँ|વાર્તાઓ
+My dashboard|मेरा डैशबोर्ड|મારું ડેશબોર્ડ
+Monitoring|निगरानी|દેખરેખ
+Rescue evidence|बचाव के प्रमाण|બચાવના પુરાવા
+Follow a species through the reports|रिपोर्ट में प्रजाति का इतिहास देखें|અહેવાલોમાં પ્રજાતિનો ઇતિહાસ જુઓ
+Saved in this browser. Select a species above to add it to your report.|इस ब्राउज़र में सहेजा गया। रिपोर्ट में जोड़ने के लिए ऊपर प्रजाति चुनें।|આ બ્રાઉઝરમાં સચવાય છે. અહેવાલમાં ઉમેરવા ઉપર પ્રજાતિ પસંદ કરો.
+Report year|रिपोर्ट वर्ष|અહેવાલ વર્ષ
+Import watchlist|निगरानी सूची जोड़ें|દેખરેખ યાદી ઉમેરો
+Download research report|शोध रिपोर्ट डाउनलोड करें|સંશોધન અહેવાલ ડાઉનલોડ કરો
+Print / PDF|प्रिंट / PDF|પ્રિન્ટ / PDF
+All records|सभी रिकॉर्ड|બધી નોંધો
+Record type|रिकॉर्ड का प्रकार|નોંધનો પ્રકાર
+More stories ↓|और कहानियाँ ↓|વધુ વાર્તાઓ ↓
+Species profile ↗|प्रजाति परिचय ↗|પ્રજાતિ પરિચય ↗
+Earlier versions|पुराने संस्करण|અગાઉની આવૃત્તિઓ
+Global Wildlife Monitoring|वैश्विक वन्यजीव निगरानी|વૈશ્વિક વન્યજીવ દેખરેખ
 Wildlife Research Workspace|वन्यजीव शोध कार्यक्षेत्र|વન્યજીવ સંશોધન કાર્યસ્થળ
 Wildlife Research Intelligence|वन्यजीव शोध विश्लेषण|વન્યજીવ સંશોધન વિશ્લેષણ
 Conservation Intelligence|संरक्षण विश्लेषण|સંરક્ષણ વિશ્લેષણ
