@@ -1,5 +1,9 @@
 # Vantara Open Data
 
+[Global Wildlife Monitoring v3.9](https://vantara-open-data.pages.dev/observatory) · [43-file archive](https://vantara-open-data.pages.dev/downloads/monitoring-v3.9.zip) · [Kaggle version 35](https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/35)
+
+Compare 19 historical country maps and 2,582 two-year backtests. Follow conservation sources, review changes and save species locally. [Methods and limitations](site/MONITORING.md)
+
 [Wildlife Data Observatory v3.8](https://vantara-open-data.pages.dev/observatory) · [40-file archive](https://vantara-open-data.pages.dev/downloads/observatory-v3.8.zip) · [Kaggle version 34](https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/34)
 
 Play annual GBIF country maps for eight species, compare reporting trends, review quality alerts and share dashboard settings. [Forecast methods and limitations](site/OBSERVATORY.md) cover 710 worldwide projections. Workspace links include filters and search text. Bookmarks and saved dashboards remain local.

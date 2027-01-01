@@ -14,3 +14,7 @@ summary{cursor:pointer;text-decoration:underline;color:#096353}
 #link{width:100%}
 button:disabled{opacity:.6}
 @media(max-width:550px){#plot{overflow:auto}#plot svg{min-width:480px}.grid{display:block}}
+#history article,#scores article{background:#f1f6ec;border-radius:1rem;padding:1rem;line-height:1.6;overflow-wrap:anywhere}
+#changes{border-left:4px solid #bd761c;padding:.6em 1em;overflow-wrap:anywhere;margin-bottom:1em}
+#watched{max-height:12rem;overflow:auto}
+#watched button{background:#eaf3dd;color:#124d3c}

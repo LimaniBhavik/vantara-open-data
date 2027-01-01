@@ -1,6 +1,17 @@
 'use strict'
 const strings={
- title:'Wildlife Data Observatory|वन्यजीव डेटा वेधशाला|વન્યજીવ ડેટા વેધશાળા',
+ watch:'Watchlist · this browser|निगरानी सूची · इस ब्राउज़र में|દેખરેખ યાદી · આ બ્રાઉઝરમાં',
+ blocked:'Storage unavailable|सहेज नहीं सके|સંગ્રહ ઉપલબ્ધ નથી',
+ changes:'Latest source changes · pending review|स्रोत में बदलाव · समीक्षा बाकी|સ્રોત ફેરફાર · સમીક્ષા બાકી',
+ ack:'Mark changes as read|पढ़ा हुआ चिह्नित करें|વાંચેલ તરીકે ચિહ્નિત કરો',
+ unread:'Unread|अपठित|વાંચ્યા વગરનાં',
+ test:'Forecast backtest|पूर्वानुमान की जाँच|આગાહીની ચકાસણી',
+ how:'Two years ahead, worldwide records. Compare the linear trend with repeating the last training count. Lower mean absolute error is better.|दो वर्ष आगे के वैश्विक रिकॉर्ड। रैखिक रुझान और अंतिम संख्या की तुलना। कम औसत निरपेक्ष त्रुटि बेहतर है।|બે વર્ષ આગળની વૈશ્વિક નોંધો. રેખીય વલણ અને છેલ્લી સંખ્યાની સરખામણી. ઓછી સરેરાશ નિરપેક્ષ ભૂલ વધુ સારી.',
+ mae:'Mean absolute error · trend / repeat|औसत निरपेक्ष त्रुटि · रुझान / दोहराव|સરેરાશ નિરપેક્ષ ભૂલ · વલણ / પુનરાવર્તન',
+ columns:'Year · actual / trend / repeat|वर्ष · वास्तविक / रुझान / दोहराव|વર્ષ · વાસ્તવિક / વલણ / પુનરાવર્તન',
+ timeline:'Conservation timeline|संरक्षण समयरेखा|સંરક્ષણ સમયરેખા',
+ dates:'IUCN event years and provider retrieval dates. Differences between sources may reflect publication delays.|IUCN घटना वर्ष और डेटा प्राप्ति की तिथियाँ। प्रकाशन में देरी से अंतर संभव है।|IUCN ઘટના વર્ષ અને માહિતી મેળવ્યાની તારીખો. પ્રકાશનમાં વિલંબથી તફાવત શક્ય છે.',
+ title:'Global Wildlife Monitoring|वैश्विक वन्यजीव निगरानी|વૈશ્વિક વન્યજીવ દેખરેખ',
  intro:'Play a decade of observation maps, compare reporting patterns and explore an illustrative forecast.|दस वर्षों के अवलोकन मानचित्र चलाएँ, रिपोर्टिंग की तुलना करें और अनुमान देखें।|દસ વર્ષના અવલોકન નકશા ચલાવો, નોંધોની સરખામણી કરો અને અંદાજ જુઓ.',
  workspace:'Workspace|कार्यस्थल|કાર્યસ્થળ',download:'Download data & methods|डेटा और विधियाँ डाउनलोड करें|ડેટા અને પદ્ધતિઓ ડાઉનલોડ કરો',
  templates:'Dashboard templates|डैशबोर्ड टेम्पलेट|ડૅશબોર્ડ નમૂના',cats:'Big cats|बड़ी बिल्लियाँ|મોટી બિલાડીઓ',india:'India focus|भारत|ભારત',desert:'Desert species|रेगिस्तानी जीव|રણની પ્રજાતિઓ',
@@ -54,7 +65,8 @@ async function read(path){
  if(!r.ok)throw Error(path)
  return r.json()
 }
-function start([master,atlas,annual,maps,borders,forecast]){
+function start([master,atlas,annual,maps,borders,forecast,extra,data]){
+ Object.assign(maps,extra)
  const names=new Map(master.map(r=>[r.series_id,r.common_name]))
  const ids=Object.keys(annual.rows).sort((a,b)=>names.get(a).localeCompare(names.get(b)))
  const ordered=[...Object.keys(maps),...ids.filter(id=>!maps[id])]
@@ -173,7 +185,75 @@ function start([master,atlas,annual,maps,borders,forecast]){
    el.download='worldwide-observations.csv';el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(href),30000)
   }
  }
+ const watchKey='vod.watch39',seenKey='vod.seen39'
+ function stored(key){
+  try{
+   const data=JSON.parse(localStorage.getItem(key))
+   if(Array.isArray(data))return new Set(data)
+  }catch{}
+  return new Set()
+ }
+ const watched=stored(watchKey)
+ function persist(key,set){
+  try{localStorage.setItem(key,JSON.stringify([...set]));$('local').textContent=''}
+  catch{$('local').textContent=t('blocked')}
+ }
+ $('toggle').onclick=()=>{
+  const k=state().species
+  if(watched.has(k))watched.delete(k)
+  else watched.add(k)
+  persist(watchKey,watched);review()
+ }
+ function review(){
+  const s=state()
+  $('toggle').textContent=(watched.has(s.species)?'− ':'+ ')+names.get(s.species)
+  $('watched').replaceChildren()
+  for(const k of watched){
+   if(!ids.includes(k))continue
+   const button=add($('watched'),'button',names.get(k)+(maps[k]?' ●':''))
+   button.onclick=()=>apply({...state(),species:k,country:'',compare:''})
+  }
+  $('scores').replaceChildren();$('history').replaceChildren()
+  for(const k of [s.species,s.compare].filter(Boolean)){
+   const panel=add($('scores'),'article'),timeline=add($('history'),'article')
+   for(const card of [panel,timeline])add(card,'h3',names.get(k))
+   const rows=data.tests[k]||[]
+   if(rows.length){
+    const avg=i=>fmt(Math.round(rows.reduce((a,r)=>a+r[i],0)/rows.length*10)/10)
+    add(panel,'strong',t('mae')+' · '+avg(3)+' / '+avg(5))
+    add(panel,'p',t('columns'))
+    for(const [year,pred,actual,,base] of rows)add(panel,'div',year+' · '+[actual,pred,base].map(fmt).join(' / '))
+   }else add(panel,'p',t('fail'))
+   const events=data.history[k]||[]
+   if(!events.length)add(timeline,'p',t('fail'))
+   for(const [date,provider,prior,code,link] of events){
+    const row=add(timeline,'p')
+    add(row,'a',date+' · '+provider+' ↗',link)
+    add(row,'strong','  '+(prior?prior+' → ':'')+code)
+   }
+  }
+ }
+ function changes(){
+  const box=$('changes'),seen=stored(seenKey)
+  box.replaceChildren()
+  $('ack').disabled=true
+  if(!feed){box.textContent=t('fail');return}
+  const alerts=[]
+  for(const [key,r] of Object.entries(feed.sources)){
+   if(r.last_change)alerts.push([key+' '+r.last_change,key+' · '+r.last_change])
+   if(r.state!=='ok')add(box,'p',key+' · '+r.state)
+  }
+  for(const r of feed.conservation||[]){
+   if(r.state!=='matched')add(box,'p',(watched.has(r.id)?'★ ':'')+(names.get(r.id)||r.id)+' · '+r.state)
+  }
+  const unread=alerts.filter(([id])=>!seen.has(id))
+  add(box,'b',t('unread')+' · '+unread.length)
+  for(const [id,label] of alerts)add(box,'div',(seen.has(id)?'✓ ':'● ')+label)
+  $('ack').disabled=!unread.length
+  $('ack').onclick=()=>{persist(seenKey,new Set(alerts.map(([id])=>id)));changes()}
+ }
  function monitor(){
+  changes()
   const box=$('monitor')
   box.replaceChildren()
   if(!feed){box.textContent=t('monitor')+' · '+t('fail');return}
@@ -184,7 +264,7 @@ function start([master,atlas,annual,maps,borders,forecast]){
  }
  function update(){
   $('link').hidden=true;$('notice').textContent=''
-  frame();chart();monitor()
+  frame();chart();review();monitor()
  }
  $('play').onclick=()=>{
   if(timer){stop();return}
@@ -218,4 +298,4 @@ function start([master,atlas,annual,maps,borders,forecast]){
  $('loading').hidden=true;document.querySelector('article').hidden=false
  read('https://raw.githubusercontent.com/LimaniBhavik/vantara-open-data/main/monitor/latest.json').then(data=>{feed=data;monitor()}).catch(()=>{feed=null;monitor()})
 }
-Promise.all(['/api/v2.8.0/species_master.json','/records33.json','/years34.json','/maps38.json','/borders33.json','/forecasts38.json'].map(read)).then(start).catch(e=>{$('loading').textContent=t('fail');console.error(e)})
+Promise.all(['/api/v2.8.0/species_master.json','/records33.json','/years34.json','/maps38.json','/borders33.json','/forecasts38.json','/maps39.json','/monitoring.json'].map(read)).then(start).catch(e=>{$('loading').textContent=t('fail');console.error(e)})

@@ -285,3 +285,42 @@ class ObservatoryTest(unittest.TestCase):
                 estimate = int(r['projected_records'])
                 self.assertAlmostEqual(estimate,max(0,sum(values)/10+6.5*slope),delta=.501)
                 self.assertTrue(0 <= int(r['lower_95']) <= estimate <= int(r['upper_95']))
+
+    def test_monitoring(self):
+        import zipfile
+        downloads = ROOT/'dist/downloads'
+        annual = json.loads((ROOT/'site/years34.json').read_text())['rows']
+        with zipfile.ZipFile(downloads/'monitoring-v3.9.zip') as z:
+            self.assertEqual(len(z.namelist()),43)
+            self.assertEqual(len(set(z.namelist())),43)
+            with zipfile.ZipFile(downloads/'observatory-v3.8.zip') as previous:
+                for name in previous.namelist():
+                    self.assertEqual(previous.read(name),z.read(name))
+            def read(name):
+                return list(csv.DictReader(z.read(name+'.csv').decode().splitlines()))
+            combined = read('country_year') + read('country_year_extra')
+            self.assertEqual(len(combined),len({(r['series_id'],r['year'],r['country_code']) for r in combined}))
+            totals = Counter()
+            for r in combined:
+                totals[r['series_id'],int(r['year'])] += int(r['observation_records'])
+            species = {k for k,y in totals}
+            self.assertGreaterEqual(len(species),18)
+            for k in species:
+                self.assertEqual([totals[k,y] for y in range(2016,2026)],annual[k])
+            tests = read('backtests')
+            self.assertEqual(len(tests),2582)
+            self.assertEqual(len(tests),len({(r['series_id'],r['target_year']) for r in tests}))
+            for r in tests:
+                values = annual[r['series_id']]
+                target = int(r['target_year'])
+                self.assertEqual(int(r['train_end']),target-2)
+                train = values[:target-2017]
+                n = len(train)
+                self.assertGreaterEqual(sum(x>0 for x in train),5)
+                slope = (n*sum(i*x for i,x in enumerate(train))-sum(range(n))*sum(train))/(n*sum(i*i for i in range(n))-sum(range(n))**2)
+                pred = int(r['projected_records'])
+                self.assertAlmostEqual(pred,max(0,sum(train)/n+(n+3)*slope/2),delta=.501)
+                actual = values[target-2016]
+                self.assertEqual(int(r['actual_records']),actual)
+                self.assertEqual(int(r['absolute_error']),abs(pred-actual))
+                self.assertEqual(int(r['persistence_error']),abs(train[-1]-actual))
