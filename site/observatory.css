@@ -1,0 +1,16 @@
+.grid label{min-width:0}
+#playback[hidden],#link[hidden]{display:none}
+#year{flex:1;min-width:60px;width:auto;accent-color:#126853}
+#stamp{font: bold 1.35em Georgia}
+#plot svg{width:100%;font:15px system-ui;fill:#163830}
+#labels b{display:inline-block;margin-right:1em;color:#00644f}
+#labels b+b{color:#a4450a}
+#countries,#values{max-height:24em;overflow:auto}
+details{margin:1em 0}
+summary{cursor:pointer;text-decoration:underline;color:#096353}
+#estimates article,#monitor{background:#eaf3dd;border-radius:1em;padding:1em}
+#estimates strong{display:block;font:2em Georgia}
+#warnings p{border-left:5px solid #ba650f;padding-left:1em}
+#link{width:100%}
+button:disabled{opacity:.6}
+@media(max-width:550px){#plot{overflow:auto}#plot svg{min-width:480px}.grid{display:block}}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wildlife Data Observatory · Vantara Open Data</title>
+<link rel="stylesheet" href="/global.css"><link rel="stylesheet" href="/conservation.css"><link rel="stylesheet" href="/observatory.css"><script defer src="/observatory.js"></script></head>
+<body><main><nav><a href="/"><img src="/assets/tiger.svg" width="42" height="42" alt=""> Vantara Open Data</a>
+<a href="/discovery" data-i="workspace"></a><a href="/quality" data-i="alerts"></a>
+<select id="lang" aria-label="Language · भाषा · ભાષા"><option value="en">English</option><option value="hi">हिन्दी</option><option value="gu">ગુજરાતી</option></select></nav>
+<header><small>VANTARA OPEN DATA　 /　 3.8</small><h1 data-i="title"></h1><p data-i="intro"></p>
+<a href="/downloads/observatory-v3.8.zip" download data-i="download"></a> · <a href="https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/34">Kaggle ↗</a></header>
+<p id="loading" role="status">Loading… · लोड हो रहा है · લોડ થઈ રહ્યું છે</p>
+<article hidden>
+<section><h2 data-i="templates"></h2>
+<div class="tools" id="templates"></div>
+<div class="grid"><label><span data-i="species"></span><select id="species"></select></label>
+<label><span data-i="compare"></span><select id="compare"></select></label>
+<label><span data-i="style"></span><select id="style"></select></label>
+<label><span data-i="period"></span><select id="period"></select></label></div>
+<div class="tools"><button id="share" data-i="share"></button><button id="save" data-i="save"></button><button id="restore" data-i="restore"></button></div>
+<input id="link" readonly hidden aria-label="URL"><p id="notice" role="status"></p></section>
+<section id="geography"><h2 data-i="map"></h2><p data-i="scope"></p>
+<div id="playback"><div class="ocean"><svg id="map" viewBox="0 0 1800 900" role="img"></svg></div>
+<div id="legend" class="key"></div>
+<div class="tools"><button id="play"></button><input type="range" id="year" min="2016" max="2025" step="1" aria-label="Year"><strong id="stamp"></strong></div>
+<div class="grid"><label><span data-i="country"></span><select id="country"></select></label><label><span data-i="speed"></span><select id="speed"></select></label></div>
+<p id="selection"></p><details><summary data-i="table"></summary><div id="countries"></div></details></div><p id="unmapped" data-i="unmapped"></p></section>
+<section><h2 data-i="chart"></h2><p id="labels"></p><div id="plot"></div>
+<details><summary data-i="table"></summary><div id="values"></div></details>
+<button id="export" data-i="export"></button></section>
+<section><h2 data-i="forecast"></h2><p data-i="method"></p><div id="estimates" class="grid"></div></section>
+<section><h2 data-i="alerts"></h2><div id="warnings" role="status"></div><div id="monitor"></div></section>
+</article>
+<footer><a href="/quality">GZRRC / CZA</a> · <a href="https://www.gbif.org/">GBIF</a> · <a href="https://www.naturalearthdata.com/">Natural Earth 1:110m</a> · <a href="/intelligence" data-i="monitor"></a></footer></main></body></html>

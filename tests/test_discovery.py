@@ -251,3 +251,37 @@ class WorkspaceTest(unittest.TestCase):
                 self.assertEqual(int(row['total']),sum(values))
                 self.assertEqual(float(row['median']),statistics.median(values))
                 self.assertAlmostEqual(float(row['annual_slope']),statistics.linear_regression(range(10),values).slope,places=5)
+
+
+class ObservatoryTest(unittest.TestCase):
+    def test_country_totals_and_projection(self):
+        import zipfile
+        downloads = ROOT/'dist/downloads'
+        with zipfile.ZipFile(downloads/'observatory-v3.8.zip') as archive:
+            self.assertEqual(len(set(archive.namelist())), 40)
+            self.assertEqual(len(archive.namelist()), 40)
+            with zipfile.ZipFile(downloads/'workspace-v3.7.zip') as old:
+                for name in old.namelist():
+                    self.assertEqual(old.read(name), archive.read(name))
+            def table(name):
+                return list(csv.DictReader(archive.read(name+'.csv').decode().splitlines()))
+            annual = json.loads((ROOT/'site/years34.json').read_text())['rows']
+            country = table('country_year')
+            self.assertEqual(len(country), len({(r['series_id'],r['year'],r['country_code']) for r in country}))
+            totals = Counter()
+            for r in country:
+                totals[r['series_id'],int(r['year'])] += int(r['observation_records'])
+            mapped = {k for k,y in totals}
+            self.assertEqual(len(mapped), 8)
+            for k in mapped:
+                self.assertEqual([totals[k,y] for y in range(2016,2026)], annual[k])
+            forecasts = table('observation_forecasts')
+            self.assertEqual(len(forecasts),710)
+            self.assertEqual(len({r['series_id'] for r in forecasts}),710)
+            for r in forecasts:
+                values = annual[r['series_id']]
+                self.assertGreaterEqual(sum(x>0 for x in values),5)
+                slope = sum((2*i-9)*x for i,x in enumerate(values))/165
+                estimate = int(r['projected_records'])
+                self.assertAlmostEqual(estimate,max(0,sum(values)/10+6.5*slope),delta=.501)
+                self.assertTrue(0 <= int(r['lower_95']) <= estimate <= int(r['upper_95']))

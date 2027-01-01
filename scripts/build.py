@@ -314,7 +314,7 @@ def outputs(preview=False):
         if key.endswith('.html'):
             from discovery import enhance
             result[key]=enhance(key,result[key]).replace(b'</nav>',menu+b'</nav>',1)
-    for asset in ('discovery.html','network.css','network.js','research.html','research.css','research.js','events35.json','intelligence.html','intelligence.css','intelligence.js','aliases34.json','years34.json','conservation.html','conservation.js','conservation.css','records33.json','borders33.json','hub.html','hub.js','hub.css','knowledge.json','languages.js','global.html','global.js','global.css','quality.js','developers.js','library.js','care.js','studio.js','atlas.js','atlas.css','discovery.js','discovery.css'):
+    for asset in ('observatory.html','observatory.js','observatory.css','maps38.json','discovery.html','network.css','network.js','research.html','research.css','research.js','events35.json','intelligence.html','intelligence.css','intelligence.js','aliases34.json','years34.json','conservation.html','conservation.js','conservation.css','records33.json','borders33.json','hub.html','hub.js','hub.css','knowledge.json','languages.js','global.html','global.js','global.css','quality.js','developers.js','library.js','care.js','studio.js','atlas.js','atlas.css','discovery.js','discovery.css'):
         result[asset]=(SITE/asset).read_bytes()
     for name in STATIC:
         path = SITE / name
@@ -365,10 +365,14 @@ def outputs(preview=False):
     result['network.json'], discovery = network(SITE)
     result['downloads/discovery-v3.6.zip'] = archive({**research, **discovery}, date(2026,12,31))
     from workspace import statistics_table
-    result['downloads/workspace-v3.7.zip'] = archive({
+    workspace = {
         **research, **discovery, 'observation_statistics.csv': statistics_table(SITE),
         'WORKSPACE.md': (SITE/'WORKSPACE.md').read_bytes()
-    }, date(2027,1,1))
+    }
+    result['downloads/workspace-v3.7.zip'] = archive(workspace, date(2027,1,1))
+    from observatory import observatory
+    result['forecasts38.json'], extras = observatory(SITE)
+    result['downloads/observatory-v3.8.zip'] = archive({**workspace,**extras},date(2027,1,1))
     return result
 
 

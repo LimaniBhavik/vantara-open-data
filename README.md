@@ -1,5 +1,9 @@
 # Vantara Open Data
 
+[Wildlife Data Observatory v3.8](https://vantara-open-data.pages.dev/observatory) · [40-file archive](https://vantara-open-data.pages.dev/downloads/observatory-v3.8.zip) · [Kaggle version 34](https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/34)
+
+Play annual GBIF country maps for eight species, compare reporting trends, review quality alerts and share dashboard settings. [Forecast methods and limitations](site/OBSERVATORY.md) cover 710 worldwide projections. Workspace links include filters and search text. Bookmarks and saved dashboards remain local.
+
 [Wildlife Research Workspace v3.7](https://vantara-open-data.pages.dev/discovery) · [37-file archive](https://vantara-open-data.pages.dev/downloads/workspace-v3.7.zip) · [Kaggle version 33](https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/33)
 
 Drag panel handles or reorder the labels under Customize. Arrow controls support keyboard and touch. Save a named dashboard to retain its layout, zoom, selections and filters. Bookmarks stay in this browser. Print the visible dashboard to PDF using the browser print dialog. [Statistics methods](site/WORKSPACE.md) describe the yearly observation measures.

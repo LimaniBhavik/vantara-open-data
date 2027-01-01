@@ -16,6 +16,7 @@ const strings={
  relation:'Network links|नेटवर्क संबंध|નેટવર્ક જોડાણ',reset:'Reset filters|फ़िल्टर हटाएँ|ફિલ્ટર દૂર કરો',csv:'Export results · CSV|परिणाम डाउनलोड · CSV|પરિણામ ડાઉનલોડ · CSV',
  custom:'Customize and save on this browser|इस ब्राउज़र में डैशबोर्ड बनाएँ और सहेजें|આ બ્રાઉઝરમાં ડૅશબોર્ડ ગોઠવો અને સાચવો',
  name:'Dashboard name|डैशबोर्ड नाम|ડૅશબોર્ડનું નામ',boards:'Saved dashboards|सहेजे डैशबोर्ड|સાચવેલાં ડૅશબોર્ડ',
+ shareBoard:'Share layout and filters including search|खोज सहित लेआउट और फ़िल्टर साझा करें|શોધ સહિત લેઆઉટ અને ફિલ્ટર શેર કરો',
  save:'Save|सहेजें|સાચવો',load:'Open|खोलें|ખોલો',delete:'Remove|हटाएँ|દૂર કરો',done:'Saved|सहेजा गया|સાચવ્યું',blocked:'Cannot save in this browser|ब्राउज़र में सहेज नहीं सकते|બ્રાઉઝરમાં સાચવી શકાતું નથી',
  method:'Green links join species in the same genus. Gold links require at least three shared countries and at least half the combined country list. These are data relationships, not evidence of interaction. Select a neighbor to re-center.|हरे संबंध समान वंश के हैं। सुनहरे संबंधों में कम से कम तीन साझा देश और संयुक्त सूची के कम से कम आधे देश साझा हैं। ये जीवों की पारस्परिक क्रिया का प्रमाण नहीं हैं। केंद्र बदलने के लिए प्रजाति चुनें।|લીલી કડીઓ એક જ વંશની છે. સોનેરી કડીઓમાં ઓછામાં ઓછા ત્રણ અને સંયુક્ત યાદીના ઓછામાં ઓછા અડધા દેશો સામાન્ય છે. આ જીવની પરસ્પર ક્રિયાનો પુરાવો નથી. કેન્દ્ર બદલવા પ્રજાતિ પસંદ કરો.',
  focus:'Focus species|केंद्र प्रजाति|કેન્દ્ર પ્રજાતિ',expand:'Clear filters around this species|इस प्रजाति के फ़िल्टर हटाएँ|આ પ્રજાતિ માટે ફિલ્ટર દૂર કરો',
@@ -393,6 +394,32 @@ function start([master,atlas,prior,aliases,annual,edges]){
  $('clear').onclick=()=>apply({focus})
  $('lang').onchange=()=>{lang=$('lang').value;url.searchParams.set('lang',lang);history.replaceState(null,'',url);render()}
  render()
+ $('shareBoard').onclick=()=>{
+  const link=new URL('/discovery',location.origin)
+  link.searchParams.set('lang',lang)
+  link.hash='board='+encodeURIComponent(JSON.stringify(state()))
+  const field=$('boardLink')
+  field.hidden=false;field.value=link.href;field.select()
+  navigator.clipboard?.writeText(link.href).catch(()=>{})
+ }
+ function openBoard(){
+  if(!location.hash.startsWith('#board='))return
+  try{
+   const s=JSON.parse(decodeURIComponent(location.hash.slice(7)))
+   if(!byId.has(s.focus)||(s.second&&!byId.has(s.second))||![1,1.5,2,2.5,3,3.5,4].includes(s.zoom))return
+   for(const list of [s.order,s.panels]){
+    if(!Array.isArray(list)||list.length>panels.length||!list.every(k=>panels.includes(k)))return
+   }
+   for(const k of filters){
+    const value=s.filters[k]
+    if(typeof value!=='string'||($(k).options&&![...$(k).options].some(o=>o.value===value)))return
+   }
+   if(!/^\d*$/.test(s.filters.minimum)||s.filters.from>s.filters.to)return
+   apply(s)
+  }catch{$('notice').textContent=t('fail')}
+ }
+ window.addEventListener('hashchange',openBoard)
+ openBoard()
 }
 async function read(path){
  const response=await fetch(path)

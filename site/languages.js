@@ -1,6 +1,7 @@
 // Translate interface strings locally. Preserve source names, code and stored field values.
 ;(() => {
-  const entries = `Wildlife Research Workspace|वन्यजीव शोध कार्यक्षेत्र|વન્યજીવ સંશોધન કાર્યસ્થળ
+  const entries = `Wildlife Data Observatory|वन्यजीव डेटा वेधशाला|વન્યજીવ ડેટા વેધશાળા
+Wildlife Research Workspace|वन्यजीव शोध कार्यक्षेत्र|વન્યજીવ સંશોધન કાર્યસ્થળ
 Wildlife Research Intelligence|वन्यजीव शोध विश्लेषण|વન્યજીવ સંશોધન વિશ્લેષણ
 Conservation Intelligence|संरक्षण विश्लेषण|સંરક્ષણ વિશ્લેષણ
 Global Conservation Atlas|वैश्विक संरक्षण एटलस|વૈશ્વિક સંરક્ષણ એટલસ
