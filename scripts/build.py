@@ -364,6 +364,11 @@ def outputs(preview=False):
     from discovery_network import network
     result['network.json'], discovery = network(SITE)
     result['downloads/discovery-v3.6.zip'] = archive({**research, **discovery}, date(2026,12,31))
+    from workspace import statistics_table
+    result['downloads/workspace-v3.7.zip'] = archive({
+        **research, **discovery, 'observation_statistics.csv': statistics_table(SITE),
+        'WORKSPACE.md': (SITE/'WORKSPACE.md').read_bytes()
+    }, date(2027,1,1))
     return result
 
 

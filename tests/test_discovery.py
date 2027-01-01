@@ -233,3 +233,21 @@ class DiscoveryNetworkTest(unittest.TestCase):
             self.assertEqual(len(nodes),len(atlas))
             self.assertEqual(len({n['gbif_key'] for n in nodes}),len(nodes))
             self.assertEqual(sum(int(n['degree']) for n in nodes),2*len(edges))
+
+
+class WorkspaceTest(unittest.TestCase):
+    def test_statistics(self):
+        import csv,io,statistics,zipfile
+        series=json.loads((ROOT/'site/years34.json').read_text())['rows']
+        with zipfile.ZipFile(ROOT/'dist/downloads/workspace-v3.7.zip') as z, zipfile.ZipFile(ROOT/'dist/downloads/discovery-v3.6.zip') as old:
+            self.assertEqual(len(z.namelist()),37)
+            for k in old.namelist():
+                self.assertEqual(z.read(k),old.read(k))
+            data=list(csv.DictReader(io.StringIO(z.read('observation_statistics.csv').decode())))
+            self.assertEqual(len(data),len(series))
+            self.assertEqual({r['series_id'] for r in data},set(series))
+            for row in data:
+                values=series[row['series_id']]
+                self.assertEqual(int(row['total']),sum(values))
+                self.assertEqual(float(row['median']),statistics.median(values))
+                self.assertAlmostEqual(float(row['annual_slope']),statistics.linear_regression(range(10),values).slope,places=5)

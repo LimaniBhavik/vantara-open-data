@@ -1,14 +1,18 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wildlife Analytics &amp; Discovery · Vantara Open Data</title>
+<title>Wildlife Research Workspace · Vantara Open Data</title>
 <link rel="stylesheet" href="/global.css"><link rel="stylesheet" href="/network.css"><script defer src="/network.js"></script></head>
 <body><main><nav><a href="/"><img src="/assets/tiger.svg" width="42" height="42" alt=""> Vantara Open Data</a>
 <a href="/research#saved" data-i="collections"></a><a href="/intelligence" data-i="dashboard"></a>
 <select id="lang" aria-label="Language · भाषा · ભાષા"><option value="en">English</option><option value="hi">हिन्दी</option><option value="gu">ગુજરાતી</option></select></nav>
-<header><small>VANTARA OPEN DATA　 /　 3.6</small><h1 data-i="title"></h1><p data-i="intro"></p>
-<a href="#network" data-i="graph"></a> · <a href="#results" data-i="list"></a> · <a href="/downloads/discovery-v3.6.zip" download data-i="download"></a></header>
+<header><small>VANTARA OPEN DATA　 /　 3.7</small><h1 data-i="title"></h1><p data-i="intro"></p>
+<a href="#network" data-i="graph"></a> · <a href="#results" data-i="list"></a> · <a href="/downloads/workspace-v3.7.zip" download data-i="download"></a></header>
 <p id="loading" role="status">Loading… · लोड हो रहा है · લોડ થઈ રહ્યું છે</p>
 <article hidden>
+<section id="workspace"><h2 data-i="workspace"></h2>
+<p data-i="help"></p><div class="tools"><button id="star" data-i="star"></button><button id="pdf" data-i="pdf"></button></div>
+<div id="marks"></div><p id="message" role="status"></p></section>
+<div id="report"></div>
 <section><h2 data-i="filters"></h2>
 <div class="filters">
 <label><span data-i="search"></span><input type="search" id="query"></label>
@@ -28,11 +32,14 @@
 <div id="summary" role="status"></div>
 <section id="network"><h2 data-i="graph"></h2><p data-i="method"></p>
 <label><span data-i="focus"></span><select id="focus"></select></label>
-<div id="drawing"></div><p id="edgeCount" role="status"></p>
+<div class="tools"><button id="minus">−</button><button id="zoom">100%</button><button id="plus">+</button></div><div id="drawing"></div><p id="edgeCount" role="status"></p>
 <div id="links"></div><div class="tools"><button id="back" data-i="prev"></button><button id="more" data-i="next"></button><button id="clear" data-i="expand"></button></div></section>
+<section id="stats"><h2 data-i="stats"></h2><p data-i="limits"></p>
+<div class="filters"><label><span data-i="focus"></span><select id="left"></select></label><label><span data-i="compare"></span><select id="right"></select></label></div>
+<div id="statistics" aria-live="polite"></div></section>
 <section id="trend"><h2 data-i="trend"></h2><p data-i="warning"></p><div id="series"></div></section>
 <section id="mix"><h2 data-i="mix"></h2><div id="breakdown"></div></section>
 <section id="results"><h2 data-i="list"></h2><p id="range"></p><div id="cards"></div><div class="tools"><button id="prev" data-i="prev"></button><button id="next" data-i="next"></button></div></section>
 </article>
-<footer><a href="https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/32">Kaggle ↗</a> · <a href="/quality">GZRRC / CZA</a> · <a href="https://www.gbif.org/">GBIF</a> · <a href="https://www.wikidata.org/">Wikidata</a> · <a href="https://www.iucnredlist.org/">IUCN Red List</a></footer>
+<footer><a href="https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/33">Kaggle ↗</a> · <a href="/quality">GZRRC / CZA</a> · <a href="https://www.gbif.org/">GBIF</a> · <a href="https://www.wikidata.org/">Wikidata</a> · <a href="https://www.iucnredlist.org/">IUCN Red List</a></footer>
 </main></body></html>

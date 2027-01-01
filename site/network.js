@@ -1,7 +1,13 @@
 'use strict'
 const strings={
+ workspace:'My workspace|मेरा कार्यक्षेत्र|મારું કાર્યસ્થળ',star:'Bookmark|बुकमार्क|બુકમાર્ક',pdf:'Print / Save PDF|प्रिंट / PDF सहेजें|પ્રિન્ટ / PDF સાચવો',
+ help:'Drag a panel by ⠿ or use the arrows. Save the layout under Customize. Choose a bookmark to clear filters and open its network.|पैनल को ⠿ से खींचें या तीर का उपयोग करें। लेआउट सहेजें। बुकमार्क से फ़िल्टर हटाकर नेटवर्क खोलें।|પેનલને ⠿ વડે ખેંચો અથવા તીર વાપરો. ગોઠવણી સાચવો. બુકમાર્કથી ફિલ્ટર દૂર કરી નેટવર્ક ખોલો.',
+ stats:'Statistical comparison|सांख्यिकीय तुलना|આંકડાકીય સરખામણી',compare:'Compare with|तुलना करें|સરખામણી કરો',
+ limits:'Annual worldwide GBIF records. SD uses all selected years. Slope measures records per year, not population change. A dash means insufficient data.|विश्वव्यापी वार्षिक GBIF रिकॉर्ड। SD में सभी चुने वर्ष शामिल हैं। ढलान रिकॉर्ड का वार्षिक बदलाव है, आबादी का नहीं। डैश यानी अपर्याप्त डेटा।|વિશ્વભરની વાર્ષિક GBIF નોંધો. SDમાં બધા પસંદ કરેલા વર્ષ છે. ઢાળ નોંધોનો વાર્ષિક ફેરફાર છે, વસ્તીનો નહીં. ડૅશ એટલે અપૂરતો ડેટા.',
+ years:'Years|वर्ष|વર્ષ',mean:'Mean|औसत|સરેરાશ',median:'Median|मध्यिका|મધ્યક',sd:'Population SD|मानक विचलन|પ્રમાણિત વિચલન',min:'Minimum|न्यूनतम|લઘુતમ',max:'Maximum|अधिकतम|મહત્તમ',slope:'Slope|ढलान|ઢાળ',
+ range:'Visible panels and current result pages only|केवल दिखाई देने वाले पैनल और पृष्ठ|ફક્ત દેખાતી પેનલ અને પાનાં',up:'Move up|ऊपर|ઉપર',down:'Move down|नीचे|નીચે',
  fraction:'Shared / combined countries|साझा / कुल देश|સામાન્ય / કુલ દેશ',
- title:'Wildlife Analytics & Discovery|वन्यजीव विश्लेषण और खोज|વન્યજીવ વિશ્લેષણ અને શોધ',
+ title:'Wildlife Research Workspace|वन्यजीव शोध कार्यक्षेत्र|વન્યજીવ સંશોધન કાર્યસ્થળ',
  intro:'Find related profiles, explore shared observation countries and build a dashboard for your research.|संबंधित प्रजातियाँ खोजें, अवलोकन के साझा देश देखें और अपना डैशबोर्ड बनाएँ।|સંબંધિત પ્રજાતિઓ શોધો, અવલોકનના સામાન્ય દેશો જુઓ અને તમારું ડૅશબોર્ડ બનાવો.',
  collections:'Research collections|शोध संग्रह|સંશોધન સંગ્રહ',dashboard:'Conservation|संरक्षण|સંરક્ષણ',
  graph:'Species network|प्रजाति नेटवर्क|પ્રજાતિ નેટવર્ક',list:'Matching profiles|मिलती प्रोफ़ाइल|મેળ ખાતી પ્રોફાઇલ',download:'Download data|डेटा डाउनलोड करें|ડેટા ડાઉનલોડ કરો',
@@ -47,7 +53,7 @@ function draw(parent,tag,attrs,text=''){
 }
 const years=Array.from({length:10},(_,i)=>String(2016+i))
 const filters=['query','group','category','country','from','to','minimum','relation']
-const panels=['network','trend','mix','results']
+const panels=['network','stats','trend','mix','results']
 const storage='vantara.dashboards.36'
 function start([master,atlas,prior,aliases,annual,edges]){
  const rows=master.map(p=>{
@@ -61,6 +67,111 @@ function start([master,atlas,prior,aliases,annual,edges]){
  const countries=[...new Set(rows.flatMap(r=>Object.keys(r.info?.counts||{})))]
  let focus=url.searchParams.get('species')||'panthera-pardus',selected=[],links=[],neighbors=[],page=0,offset=0,boards=[]
  try{const b=JSON.parse(localStorage.getItem(storage));if(Array.isArray(b))boards=b.filter(x=>x&&typeof x.name==='string'&&x.filters&&Array.isArray(x.panels))}catch{}
+ const markKey='vantara.bookmarks.37'
+ let marks=[],zoom=1,second='',drag=''
+ try{marks=[...new Set(JSON.parse(localStorage.getItem(markKey)||'[]'))].filter(k=>byId.has(k))}catch{}
+ function bookmarks(){
+  $('marks').replaceChildren()
+  $('star').disabled=!focus
+  $('star').setAttribute('aria-pressed',marks.includes(focus))
+  $('star').textContent=(marks.includes(focus)?'★ ':'☆ ')+t('star')+(focus?' · '+byId.get(focus).p.common_name:'')
+  for(const key of marks){
+   const btn=add($('marks'),'button',byId.get(key).p.common_name)
+   btn.onclick=()=>{apply({focus:key});$('network').scrollIntoView()}
+  }
+ }
+ $('star').onclick=()=>{
+  marks=marks.includes(focus)?marks.filter(k=>k!==focus):[...marks,focus]
+  try{localStorage.setItem(markKey,JSON.stringify(marks))}catch{$('message').textContent=t('blocked')}
+  bookmarks()
+ }
+ function layout(order){
+  const clean=[...new Set([...order.filter(k=>panels.includes(k)),...panels])]
+  panels.splice(0,panels.length,...clean)
+  for(const key of panels){
+   $('results').parentNode.append($(key))
+   $('panels').append($('show-'+key).parentNode)
+  }
+ }
+ function move(key,index){
+  const order=panels.filter(k=>k!==key)
+  order.splice(index,0,key)
+  layout(order)
+  $(key).scrollIntoView({block:'nearest'})
+ }
+ for(const key of panels){
+  const el=$(key),bar=document.createElement('div')
+  el.prepend(bar);bar.className='tools handles'
+  const handle=add(bar,'span','⠿')
+  handle.draggable=true
+  handle.ondragstart=e=>{drag=key;e.dataTransfer.setData('text/plain',key)}
+  handle.ondragend=()=>{drag='';document.querySelectorAll('.drop').forEach(n=>n.classList.remove('drop'))}
+  el.ondragover=e=>{if(drag){e.preventDefault();el.classList.add('drop')}}
+  el.ondragleave=()=>el.classList.remove('drop')
+  el.ondrop=e=>{if(drag){e.preventDefault();move(drag,panels.indexOf(key));el.classList.remove('drop');drag=''}}
+  for(const direction of [-1,1]){
+   const btn=add(bar,'button',direction<0?'↑':'↓')
+   btn.dataset.direction=direction
+   btn.onclick=()=>{
+    const visible=panels.filter(k=>!$(k).hidden)
+    const target=visible[visible.indexOf(key)+direction]
+    if(target){move(key,panels.indexOf(target));btn.focus({preventScroll:true})}
+   }
+  }
+ }
+ function magnify(n){
+  zoom=Math.max(1,Math.min(4,n))
+  $('drawing').dataset.zoom=zoom
+  $('zoom').textContent=zoom*100+'%'
+  $('minus').disabled=zoom===1
+  $('plus').disabled=zoom===4
+  const box=$('drawing')
+  box.scrollLeft=(box.scrollWidth-box.clientWidth)/2
+  box.scrollTop=(box.scrollHeight-box.clientHeight)/2
+ }
+ $('plus').onclick=()=>magnify(zoom+.5)
+ $('minus').onclick=()=>magnify(zoom-.5)
+ $('zoom').onclick=()=>magnify(1)
+ function statistics(){
+  const box=$('statistics')
+  box.replaceChildren()
+  const choices=selected.filter(r=>r.values)
+  if(!choices.some(r=>r.id===second)||second===focus)second=choices.find(r=>r.id!==focus)?.id||''
+  for(const k of ['left','right']){
+   const opts=k==='left'?selected:choices.filter(r=>r.id!==focus)
+   $(k).replaceChildren(...opts.map(r=>new Option(r.p.common_name+' · '+r.p.inventory_name,r.id)))
+   $(k).value=k==='left'?focus:second
+  }
+  if(!focus){box.textContent=t('empty');return}
+  const from=Number($('from').value),to=Number($('to').value)
+  const pair=[byId.get(focus),byId.get(second)]
+  const series=pair.map(r=>{
+   if(!r?.values)return []
+   const data=r.values.slice(from-2016,to-2015)
+   const n=data.length,mid=(n-1)/2,sorted=[...data].sort((a,b)=>a-b)
+   const sum=data.reduce((s,x)=>s+x,0),avg=sum/n
+   return [n,sum,avg,(sorted[Math.floor(mid)]+sorted[Math.ceil(mid)])/2,
+    Math.sqrt(data.reduce((s,x)=>s+(x-avg)**2,0)/n),Math.min(...data),Math.max(...data),
+    n>1?data.reduce((s,x,i)=>s+(i-mid)*x,0)/(n*(n*n-1)/12):null]
+  })
+  const table=add(box,'table')
+  const head=add(add(table,'thead'),'tr')
+  add(head,'th',from+'–'+to)
+  pair.forEach(r=>add(head,'th',r?.p.common_name||'—'))
+  const body=add(table,'tbody')
+  ;['years','records','mean','median','sd','min','max','slope'].forEach((key,i)=>{
+   const tr=add(body,'tr')
+   add(tr,'th',t(key)).scope='row'
+   for(const s of series)add(tr,'td',s[i]==null?'—':s[i].toLocaleString(lang+'-IN',{maximumFractionDigits:2}))
+  })
+ }
+ $('left').onchange=()=>center($('left').value)
+ $('right').onchange=()=>{second=$('right').value;statistics()}
+ $('pdf').onclick=()=>{
+  const summary=filters.map(k=>$(k).selectedOptions?.[0]?.text||$(k).value).filter(Boolean)
+  $('report').textContent=summary.join(' · ')+' · '+t('range')+' · '+location.origin+'/discovery'
+  window.print()
+ }
  function options(key,choices,label){
   const current=$(key).value
   $(key).replaceChildren(...choices.map(c=>new Option(label(c),c)))
@@ -77,9 +188,12 @@ function start([master,atlas,prior,aliases,annual,edges]){
   catch{$('notice').textContent=t('blocked');return false}
  }
  function state(){
-  return {filters:Object.fromEntries(filters.map(k=>[k,$(k).value])),focus,panels:panels.filter(k=>!$(k).hidden)}
+  return {order:[...panels],second,zoom,filters:Object.fromEntries(filters.map(k=>[k,$(k).value])),focus,panels:panels.filter(k=>!$(k).hidden)}
  }
  function apply(s){
+  if(Array.isArray(s.order))layout(s.order)
+  second=s.second||''
+  zoom=Number.isFinite(s.zoom)?s.zoom:1
   const defaults={from:'2016',to:'2025',minimum:'0'}
   for(const k of filters){
    $(k).value=s.filters?.[k]??defaults[k]??''
@@ -118,8 +232,10 @@ function start([master,atlas,prior,aliases,annual,edges]){
   renderGraph()
  }
  function renderGraph(){
+  bookmarks();statistics()
   const box=$('drawing')
-  box.replaceChildren();$('links').replaceChildren()
+  box.replaceChildren()
+  requestAnimationFrame(()=>magnify(zoom));$('links').replaceChildren()
   neighbors=links.filter(e=>e[0]===focus||e[1]===focus).map(e=>({
    target:byId.get(e[0]===focus?e[1]:e[0]),type:e[2]&&e[3]?'both':e[2]?'genus':'overlap',shared:e[4],total:e[5]
   })).sort((a,b)=>(b.shared/(b.total||1))-(a.shared/(a.total||1))||a.target.id.localeCompare(b.target.id))
@@ -233,6 +349,7 @@ function start([master,atlas,prior,aliases,annual,edges]){
   document.documentElement.lang=lang;document.title=t('title')+' · Vantara Open Data'
   try{localStorage.setItem('vod-lang',lang)}catch{}
   $('lang').value=lang
+  document.querySelectorAll('[data-direction]').forEach(btn=>btn.setAttribute('aria-label',t(btn.dataset.direction==='-1'?'up':'down')))
   document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i))
   const region=new Intl.DisplayNames([lang],{type:'region'})
   options('country',['',...countries.sort((a,b)=>region.of(a).localeCompare(region.of(b),lang))],k=>k?region.of(k):t('all'))
@@ -242,8 +359,20 @@ function start([master,atlas,prior,aliases,annual,edges]){
   $('panels').replaceChildren()
   for(const k of panels){
    const label=add($('panels'),'label'),check=add(label,'input')
+   label.draggable=true
+   label.ondragstart=e=>{drag=k;e.dataTransfer.setData('text/plain',k)}
+   label.ondragend=()=>{drag=''}
+   label.ondragover=e=>{if(drag)e.preventDefault()}
+   label.ondrop=e=>{
+    if(!drag)return
+    e.preventDefault()
+    const order=panels.filter(key=>key!==drag)
+    order.splice(panels.indexOf(k),0,drag)
+    layout(order)
+    drag=''
+   }
    check.type='checkbox';check.id='show-'+k;check.checked=!$(k).hidden
-   label.append(' '+t(k==='network'?'graph':k==='results'?'list':k))
+   label.append(' ⠿ '+t(k==='network'?'graph':k==='results'?'list':k))
    check.onchange=()=>{$(k).hidden=!check.checked}
   }
   boardList();update()

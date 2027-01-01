@@ -1,5 +1,9 @@
 # Vantara Open Data
 
+[Wildlife Research Workspace v3.7](https://vantara-open-data.pages.dev/discovery) · [37-file archive](https://vantara-open-data.pages.dev/downloads/workspace-v3.7.zip) · [Kaggle version 33](https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/33)
+
+Drag panel handles or reorder the labels under Customize. Arrow controls support keyboard and touch. Save a named dashboard to retain its layout, zoom, selections and filters. Bookmarks stay in this browser. Print the visible dashboard to PDF using the browser print dialog. [Statistics methods](site/WORKSPACE.md) describe the yearly observation measures.
+
 [Wildlife Analytics & Discovery v3.6](https://vantara-open-data.pages.dev/discovery) · [All 35 files](https://vantara-open-data.pages.dev/downloads/discovery-v3.6.zip) · [Kaggle version 32](https://www.kaggle.com/datasets/bhaviklimani/vantara-gzrrc-tiger-study-open-data-pilot/versions/32)
 
 Build a filtered dashboard, follow links by genus and country overlap, and export selected results. [Network methods](site/DISCOVERY.md) document the criteria. Named dashboards stay in this browser. In [Research collections](https://vantara-open-data.pages.dev/research#saved), choose a collection and copy its link to share species, years, countries and timeline mode. Collection labels and private notes stay out of shared links. The JSON backup includes both. Importing a backup or opening a link requires confirming a preview before new views are added.

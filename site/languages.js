@@ -1,6 +1,6 @@
 // Translate interface strings locally. Preserve source names, code and stored field values.
 ;(() => {
-  const entries = `Wildlife Analytics & Discovery|वन्यजीव विश्लेषण और खोज|વન્યજીવ વિશ્લેષણ અને શોધ
+  const entries = `Wildlife Research Workspace|वन्यजीव शोध कार्यक्षेत्र|વન્યજીવ સંશોધન કાર્યસ્થળ
 Wildlife Research Intelligence|वन्यजीव शोध विश्लेषण|વન્યજીવ સંશોધન વિશ્લેષણ
 Conservation Intelligence|संरक्षण विश्लेषण|સંરક્ષણ વિશ્લેષણ
 Global Conservation Atlas|वैश्विक संरक्षण एटलस|વૈશ્વિક સંરક્ષણ એટલસ
@@ -160,7 +160,7 @@ Global Wildlife Intelligence · v3.1|वैश्विक वन्यजीव
       research.textContent='Wildlife Research Intelligence'
       const graph=document.createElement('a')
       graph.href='/discovery?species='+profile[2]
-      graph.textContent='Wildlife Analytics & Discovery'
+      graph.textContent='Wildlife Research Workspace'
       document.querySelector('.crumbs')?.append(' · ',atlas,' · ',research,' · ',graph)
     }
   }

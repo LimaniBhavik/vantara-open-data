@@ -96,7 +96,7 @@ OUTPUTS.update(Path("api/v2.8.0") / (f.stem+"."+ext) for f in (ROOT/DATA).glob("
 with (ROOT/DATA/"country_labels.csv").open() as stream:
     OUTPUTS.update(Path("countries/"+r["iso3"].lower()+".html") for r in csv.DictReader(stream))
 OUTPUTS.add(Path('subjects.html'))
-OUTPUTS.update(map(Path, ['discovery.html','network.css','network.js','network.json','downloads/discovery-v3.6.zip','research.html','research.css','research.js','events35.json','downloads/research-v3.5.zip','intelligence.html','intelligence.css','intelligence.js','aliases34.json','years34.json','conservation.html','conservation.js','conservation.css','records33.json','borders33.json','downloads/conservation-v3.3.zip','hub.html','hub.js','hub.css','knowledge.json','languages.js','global.html','global.js','global.css','quality.html','quality.js','search-index.json','discovery.js','discovery.css']))
+OUTPUTS.update(map(Path, ['downloads/workspace-v3.7.zip','discovery.html','network.css','network.js','network.json','downloads/discovery-v3.6.zip','research.html','research.css','research.js','events35.json','downloads/research-v3.5.zip','intelligence.html','intelligence.css','intelligence.js','aliases34.json','years34.json','conservation.html','conservation.js','conservation.css','records33.json','borders33.json','downloads/conservation-v3.3.zip','hub.html','hub.js','hub.css','knowledge.json','languages.js','global.html','global.js','global.css','quality.html','quality.js','search-index.json','discovery.js','discovery.css']))
 
 for prefix in ['api/v2.6.0','api/v2.7.0','api/latest']:
     OUTPUTS.update(Path(prefix)/f.name for f in list(OUTPUTS) if str(f).startswith('api/v2.8.0/'))
